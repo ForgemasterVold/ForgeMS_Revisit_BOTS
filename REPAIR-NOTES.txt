@@ -1,0 +1,32 @@
+ForgeMS controller integration repair
+
+Back up your current project before applying. Copy the included src folder into
+the project root (beside pom.xml), merging folders and replacing only these files:
+
+src/main/java/server/maps/MapleMap.java
+src/main/java/server/maps/MapFactory.java
+src/main/java/server/minigame/RockPaperScissor.java
+
+This patch targets the exact uploaded forgeMS_api fix.zip source.
+It preserves its SoloMapling map-enter event and other existing bot code.
+It does not replace scripts, config, database, economy or character code.
+
+Changes:
+- Replace the null ScopedValue status stub with Optional<ForgeBossStatus>.
+- Retain and start boss and permanent-spawn controllers.
+- Notify boss controllers after player and non-player monster kills.
+- Dispose controllers and cancel their timers before map teardown.
+- Install configured controllers when shared maps finish loading.
+- Suppress native boss sources and FM-room native mobs owned by these systems.
+- Leave event-instance maps on their original loading path.
+- Define the missing 1000-meso RPS entry constant and use it for charging.
+
+Validation:
+11 existing boss controller/encounter tests passed with Java 21 using the Eclipse
+compiler and JUnit console. The full Maven build could not resolve dependencies
+in this environment. Permanent-spawn and real map integration tests were not run.
+No server was launched and no database was changed.
+
+Next: rebuild in IntelliJ and send the first remaining error if any.
+After a successful build, test boss spawn, final kill, cooldown, one respawn,
+and FM full-floor respawn, with and without bots. Runtime behavior is unverified.

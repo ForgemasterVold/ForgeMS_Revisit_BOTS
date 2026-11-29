@@ -1,0 +1,25 @@
+ForgeMS bot party invites - partial delivery
+
+Back up, merge src into the project root, rebuild and restart.
+Three BotPartySystem files changed. No database, config or other source changes.
+
+All dialogue party asks return ACCEPTED (no random decline, decline cooldown,
+or global follower-cap denial). Normal inbound invites arm the existing recruit
+flow automatically, without requiring the player to talk to the bot first.
+A 1.5-second fallback attempts acceptance for types that never poll invites.
+Acceptance is serialized per character to avoid duplicate processing by fallback
+and macro ticks. The normal six-member limit, invite expiry, eligibility and
+already-in-party checks still apply. Bots do not abandon existing parties.
+Social/training brains retain their normal follower transition when they process
+the invite first. Fallback guarantees an attempt, not follower behavior for every
+special bot type. No claim that all types follow players after joining.
+
+Full build and live validation have not been performed. Test a direct invite
+without dialogue, repeated invite, a full party, an expired invite, and a bot
+already in another party. Verify social/training follower behavior separately.
+
+NOT INCLUDED: progression, shops, belt, MSI, taxi, boss travel or FM population.
+Those need per-bot client ownership and a decision on persistent versus temporary
+progress: current bots share a client and use synthetic character IDs, but ForgeMS
+progress services persist to database character rows. Directly calling commands
+would be unsafe or fail. No persistence schema or player economy was modified.

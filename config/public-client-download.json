@@ -1,0 +1,12 @@
+{
+  "name": "ForgeMS Full Client",
+  "version": "0.1",
+  "sizeBytes": 1775475634,
+  "downloadUrl": "https://mega.nz/file/LK4kRbbD#5qnt-wap5_YD4oNaPwquo8h8yrsmuujpcd_cjgvvBgI",
+  "sha256": "f9f6d4bd52cdb997565bed70c7c0caf016c4d3247050031e291e4d9528c8baa6",
+  "releaseDate": "2026-08-23",
+  "notes": "Verified ForgeMS full client. Get ForgeMS downloads the encrypted MEGA file inside the launcher and verifies its exact size and SHA-256 before completion.",
+  "minimumLauncherVersion": "1.5.0",
+  "archiveFormat": "zip",
+  "browserFallbackUrl": "https://mega.nz/file/LK4kRbbD#5qnt-wap5_YD4oNaPwquo8h8yrsmuujpcd_cjgvvBgI"
+}
