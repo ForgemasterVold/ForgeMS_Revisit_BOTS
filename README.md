@@ -1,4 +1,4 @@
-﻿# Cosmic
+# Cosmic
 Cosmic is a server emulator for Global MapleStory (GMS) version 83.
 
 ## Introduction
@@ -10,146 +10,236 @@ This is mainly a Java based project, but there are also a bunch of scripts writt
 Head developer and maintainer: __Ponk__.\
 Contributors: a lot of people over the years, and hopefully more to come. Big thanks to everyone who has contributed so far!
 
-Join the Discord server where most of the discussions take place: https://discord.gg/JU5aQapVZK
+# ForgeMS Clean Baseline + Rebuild Status
 
-### Goals
-What we are working towards.
-* __Vanilla gameplay__ - stay as close to the original game as possible (within reason).
-* __Ease of use__ - getting started should be frictionless and contributing to the project straightforward.
-* __Reduce technical debt__ - making changes should be easy without causing unintended side effects.
-* __Modern tools & technologies__ - stay appealing by continuously improving the code and the project as a whole. 
+## Baseline / Stability
+- [x] Clean Cosmic server/fork
+- [x] Clean Cosmic SQL
+- [x] No Mapleroot / old source wholesale during baseline
+- [x] Hedi 4GB reproduced the ~2-minute disconnect on clean Cosmic
+- [x] Kaentake did **not** reproduce the ~2-minute disconnect
+- [x] Kaentake is the active playable client baseline
+- [ ] Complete the 1-hour continuous-session stability gate before external testers
 
-### Non-goals
-Explicitly excluded from the scope of the project.
-* __Custom gameplay features__ - existing custom features will be removed over time and new ones are unlikely to be added.
-* __Client development__ - this project is focused on the server. Please go elsewhere for client related questions.
-* __Public server__ - there will not be an official Cosmic server open to the public. Feel free to launch your own server __at your own risk__. No support will be provided.
+**Baseline conclusion**
 
-## Project setup
+```text
+Clean Cosmic + Hedi 4GB  -> FAIL / timed reset
+Clean Cosmic + Kaentake -> STABLE
+```
 
-### Contribute
-You may contribute to the project in various ways, mainly through GitHub:
-* Providing improvements to the code through a [Pull Request](https://github.com/P0nk/Cosmic/pulls) from your own fork. 
-* Reporting a bug by creating an [Issue](https://github.com/P0nk/Cosmic/issues).
-* Providing information to existing issues or reviewing pull requests that others have made.
-* ...and in other ways that I haven't thought of!
+## Rebuild Rule
+> **Copy features, not old files wholesale.**
 
-### Continuous integration
-A GitHub Actions pipeline is set up to run the build automatically when a new pull request is opened or commits are pushed to an existing one. This ensures that the code compiles and all the tests pass.
+Reimplement ForgeMS functionality into clean Cosmic one isolated system at a time, compiling/testing after each change.
 
-Once a pull request is merged, a tag with the new version is automatically created.
+## Player Commands / QoL
 
-### Discord integration
-Most GitHub activity is pushed to a Discord channel for visibility. This works by leveraging a webhook. The activity includes (but is not limited to): merged commits, created PRs, comments, and new tags.
+### Job Advancement
+- [x] `@job`
+- [x] `@jobadv`
+- [x] Explorer: choose 1st job
+- [x] Explorer: choose 2nd-job branch
+- [x] Explorer: auto 3rd/4th job along established branch
+- [x] Level gates: 10 / 30 / 70 / 120
+- [x] Uses normal `changeJob(...)`
+- [ ] Confirm/finish Aran linear advancement
+- [ ] Check Cygnus Knight behavior
 
-### Versioning
-The project follows the [semantic versioning](https://semver.org/) scheme using git tags.
-* *Bug fixes* are treated as PATCH: 1.2.__3__ -> 1.2.__4__
-* *General changes or improvements* are treated as MINOR: 1.__2__.3 -> 1.__3.0__
-* *Major changes* are treated as MAJOR: __1__.2.3 -> __2.0.0__
+### Rebirth
+- [x] `@rb`
+- [x] `@rebirth`
+- [x] `@reborn`
+- [x] `@autorb`
+- [x] `@autorebirth`
+- [x] `@autoreborn`
+- [x] `@getrb`
+- [x] `@checkrb`
+- [x] `@rebirths`
+- [x] First rebirth must be manual before Auto RB can be enabled
+- [x] Auto RB toggle works at any level after first manual RB
+- [x] Auto RB level-up trigger wired to configured level
+- [x] Rebirth resets to Beginner
+- [ ] Full DB persistence for `reborns` / `autorebirth`
 
-## Getting started
-Follow along as I go through the steps to play the game on your local computer from start to finish. I won't go into extreme detail, so if you don't have prior experience with Java or git, you might struggle.
+### Auto-Max Skills
+- [x] Added `SkillFactory.getAllSkills()`
+- [x] Added ForgeMS current-job-tree skill helpers
+- [x] Max skills on character creation
+- [x] Max skills on every `changeJob(...)`
+- [x] Beginner / Noblesse / Legend family support
+- [x] Skills hold through job changes and rebirth
+- [ ] Add/test `@maxskill` fallback if still desired
 
-We will set up the following:
-- Database - the database is used by the server to store game data such as accounts, characters and inventory items.
-- Server - the server is the "brain" and routes network traffic between the clients.
-- Client - the client is the application used to _play the game_, i.e. MapleStory.exe.
+### Other Commands
+- [x] `@go`
+- [x] `@taxi`
+- [x] `@buff`
+- [x] `@buffp`
+- [x] `@chalk`
+- [ ] Refine `@whodrops` / `@drops` to show useful results + locations, or compare with Rire Monster Book who-drops
 
-### 1 - Database 
-You will start by installing the database server and database client. Then you will connect to the server with the client to create a new database schema.
+## Shops
 
-#### Steps
+### Quick Shop
+- [x] Shop ID `9201060`
+- [x] Olaf `1002101`
+- [x] `@qshop`
+- [x] `@quickshop`
+- [x] Removed DC-causing entries `2083000` / `2084000`
+- [x] Opens and works cleanly
 
-1. Download and install [MySQL Community Server 8+](https://dev.mysql.com/downloads/mysql/). You will have to set a root password. Make sure you don't lose it because you will need it later.
-2. Download and install [HeidiSQL](https://www.heidisql.com/download.php).
-3. Connect to the database: 
-   1. Open HeidiSQL
-   2. Create a new Session: "New" -> fill in your password -> "Save"
-   3. Connect to the database: click on your saved session -> "Open"
-4. Create a new database schema:
-   1. In the opened session, right-click on the session name in the menu on the left
-   2. "Create new" -> "Database" -> database name should be "cosmic" -> "OK"
-5. Done. The database is now ready. Once the Cosmic server starts, it will create tables and populate some of them with initial data.
+### Common Equipment Shop
+- [x] Shop ID `9201300`
+- [x] Fredrick `9030000`
+- [x] `@common`
+- [x] `@commonequips`
+- [x] Base common equipment imported
+- [x] Level-0 weapon data pulled from actual v83 XML
+- [x] Lord Pirate hat progression added
+- [ ] Cleanup/reorder pass
+  - Lord Pirate hats appear at top instead of intended bottom
+  - some weapons were removed that should remain
+  - some unwanted weapons remain
 
-### 2 - Server
-You will start by cloning the repository, then configure the database properties and lastly start the server.
+### Scroll Shop
+- [x] Shop ID `9201400`
+- [x] Fredrick `9030000`
+- [x] `@scroll`
+- [x] `@scrolls`
+- [x] `@scrollshop`
+- [x] All 93 actual v83 `success = 10` scrolls imported
+- [x] `USE_100_PERCENT_SCROLL_SUCCESS` added
+- [x] Success override implemented in `ItemInformationProvider.scrollEquipWithId(...)`
+- [x] 10% scrolls now land 100% server-side
+- [x] Vanilla upgrade-slot counts retained
 
-#### Prerequisites
-* Java 21 (I recommend [Amazon Corretto](https://aws.amazon.com/corretto))
-* IDE (I recommend [IntelliJ IDEA](https://www.jetbrains.com/idea/))
+### Planned AIO / Class Shops
+- [ ] `@aioshop` master router
+- [ ] Accessories: earrings / eye / face / capes
+- [ ] Maple / Anniversary weapons
+- [ ] Warrior + `@warrior`
+- [ ] Mage + `@mage`
+- [ ] Thief + `@thief`
+- [ ] Bowman + `@bowman`
+- [ ] Pirate + `@pirate`
+- [ ] Aran + `@aran`
 
-#### Steps
+**Shop architecture**
+```text
+Separate shop IDs
+Shared visual NPC where useful
+Direct commands open category/class shops
+@aioshop routes to the same shop IDs
+```
 
-1. Clone Cosmic into a new project. In IntelliJ, you would create a new project from version control.
-2. Open _config.yaml_. Find "DB_PASS" and set it to your database root user password.
-3. Start the server. The main method is located in `net.server.Server`.
-4. If you see "Cosmic is now online" in the console, it means the server is online and ready to serve traffic. Yay!
+## NPC / Progression Systems Still To Restore
+- [ ] Boss Warper — fix textbox
+- [ ] Boss Spawner — fix spawn position
+- [ ] Stylist — test/fix hairs
+- [ ] Belt
+- [ ] MSI
+- [ ] KPQ
+- [ ] LPQ
+- [ ] Free-entry/spawn QoL for Zakum, Pianus, Papulatus, Balrog, Crimson Balrog, Horntail
+- [ ] Zakum/Papulatus still require their summon items
 
-Below, I list other ways of running the server which are completely optional.
+## Weekend X Tasks
 
-#### Docker
-Support for Docker is also provided out of the box, as an alternative to running straight in the IDE. If you have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed it's as easy as running `docker compose up`.
+### Persistent FM Training Grounds
+- FM Rooms 1–3 first
+- fixed mob IDs / counts / positions
+- bosses supported
+- respawn only when hostile monster count reaches 0
+- random 15–35 second delay
+- re-check before spawn
+- duplicate timer protection
+- YAML enable + min/max delay
+- minimal `MapleMap.java` hook
 
-Making changes becomes a bit more tedious though as you have to rebuild the server image via `docker compose up --build`.
+Current target:
+- FM1: Snails / Slimes + Mano / Slime King
+- FM2: Octos / Boars + Faust
+- FM3: Silver Slimes
 
-#### Jar
-Another option is to start the server from a terminal by running a jar file. You first need to build the jar file from source which requires [Maven](https://maven.apache.org/). Fortunately, [Maven Wrapper](https://maven.apache.org/wrapper/) is provided so you don't have to install Maven separately.
+### Notification Cleanup
+Trace and make configurable:
+- AP guidance popup
+- level-based PQ unlock popups
+- standard Maple light-bulb quest notifier
 
-Building the jar file is as easy as running ``./mvnw.cmd clean package``. The project is configured to produce a "fat" jar which contains all dependencies (by utilizing the _maven-assembly-plugin_). Note that the WZ XML files are __not__ included in the jar.
+Suggested config:
+```yaml
+USE_AP_GUIDANCE_POPUP: false
+USE_PQ_UNLOCK_POPUPS: false
+USE_STANDARD_LIGHTBULB_QUESTS: false
+```
 
-To run the jar, a ``launch.bat`` file is provided for convenience. Simply double-click it and the server will start in a new terminal window. 
+Do not remove the underlying AP/PQ/quest systems.
 
-Alternatively, run the jar file from the terminal. Just remember to provide the `wz-path` system property pointing to your wz directory.
+### Light Bulb Status Investigation
+Investigate repurposing the bulb into ForgeMS player/party status:
+- name / level / job
+- rebirth count
+- Auto RB state
+- STR / DEX / INT / LUK
+- HP / MP
+- map/channel
+- party member name / level / job / RB count
 
-### 3 - Client
-The client files are located in a separate repository: https://github.com/P0nk/Cosmic-client
+### Character DB Persistence
+Cleanly migrate ForgeMS character fields into Cosmic load/save behavior:
+- reborns
+- autorebirth
+- future ForgeMS character fields
 
-Follow the installation guide in the README.
+## Later MDev Implementations
+- [ ] client-side crit reads to other player clients
+- [ ] color prism
+- [ ] Wisteria effects/UI
+- [ ] item ID in equipment details
+- [ ] Lynx dynamic keyboard
+- [ ] expanded chat history
+- [ ] secondary stat uncapped
 
-### 4 - Getting into the game
-You have successfully started the client, and you're looking at the login screen. 
+## Deferred Aran Reskin
+```text
+Ward
+Wanderer
+Runeborn
+Storm Touched
+Rune Speaker
+```
 
-#### Logging in
-At this point, you can log in to the admin account using the following credentials:
-* Username: "admin"
-* Password: "admin"
-* Pin: "0000"
-* Pic: "000000"
+## Immediate Next
+1. Verify Auto RB across repeated rebirth cycles.
+2. Clean/reorder Common shop.
+3. Build Accessories + Maple/Anniversary + class shops.
+4. Restore Boss Warper / Boss Spawner / Stylist.
+5. Restore KPQ / LPQ + boss-entry QoL.
+6. X: FM persistent training rooms.
+7. X: notification cleanup + light-bulb investigation.
+8. X: rebirth/autorb DB persistence.
+9. Continue toward 1-hour Kaentake stability gate.
 
-You can also create a new regular account by typing in your desired username & password and attempting to log in. This "automatic registration" feature lets you create new accounts to play around with. It is enabled by default (see _config.yaml_).
-
-#### Entering the game
-Create a new character as you normally would, and then select it to enter the game. Hooray, finally we're in!
-
-If you log in to the "Admin" character, you'll notice that the character looks almost invisible. This is hide mode, which is enabled by default when you log in to a GM character. You won't be visible to normal players and no mobs will move if you're alone on the map. Toggle hide mode on or off by typing "@hide" in the in-game chat.
-
-Hide is one of many commands available to players, type "@commands" to see the full list. Higher ranked GMs have access to more powerful commands.
-
-That's it, have fun playing around in game! 
-
-## Advanced concepts
-Some slightly more advanced concepts that might be useful once you're up and running.
-
-### Host on remote server
-You don't have to host the server on your local machine to play. It's possible to host on a remote server such as a VPS or a dedicated server.
-
-I leave it to you to figure out the server hosting part, but once you have that running you'll need to edit the client ip to point to your remote server ip.
-
-### WZ files
-WZ files are the asset/data files required by the client and server. Typically, the [HaRepacker-resurrected](https://github.com/lastbattle/Harepacker-resurrected) tool is used to manage (view, edit, export) the .wz files.
-
-The client can read the .wz files directly, but the server requires them to be in XML format. The server does not make use of the sprites, which is the motivation for different kinds of exporting. 
-HaRepacker allows you to export to "Private server", which is the .img files packaged in the .wz stripped of sprites and converted to XML. This takes much less disk space.
-
-This server requires custom .wz files (unfortunately), as you may have noted during installation of the client. The intention is for these to be removed eventually and to solely run on vanilla .wz files.
-
-#### WZ editing
-* Use the HaRepacker-resurrected editor, encryption "GMS (old)".
-* Open the desired .wz for editing and use the node hierarchy to make the desired changes (copy/pasting nodes may be unreliable in rare scenarios).
-* Save the changed .wz, overwriting the original content at the client folder.
-* Finally, re-export (using the "Private Server" exporting option) the changed XMLs into the server's .wz XML files (found in the "wz" directory), overwriting the old contents.
-
-Make sure to always export from the client .wz files to the server XML, and not the other way around. 
-
-Editing the client .wz without exporting to the server may lead to strange behavior.
+## Current Playable Baseline
+```text
+Clean Cosmic                  ✅
+Clean SQL                     ✅
+Kaentake client               ✅
+~2-minute disconnect          ✅ Not reproduced on Kaentake
+Job advancement               ✅
+Manual rebirth                ✅
+Auto RB toggle                ✅
+Auto RB Lv200 trigger         ✅
+Rebirth count commands        ✅
+Auto-max skills               ✅
+Quick Shop                    ✅
+Common Shop                   ✅ Working; cleanup needed
+Scroll Shop                   ✅
+10% scrolls                   ✅ 100% success
+FM permanent training rooms   ⏳ X task
+Notification cleanup          ⏳ X task
+Full character DB migration   ⏳ X task
+1-hour stability gate         ⏳ Pending
+```
