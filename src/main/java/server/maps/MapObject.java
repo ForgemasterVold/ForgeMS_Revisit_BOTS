@@ -22,6 +22,7 @@
 package server.maps;
 
 import client.Client;
+import server.maps.MapObjectType;
 
 import java.awt.*;
 

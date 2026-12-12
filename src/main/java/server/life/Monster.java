@@ -90,7 +90,8 @@ public class Monster extends AbstractLoadedLife {
 
     private ChangeableStats ostats = null;  //unused, v83 WZs offers no support for changeable stats.
     private MonsterStats stats;
-    private final AtomicInteger hp = new AtomicInteger(1);
+    private final AtomicLong hp = new AtomicLong(1);
+    private volatile long forgePqMaxHp;
     private final AtomicLong maxHpPlusHeal = new AtomicLong(1);
     private int mp;
     private WeakReference<Character> controller = new WeakReference<>(null);
@@ -236,7 +237,34 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public int getHp() {
+        return (int) Math.min(Integer.MAX_VALUE, hp.get());
+    }
+
+    public long getHpLong() {
         return hp.get();
+    }
+
+    public long getMaxHpLong() {
+        return forgePqMaxHp > 0 ? forgePqMaxHp : stats.getHp();
+    }
+
+    /** Scale a newly spawned PQ enemy once. Friendly and puzzle objects retain native health. */
+    public synchronized boolean setForgePqMaxHp(long maxHp) {
+        if (forgePqMaxHp != 0 || maxHp <= getMaxHpLong() || hp.get() != getMaxHpLong()
+                || stats.isFriendly() || stats.getHp() <= 1) {
+            return false;
+        }
+        forgePqMaxHp = maxHp;
+        hp.set(maxHp);
+        maxHpPlusHeal.set(maxHp);
+        return true;
+    }
+
+    public int getHpBarCurrent() {
+        long current = Math.max(0, hp.get()), maximum = getMaxHpLong();
+        if (maximum <= Integer.MAX_VALUE) return (int) Math.min(current, maximum);
+        return current == 0 ? 0 : (int) Math.max(1, Math.min(Integer.MAX_VALUE,
+                Math.ceil((double) current / maximum * Integer.MAX_VALUE)));
     }
 
     public synchronized void addHp(int hp) {
@@ -252,7 +280,7 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public int getMaxHp() {
-        return stats.getHp();
+        return (int) Math.min(Integer.MAX_VALUE, getMaxHpLong());
     }
 
     public int getMp() {
@@ -323,7 +351,7 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public void setHpZero() {     // force HP = 0
-        applyAndGetHpDamage(Integer.MAX_VALUE, false);
+        applyAndGetHpDamageLong(Long.MAX_VALUE, false);
     }
 
     private boolean applyAnimationIfRoaming(int attackPos, MobSkill skill) {   // roam: not casting attack or skill animations
@@ -351,8 +379,14 @@ public class Monster extends AbstractLoadedLife {
         }
     }
 
-    public synchronized Integer applyAndGetHpDamage(int delta, boolean stayAlive) {
-        int curHp = hp.get();
+    /** Compatibility for legacy int-sized healing/friendly-monster scripts. */
+    public synchronized Integer applyAndGetHpDamage(long delta, boolean stayAlive) {
+        Long actual = applyAndGetHpDamageLong(delta, stayAlive);
+        return actual == null ? null : (int) Math.min(Integer.MAX_VALUE, actual);
+    }
+
+    public synchronized Long applyAndGetHpDamageLong(long delta, boolean stayAlive) {
+        long curHp = hp.get();
         if (curHp <= 0) {       // this monster is already dead
             return null;
         }
@@ -361,18 +395,14 @@ public class Monster extends AbstractLoadedLife {
             if (stayAlive) {
                 curHp--;
             }
-            int trueDamage = Math.min(curHp, delta);
+            long trueDamage = Math.min(curHp, delta);
 
             hp.addAndGet(-trueDamage);
             return trueDamage;
         } else {
-            int trueHeal = -delta;
-            int hp2Heal = curHp + trueHeal;
-            int maxHp = getMaxHp();
-
-            if (hp2Heal > maxHp) {
-                trueHeal -= (hp2Heal - maxHp);
-            }
+            long maxHp = getMaxHpLong();
+            long requestedHeal = delta == Long.MIN_VALUE ? Long.MAX_VALUE : -delta;
+            long trueHeal = Math.min(requestedHeal, Math.max(0, maxHp - curHp));
 
             hp.addAndGet(trueHeal);
             return trueHeal;
@@ -388,7 +418,7 @@ public class Monster extends AbstractLoadedLife {
             from.setPlayerAggro(this.hashCode());
             from.getMap().broadcastBossHpMessage(this, this.hashCode(), makeBossHPBarPacket(), getPosition());
         } else if (!isBoss()) {
-            int remainingHP = (int) Math.max(1, hp.get() * 100f / getMaxHp());
+            int remainingHP = (int) Math.max(1, hp.get() * 100d / getMaxHpLong());
             Packet packet = PacketCreator.showMonsterHP(getObjectId(), remainingHP);
             if (from.getParty() != null) {
                 for (PartyCharacter mpc : from.getParty().getMembers()) {
@@ -403,7 +433,7 @@ public class Monster extends AbstractLoadedLife {
         }
     }
 
-    public boolean damage(Character attacker, int damage, boolean stayAlive) {
+    public boolean damage(Character attacker, long damage, boolean stayAlive) {
         boolean lastHit = false;
 
         this.lockMonster();
@@ -453,8 +483,8 @@ public class Monster extends AbstractLoadedLife {
      * @param damage
      * @param stayAlive
      */
-    private void applyDamage(Character from, int damage, boolean stayAlive, boolean fake) {
-        Integer trueDamage = applyAndGetHpDamage(damage, stayAlive);
+    private void applyDamage(Character from, long damage, boolean stayAlive, boolean fake) {
+        Long trueDamage = applyAndGetHpDamageLong(damage, stayAlive);
         if (trueDamage == null) {
             return;
         }
@@ -464,7 +494,7 @@ public class Monster extends AbstractLoadedLife {
         }
 
         if (!fake) {
-            dispatchMonsterDamaged(from, trueDamage);
+            dispatchMonsterDamaged(from, (int) Math.min(Integer.MAX_VALUE, trueDamage));
         }
 
         if (!takenDamage.containsKey(from.getId())) {
@@ -494,7 +524,7 @@ public class Monster extends AbstractLoadedLife {
         setMp(mp2Heal);
 
         if (hp > 0) {
-            getMap().broadcastMessage(PacketCreator.healMonster(getObjectId(), hp, getHp(), getMaxHp()));
+            getMap().broadcastMessage(PacketCreator.healMonster(getObjectId(), hp, getHpBarCurrent(), getMaxHp()));
         }
 
         maxHpPlusHeal.addAndGet(hpHealed);
@@ -1033,7 +1063,7 @@ public class Monster extends AbstractLoadedLife {
     }
 
     public Packet makeBossHPBarPacket() {
-        return PacketCreator.showBossHP(getId(), getHp(), getMaxHp(), getTagColor(), getTagBgColor());
+        return PacketCreator.showBossHP(getId(), getHpBarCurrent(), getMaxHp(), getTagColor(), getTagBgColor());
     }
 
     public boolean hasBossHPBar() {
@@ -1626,7 +1656,7 @@ public class Monster extends AbstractLoadedLife {
 
         @Override
         public void run() {
-            int curHp = hp.get();
+            long curHp = hp.get();
             if (curHp <= 1) {
                 MobStatusService service = (MobStatusService) map.getChannelServer().getServiceAccess(ChannelServices.MOB_STATUS);
                 service.interruptMobStatus(map.getId(), status);
@@ -1635,7 +1665,7 @@ public class Monster extends AbstractLoadedLife {
 
             int damage = dealDamage;
             if (damage >= curHp) {
-                damage = curHp - 1;
+                damage = (int) (curHp - 1);
                 if (type == 1 || type == 2) {
                     MobStatusService service = (MobStatusService) map.getChannelServer().getServiceAccess(ChannelServices.MOB_STATUS);
                     service.interruptMobStatus(map.getId(), status);
@@ -2071,7 +2101,7 @@ public class Monster extends AbstractLoadedLife {
      * Applied damage input for this mob, enough damage taken implies an aggro
      * target update for the attacker shortly.
      */
-    public void aggroMonsterDamage(Character attacker, int damage) {
+    public void aggroMonsterDamage(Character attacker, long damage) {
         MonsterAggroCoordinator mmac = this.getMapAggroCoordinator();
         mmac.addAggroDamage(this, attacker.getId(), damage);
 
@@ -2197,4 +2227,7 @@ public class Monster extends AbstractLoadedLife {
 
         this.getMap().dismissRemoveAfter(this);
     }
+    private boolean forgeTrainingMob;
+    public boolean isForgeTrainingMob() { return forgeTrainingMob; }
+    public void setForgeTrainingMob(boolean value) { forgeTrainingMob=value; }
 }

@@ -26,8 +26,8 @@
 // GMS-like event string data thanks to iHealForLove
 
 var isPq = true;
-var minPlayers = 3, maxPlayers = 6;
-var minLevel = 41, maxLevel = 50;
+var minPlayers = 1, maxPlayers = 6;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 889100021;
 var exitMap = 889100022;
 var recruitMap = 889100020;
@@ -144,7 +144,9 @@ function setup(level, lobbyid) {
     return eim;
 }
 
-function afterSetup(eim) {}
+function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");}
 
 function respawnStages(eim) {
     eim.getInstanceMap(entryMap).instanceMapRespawn();
@@ -160,6 +162,7 @@ function snowmanHeal(eim) {
 }
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap);
     player.changeMap(map, map.getPortal(0));
 }

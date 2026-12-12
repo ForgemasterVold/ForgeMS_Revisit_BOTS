@@ -1,0 +1,72 @@
+{
+  "HIDE_AND_SEEK": [
+    "Find the hidden GM. Five rounds, a different map each round; hiding difficulty increases. The GM stays stationary after hiding.",
+    "The first player to locate the GM earns 1 point. Scores are announced after each round; highest score after Round 5 wins.",
+    "Ties: sudden-death search rounds among tied players; first to find the GM earns the higher placement. Repeat if needed.",
+    "Disqualification: hacks/exploits, interfering, ignoring GM instructions, or unsportsmanlike conduct. Standard event rewards."
+  ],
+  "SCAVENGER_HUNT": [
+    "Formats: Easy, Medium, Hard, or Forge Scavenger Hunt (all three combined). Follow the hosting GM's announced difficulty and official item list.",
+    "Only listed items count. Obtain them legitimately and present every required item and quantity to the hosting GM for verification.",
+    "First verified completion wins; subsequent placements follow completed verification order.",
+    "Disqualification: hacks/exploits, illegitimate items, falsifying the collection, harassment, or ignoring instructions.",
+    "Double standard rewards. First: choose 4 IOC, 14 GM Weapon Attack Scrolls, or 800 GL. Second: choose 2 IOC, 10 GM Weapon Attack Scrolls, or 400 GL.",
+    "Third: choose 2 IOC, 6 GM Weapon Attack Scrolls, or 200 GL. Protected Progression Materials are excluded from the official list."
+  ],
+  "TRIVIA": [
+    "Questions are asked one at a time. The first correct answer earns 1 point. The GM announces the question count before starting.",
+    "Topics: MapleStory, ForgeMS, or approved general knowledge. The GM's answer key is final; highest final score wins.",
+    "Ties: sudden-death questions among tied players, first correct answer earns higher placement; repeat as needed.",
+    "Disqualification: warned answer-spam, harassment, ignoring instructions, or outside assistance when prohibited. Standard event rewards."
+  ],
+  "X_O": [
+    "Answer True/False, Yes/No, or X/O questions by standing on the corresponding side. The GM identifies the X/O sides before starting.",
+    "Choose a side before time expires. After time is called, do not switch sides. Players on the incorrect side are eliminated.",
+    "Continue with clear, verifiable questions until placements are determined. If multiple players survive, further questions decide placements.",
+    "Disqualification: moving after time, standing between sides, re-entering after elimination, outside assistance, or ignoring instructions. Standard rewards."
+  ],
+  "SPLIT_DECISION": [
+    "Start in the center of the official X/O map. The GM secretly chooses Left or Right, then asks players to choose a side.",
+    "Once choices are closed, do not move. The GM reveals their choice: matching players advance; opposite-side players are eliminated.",
+    "Continue rounds until all placements are determined. Keep the GM's choice secret until movement closes.",
+    "Disqualification: moving after closure, re-entering, ignoring instructions, hacks or exploits. Standard event rewards."
+  ],
+  "LEVELS_MUSICAL_CHAIRS": [
+    "Use the official Levels activity map and stay within the announced boundaries. Move freely between platforms until the GM calls Stop.",
+    "After Stop, stay on your platform. The GM secretly hides on one platform, then reveals their location. Everyone sharing that platform is eliminated.",
+    "Continue until all placements are determined. Do not stand between platforms or re-enter after elimination.",
+    "Disqualification: moving after Stop, ambiguous platform placement, re-entering, hacks/exploits, or ignoring instructions. Standard event rewards."
+  ],
+  "JUMP_QUEST_CHALLENGE": [
+    "Race from the designated start on the GM's signal. Complete the entire course without unauthorized assistance; finish order determines placements.",
+    "Standard maps: Ellinia, Sleepywood, Dark Chimneys, or Zakum Jump Quest. For Zakum, participants vote for Floor 1 or Floor 2 before starting.",
+    "Forged maps: Henesys or Ludibrium. Normal uses the original course; Easy and Hard use the approved obstacle layouts, with more obstacles on Hard.",
+    "Forged obstacle monsters are unkillable, deal 1 damage and cause knockback. Do not defeat or move them. Approved layouts are standardized.",
+    "A disconnected player may restart only at the hosting GM's discretion before the event ends.",
+    "Disqualification: hacks/exploits, shortcuts, unauthorized assistance, interference, or ignoring instructions. Standard rewards."
+  ],
+  "FASHION_SHOW": [
+    "Create an outfit matching the GM's announced theme. Any legitimate equipment, NX, chairs or cosmetics available to you may be used.",
+    "The GM may allow preparation time. Each entry is judged consistently on theme accuracy, creativity, originality and overall presentation.",
+    "Each participant is judged individually; the GM's decision is final.",
+    "Disqualification: harassment, disrupting judging, inappropriate names/outfits or ignoring instructions. Standard event rewards."
+  ],
+  "SIMON_SAYS": [
+    "Stay in the designated event area. Follow a command only when it begins with \"Simon Says\"; ignore commands without that phrase.",
+    "Players taking an incorrect action or failing to follow a required action are eliminated. Continue until placements are determined.",
+    "Do not re-enter after elimination. Hacks/exploits or ignoring GM instructions also cause disqualification. Standard event rewards."
+  ],
+  "COMMUNITY_LOOT_RUSH": [
+    "Stay within the event map. The GM moves around dropping approved loot. Items are first come, first served; keep everything you successfully pick up.",
+    "The event ends when the loot pool runs out or the GM announces its conclusion. No additional placement rewards.",
+    "Approved loot includes GL, GM scrolls (maximum 10 WA), NX, chairs, mounts, cosmetics, event items and Hearthkeeper-approved rewards.",
+    "Protected Progression Materials require specific authorization. Disqualification: hacks/exploits, loot vacuum, unauthorized client changes, harassment or ignoring instructions."
+  ],
+  "COMMUNITY_BOSS_HUNT": [
+    "Activity location: Henesys Market. This is cooperative: defeat every boss in a wave before the next wave begins.",
+    "The standard starting wave is 2 Zakum on the left, 2 Horntail in the center and 2 Zakum on the right.",
+    "After each cleared wave, the GM may repeat or gradually increase difficulty. Example Wave 2: 6 Zakum and 3 Horntail; later waves at GM discretion.",
+    "The GM determines the conclusion. Reward distribution must be announced before starting: boss drops, participation, standard or special event rewards.",
+    "Disqualification: hacks/exploits, intentional disruption, harassment or ignoring GM instructions. Cooperate with participants and follow GM directions."
+  ]
+}

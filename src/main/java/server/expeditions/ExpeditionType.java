@@ -41,7 +41,7 @@ public enum ExpeditionType {
     ARIANT1(2, 7, 20, 30, 5),
     ARIANT2(2, 7, 20, 30, 5),
     PINKBEAN(6, 30, 120, 255, 5),
-    CWKPQ(6, 30, 90, 255, 5);   // CWKPQ min-level 90, found thanks to Cato
+    CWKPQ(1, 30, 1, 255, 5);   // ForgeMS: solo and rebirth-compatible PQ entry.
 
     private final int minSize;
     private final int maxSize;

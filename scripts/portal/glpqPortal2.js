@@ -8,7 +8,7 @@ function enter(pi) {
             if (eim.getIntProperty("glpq3_p") == 5) {
                 pi.mapMessage(6, "Not all Sigils have been activated yet. Make sure they have all been activated to proceed to the next stage.");
             } else {
-                eim.setIntProperty("glpq3_p", eim.getIntProperty("glpq3_p") + 1);
+                eim.setIntProperty("glpq3_p", eim.getProperty("forgeAssist:610030300:state") == "claimed" && eim.getPlayerCount() < 6 ? 5 : eim.getIntProperty("glpq3_p") + 1);
 
                 if (eim.getIntProperty("glpq3") == 5 && eim.getIntProperty("glpq3_p") == 5) {
                     pi.mapMessage(6, "The Antellion grants you access to the next portal! Proceed!");

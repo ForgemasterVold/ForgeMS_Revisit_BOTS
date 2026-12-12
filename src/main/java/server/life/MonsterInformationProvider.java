@@ -45,6 +45,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MonsterInformationProvider {
     private static final Logger log = LoggerFactory.getLogger(MonsterInformationProvider.class);
@@ -57,6 +58,7 @@ public class MonsterInformationProvider {
     }
 
     private final Map<Integer, List<MonsterDropEntry>> drops = new HashMap<>();
+    private final Map<Integer, List<MonsterDropSource>> itemDropSources = new ConcurrentHashMap<>();
     private final List<MonsterGlobalDropEntry> globaldrops = new ArrayList<>();
     private final Map<Integer, List<MonsterGlobalDropEntry>> continentDrops = new HashMap<>();
 
@@ -71,8 +73,10 @@ public class MonsterInformationProvider {
 
     private final Map<Integer, Boolean> mobBossCache = new HashMap<>();
     private final Map<Integer, String> mobNameCache = new HashMap<>();
+    private volatile ForgeMobDropPolicy forgeMobDropPolicy;
 
     protected MonsterInformationProvider() {
+        reloadForgeMobDropPolicy();
         retrieveGlobal();
     }
 
@@ -92,13 +96,19 @@ public class MonsterInformationProvider {
              PreparedStatement ps = con.prepareStatement("SELECT * FROM drop_data_global WHERE chance > 0");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
+                int itemId = rs.getInt("itemid");
+                short questId = rs.getShort("questid");
+                if (!allowsForgeMobDrop(itemId, questId)) {
+                    continue;
+                }
+
                 globaldrops.add(new MonsterGlobalDropEntry(
-                        rs.getInt("itemid"),
+                        itemId,
                         rs.getInt("chance"),
                         rs.getByte("continent"),
                         rs.getInt("minimum_quantity"),
                         rs.getInt("maximum_quantity"),
-                        rs.getShort("questid")));
+                        questId));
             }
         } catch (SQLException e) {
             log.error("Error retrieving global drops", e);
@@ -160,7 +170,11 @@ public class MonsterInformationProvider {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    ret.add(new MonsterDropEntry(rs.getInt("itemid"), rs.getInt("chance"), rs.getInt("minimum_quantity"), rs.getInt("maximum_quantity"), rs.getShort("questid")));
+                    int itemId = rs.getInt("itemid");
+                    short questId = rs.getShort("questid");
+                    if (allowsForgeMobDrop(itemId, questId)) {
+                        ret.add(new MonsterDropEntry(itemId, rs.getInt("chance"), rs.getInt("minimum_quantity"), rs.getInt("maximum_quantity"), questId));
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -170,6 +184,57 @@ public class MonsterInformationProvider {
 
         drops.put(monsterId, ret);
         return ret;
+    }
+
+    /**
+     * Returns mob-specific sources for an item after applying the same ForgeMS
+     * policy used by live monster drops. Global and event drops are not mob
+     * sources and are intentionally excluded.
+     */
+    public final List<MonsterDropSource> retrieveDropSources(final int itemId) {
+        List<MonsterDropSource> cached = itemDropSources.get(itemId);
+        if (cached != null) {
+            return cached;
+        }
+
+        List<MonsterDropSource> result = new ArrayList<>();
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement("""
+                     SELECT dropperid, chance, minimum_quantity, maximum_quantity, questid
+                     FROM drop_data
+                     WHERE itemid = ? AND chance > 0
+                     ORDER BY dropperid
+                     """)) {
+            ps.setInt(1, itemId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    short questId = rs.getShort("questid");
+                    if (!allowsForgeMobDrop(itemId, questId)) {
+                        continue;
+                    }
+                    int monsterId = rs.getInt("dropperid");
+                    String monsterName = getMobNameFromId(monsterId);
+                    if (monsterName == null || monsterName.isBlank()) {
+                        monsterName = "Unknown Monster";
+                    }
+                    result.add(new MonsterDropSource(
+                            monsterId,
+                            monsterName,
+                            isBoss(monsterId),
+                            rs.getInt("chance"),
+                            rs.getInt("minimum_quantity"),
+                            rs.getInt("maximum_quantity"),
+                            questId));
+                }
+            }
+        } catch (SQLException exception) {
+            log.error("Error retrieving drop sources for item {}", itemId, exception);
+            throw new IllegalStateException("Item drop sources are unavailable", exception);
+        }
+
+        List<MonsterDropSource> immutable = List.copyOf(result);
+        itemDropSources.put(itemId, immutable);
+        return immutable;
     }
 
     public final List<Integer> retrieveDropPool(final int monsterId) {  // ignores Quest and Party Quest items
@@ -279,11 +344,23 @@ public class MonsterInformationProvider {
 
     public final void clearDrops() {
         drops.clear();
+        itemDropSources.clear();
         hasNoMultiEquipDrops.clear();
         extraMultiEquipDrops.clear();
         dropsChancePool.clear();
         globaldrops.clear();
         continentDrops.clear();
+        reloadForgeMobDropPolicy();
         retrieveGlobal();
+    }
+
+    private boolean allowsForgeMobDrop(int itemId, int questId) {
+        return !YamlConfig.config.server.USE_FORGE_REBIRTH_MOB_DROP_POLICY
+                || forgeMobDropPolicy.allows(itemId, questId);
+    }
+
+    private void reloadForgeMobDropPolicy() {
+        forgeMobDropPolicy = ForgeMobDropPolicy.load(
+                YamlConfig.config.server.FORGE_MOB_DROP_ITEM_ALLOWLIST);
     }
 }

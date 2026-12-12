@@ -24,8 +24,8 @@
  */
 
 var isPq = true;
-var minPlayers = 5, maxPlayers = 6;
-var minLevel = 51, maxLevel = 70;
+var minPlayers = 1, maxPlayers = 6;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 920010000;
 var exitMap = 920011200;
 var recruitMap = 200080101;
@@ -177,6 +177,8 @@ function isTeamAllJobs(eim) {
 }
 
 function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");
     if (isTeamAllJobs(eim)) {
         var rnd = Math.floor(Math.random() * 4);
         eim.applyEventPlayersItemBuff(2022090 + rnd);
@@ -186,6 +188,7 @@ function afterSetup(eim) {
 function respawnStages(eim) {}
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap);
     player.changeMap(map, map.getPortal(0));
 

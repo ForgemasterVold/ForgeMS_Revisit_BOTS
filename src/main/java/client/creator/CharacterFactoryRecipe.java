@@ -55,7 +55,8 @@ public class CharacterFactoryRecipe {
     public CharacterFactoryRecipe(Job job, int level, int map, int top, int bottom, int shoes, int weapon) {
         this.job = job;
         this.level = level;
-        this.map = map;
+        // ForgeMS shares its introduction across every newly created class family.
+        this.map = server.ForgeStarterService.START;
         this.top = top;
         this.bottom = bottom;
         this.shoes = shoes;

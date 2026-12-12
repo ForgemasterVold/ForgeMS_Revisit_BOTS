@@ -25,6 +25,8 @@ import client.Character;
 import client.Client;
 import net.packet.Packet;
 import net.server.Server;
+import server.maps.AbstractMapObject;
+import server.maps.MapObjectType;
 import tools.PacketCreator;
 
 import java.util.ArrayList;
@@ -534,7 +536,7 @@ public class MiniGame extends AbstractMapObject {
     public void sendSpawnData(Client client) {}
 
     @Override
-    public MapObjectType getType() {
+    public server.maps.MapObjectType getType() {
         return MapObjectType.MINI_GAME;
     }
 }

@@ -67,10 +67,18 @@ import server.CashShop.CashItemFactory;
 import server.SkillbookInformationProvider;
 import server.ThreadManager;
 import server.TimerManager;
+import server.console.ForgeAdminConsole;
+import server.console.remote.RemoteAdminServer;
+import net.server.publicapi.PublicApiServer;
 import server.expeditions.ExpeditionBossLog;
 import server.life.PlayerNPC;
 import server.quest.Quest;
 import service.NoteService;
+import soloMapling.ArtificialPlayer.BotClientHandler;
+import soloMapling.Environment.EnvironmentManager;
+import soloMapling.itemPool.DesirableEquipList;
+import soloMapling.itemPool.EquipMetadataCache;
+import soloMapling.server.MethodScheduler;
 import tools.DatabaseConnection;
 import tools.Pair;
 
@@ -881,6 +889,8 @@ public class Server {
         futures.add(initExecutor.submit(CashItemFactory::loadAllCashItems));
         futures.add(initExecutor.submit(Quest::loadAllQuests));
         futures.add(initExecutor.submit(SkillbookInformationProvider::loadAllSkillbookInformation));
+        futures.add(initExecutor.submit(EquipMetadataCache::initialize));
+        futures.add(initExecutor.submit(DesirableEquipList::load));
         initExecutor.shutdown();
 
         TimeZone.setDefault(TimeZone.getTimeZone(YamlConfig.config.server.TIMEZONE));
@@ -941,11 +951,22 @@ public class Server {
         Duration initDuration = Duration.between(beforeInit, Instant.now());
         log.info("Cosmic is now online after {} ms.", initDuration.toMillis());
 
+        RemoteAdminServer.startIfEnabled();
+        ForgeAdminConsole.start();
+        PublicApiServer.startIfEnabled();
+
         OpcodeConstants.generateOpcodeNames();
         CommandsExecutor.getInstance();
 
         for (Channel ch : this.getAllChannels()) {
             ch.reloadEventScriptManager();
+        }
+
+        // SoloMaple bot system: initialize the shared headless client only after
+        // channels and WZ-derived bot data are ready.
+        BotClientHandler.initHeadlessBotClient();
+        if (YamlConfig.config.server.SPAWN_BOTS_ON_STARTUP) {
+            MethodScheduler.runAfterDelay(EnvironmentManager::environmentLoadStartup, 1000);
         }
     }
 
@@ -1919,6 +1940,10 @@ public class Server {
 
     private synchronized void shutdownInternal(boolean restart) {
         log.info("{} the server!", restart ? "Restarting" : "Shutting down");
+        online = false;
+        PublicApiServer.stopIfRunning();
+        RemoteAdminServer.stopIfRunning();
+        ForgeAdminConsole.stop();
         if (getWorlds() == null) {
             return;//already shutdown
         }

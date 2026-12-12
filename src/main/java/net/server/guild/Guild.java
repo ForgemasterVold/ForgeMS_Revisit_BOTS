@@ -429,46 +429,32 @@ public class Guild {
         return rankTitles[rank - 1];
     }
 
-    public static int createGuild(int leaderId, String name) {
-        try (Connection con = DatabaseConnection.getConnection()) {
-
-            try (PreparedStatement ps = con.prepareStatement("SELECT guildid FROM guilds WHERE name = ?")) {
-                ps.setString(1, name);
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        return 0;
+    public static synchronized int createGuild(int leaderId, String name) {
+        try (Connection con=DatabaseConnection.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps=con.prepareStatement("SELECT guildid FROM characters WHERE id = ? FOR UPDATE")) {
+                    ps.setInt(1,leaderId);
+                    try(ResultSet rs=ps.executeQuery()) {
+                        if(!rs.next() || rs.getInt(1)!=0){con.rollback();return 0;}
                     }
                 }
-            }
-
-            try (PreparedStatement ps = con.prepareStatement("INSERT INTO guilds (`leader`, `name`, `signature`) VALUES (?, ?, ?)")) {
-                ps.setInt(1, leaderId);
-                ps.setString(2, name);
-                ps.setInt(3, (int) System.currentTimeMillis());
-                ps.executeUpdate();
-            }
-
-            final int guildId;
-            try (PreparedStatement ps = con.prepareStatement("SELECT guildid FROM guilds WHERE leader = ?")) {
-                ps.setInt(1, leaderId);
-
-                try (ResultSet rs = ps.executeQuery()) {
-                    rs.next();
-                    guildId = rs.getInt("guildid");
+                try(PreparedStatement ps=con.prepareStatement("SELECT guildid FROM guilds WHERE LOWER(name) = LOWER(?)")) {
+                    ps.setString(1,name);
+                    try(ResultSet rs=ps.executeQuery()){if(rs.next()){con.rollback();return 0;}}
                 }
-            }
-
-            try (PreparedStatement ps = con.prepareStatement("UPDATE characters SET guildid = ? WHERE id = ?")) {
-                ps.setInt(1, guildId);
-                ps.setInt(2, leaderId);
-                ps.executeUpdate();
-            }
-
-            return guildId;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+                int guildId;
+                try(PreparedStatement ps=con.prepareStatement("INSERT INTO guilds (`leader`, `name`, `signature`) VALUES (?, ?, ?)",java.sql.Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setInt(1,leaderId);ps.setString(2,name);ps.setInt(3,(int)System.currentTimeMillis());ps.executeUpdate();
+                    try(ResultSet keys=ps.getGeneratedKeys()) {if(!keys.next())throw new SQLException("No generated guild ID");guildId=keys.getInt(1);}
+                }
+                try(PreparedStatement ps=con.prepareStatement("UPDATE characters SET guildid = ?, guildrank = 1, allianceRank = 5 WHERE id = ? AND guildid = 0")) {
+                    ps.setInt(1,guildId);ps.setInt(2,leaderId);
+                    if(ps.executeUpdate()!=1)throw new SQLException("Guild leader membership changed during creation");
+                }
+                con.commit();return guildId;
+            } catch(SQLException ex) {con.rollback();throw ex;}
+        } catch(SQLException ex) {log.error("Unable to create guild for character {}",leaderId,ex);return 0;}
     }
 
     public int addGuildMember(GuildCharacter mgc, Character chr) {
@@ -673,20 +659,18 @@ public class Guild {
         }
     }
 
-    public boolean increaseCapacity() {
-        if (capacity > 99) {
-            return false;
-        }
-        capacity += 5;
-        this.writeToDB(false);
-
+    public synchronized boolean increaseCapacity() {
+        if(capacity>=100)return false;
+        int next=Math.min(100,capacity+5);
+        try(Connection con=DatabaseConnection.getConnection();
+            PreparedStatement ps=con.prepareStatement("UPDATE guilds SET capacity = ? WHERE guildid = ? AND capacity = ?")) {
+            ps.setInt(1,next);ps.setInt(2,id);ps.setInt(3,capacity);
+            if(ps.executeUpdate()!=1)return false;
+        } catch(SQLException ex) {log.error("Unable to expand guild {}",id,ex);return false;}
+        capacity=next;
         membersLock.lock();
-        try {
-            this.broadcast(GuildPackets.guildCapacityChange(this.id, this.capacity));
-        } finally {
-            membersLock.unlock();
-        }
-
+        try {this.broadcast(GuildPackets.guildCapacityChange(this.id,this.capacity));}
+        finally {membersLock.unlock();}
         return true;
     }
 

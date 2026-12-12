@@ -141,9 +141,12 @@ function setup(level, lobbyid) {
     return eim;
 }
 
-function afterSetup(eim) {}
+function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");}
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap + eim.getIntProperty("lobby"));
     player.changeMap(map, map.getPortal(0));
 }

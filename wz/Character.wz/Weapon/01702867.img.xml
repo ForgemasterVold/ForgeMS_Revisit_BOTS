@@ -1,0 +1,3839 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01702867.img">
+  <imgdir name="30">
+    <imgdir name="alert">
+      <imgdir name="0">
+        <canvas name="effect" width="72" height="82">
+          <string name="_hash" value="d270534de7ee6a458451935c3398560aeba1948e5e22239264a0264758515011"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-38" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="34"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="249" height="226">
+          <string name="_hash" value="2ed752098ad9bad49b5301e1fb7f8def58f8ddc8e716dfd5459f177e3dd91e3b"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="34"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="249" height="228">
+          <string name="_hash" value="90631afaa4ad41a533d46ff1c6ba2cb0231c2cf589847dcaf5839360168b07b4"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="108"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-19" y="34"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fly">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="28"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="29"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="heal">
+      <imgdir name="0">
+        <uol name="effect" value="../../alert/0/effect"/>
+        <uol name="weapon" value="../../alert/1/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="142" height="183">
+          <string name="_hash" value="12b47b195ea392633d14b523ffdd4dc5d5c86a16fc8adce85fad7cacfbab0d06"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="134" y="84"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="44"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="150" height="162">
+          <string name="_hash" value="9ae02c5588c8d5ccdd9a46e200f042d93b354c7cf68512e32c7f4d1645f27b00"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="38" y="128"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="43"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="jump">
+      <imgdir name="0">
+        <canvas name="effect" width="174" height="166">
+          <string name="_hash" value="cc868af65b1003ca6fff8e65a54b1f071e35fa44958ac5581cf642e02a7d7e14"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="78" y="106"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-28" y="34"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="ladder">
+      <imgdir name="0">
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="31"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="32"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="prone">
+      <imgdir name="0">
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-14" y="55"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="proneStab">
+      <imgdir name="0">
+        <canvas name="effect" width="218" height="116">
+          <string name="_hash" value="543d1847aa1fe8fd32cbca3f02fd591c747379aec86ba8fd563d7cd31cb7ca91"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="114" y="18"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <uol name="weapon" value="../../prone/0/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="245" height="201">
+          <string name="_hash" value="96bbbcf5fbcfa345bbd0cb45ef3e984b73a00457fd69b659b43bf8e39591791c"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="146" y="102"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-13" y="56"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="rope">
+      <imgdir name="0">
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="28"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="35"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="shoot1">
+      <imgdir name="0">
+        <canvas name="effect" width="43" height="48">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-42" y="64"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="44"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="214" height="185">
+          <string name="_hash" value="a93a89c767dea241bc2958ab76dcfd476b841f3c5733729bb8af86a4a27dece9"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="107" y="116"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="45"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="244" height="199">
+          <string name="_hash" value="1f589107ce8f9f1e38e956bee26fa88c44b54ec734bb3a3666016cc7ac861d1d"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="136" y="80"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-19" y="46"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="shoot2">
+      <imgdir name="0">
+        <canvas name="effect" width="47" height="81">
+          <string name="_hash" value="d787f1f5813bbd679aa977612a88d0844ca71e2cdcdb2aa6cd389552ca4819f0"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="99"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="41"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="214" height="185">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="104" y="117"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="42"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="244" height="239">
+          <string name="_hash" value="39993ef069b0f8690a0350245d882c2d3ff2f7d2aad3c1453e73d37627c4494b"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="133" y="121"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-22" y="43"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="236" height="197">
+          <string name="_hash" value="1c145d550fc368e85dc77d2156caecddf26a1fbe0ddd95296f57c6b07eccd783"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="130" y="128"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="42"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="192" height="212">
+          <string name="_hash" value="091d18d17b1f4c290a297a3402561c8cdf8fd33911fcc2b7c02a6b4aadc9bf06"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="123" y="125"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="40"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="shootF">
+      <imgdir name="0">
+        <canvas name="effect" width="236" height="245">
+          <string name="_hash" value="8050eb9e80e633c11a819d4612c147e58188fa17d3274702efa37a477ceb67ca"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="138" y="127"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-18" y="45"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="192" height="212">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="128" y="125"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="44"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <uol name="effect" value="../1/effect"/>
+        <uol name="weapon" value="../1/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="sit">
+      <imgdir name="0">
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-19" y="25"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO1">
+      <imgdir name="0">
+        <canvas name="effect" width="206" height="139">
+          <string name="_hash" value="548d3457b06fb13c48a2a9f608b92e027e97e649cfc66837ffbf88e9cb0de69d"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="92" y="54"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="37"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="240" height="176">
+          <string name="_hash" value="25767ef272cc791358727772d35836a51e0f60ccb49de15fe8f85a57f3d918cb"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="81"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="64" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO2">
+      <imgdir name="0">
+        <canvas name="effect" width="211" height="116">
+          <string name="_hash" value="37010acb0977b33823bb45bbb7aa84d4f2d2d0fcb31a04d0c3895d9f6397db43"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="98" y="26"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="35"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="246" height="201">
+          <string name="_hash" value="4c70eda86dae99caba9f4d765d1a3070a7631d3e024c63e839fe42cc8adc7961"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="140" y="95"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="66" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabOF">
+      <imgdir name="0">
+        <canvas name="effect" width="61" height="49">
+          <string name="_hash" value="48e6e5c4e7a2eeba4dd6052336c9b4eda9b290453db76f15a03a13d23aef46fd"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="90" y="9"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-17" y="42"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="200" height="138">
+          <string name="_hash" value="38f125c23539f99a36a028b42839267bbacd3bc10de729dabb0e759dbe5b9353"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="83" y="50"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="37"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="246" height="176">
+          <string name="_hash" value="481f67164f428a73353f0697934924ca7bc3e475c96d158fbb47e35f0e67d7e8"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="125" y="80"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="43"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT1">
+      <imgdir name="0">
+        <canvas name="effect" width="110" height="57">
+          <string name="_hash" value="63478f5ea345a9f0f6f600a680793da09603d6fc02a649e9d016f72d9b693aef"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="8" y="71"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="38"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="223" height="173">
+          <string name="_hash" value="e8b02892269f136275278d3d98221ba9f1a1d6145f0a71305e7b4dece3f7064a"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="99" y="102"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="40"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="250" height="226">
+          <string name="_hash" value="f36abf8d9ffd2dc6c911fe50db68e5146380bbe6cafc404ae799132a24713e35"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="136" y="112"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="45"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT2">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="94" y="37"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="40"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="213" height="145">
+          <string name="_hash" value="83d5677bff555807e655b07de169b364390e08aca652bac2dd27ef269091c682"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="93" y="53"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-30" y="43"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="247" height="219">
+          <string name="_hash" value="663746c32c350d3e4d287fa63601ec628f9498c58093a5f1e1399860246a5e05"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="125"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="46"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabTF">
+      <imgdir name="0">
+        <canvas name="effect" width="61" height="97">
+          <string name="_hash" value="f93e7b89394d87841112ecabc5f545eb772c3cc6cdd92fb524b559a84e4fa26c"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-44" y="103"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-37" y="43"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="113" height="146">
+          <string name="_hash" value="19779b7edd83b54e400974ee59c9c4d1936c905d8379bc4ff09f7e0de54344ce"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-12" y="99"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-35" y="48"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="153" height="188">
+          <string name="_hash" value="2c738789c46c07dd42dac5fec12bc1db566b4d5c35c55f01c57d799a6dd47567"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="33" y="118"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="46" height="46">
+          <string name="_hash" value="7cce6eada6380fecbbeaf2fd78e7ae8c9ecd3798041bc9d544d5df22c434b1b7"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="17" y="61"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <uol name="effect" value="../../stabT1/2/effect"/>
+        <uol name="weapon" value="../../stabT1/2/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand1">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="31"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand2">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="31"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="33"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="33"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO1">
+      <imgdir name="0">
+        <canvas name="effect" width="202" height="150">
+          <string name="_hash" value="2d9935928f460fa0b5ecff441d37f6c68e32be934aba6cffd463c925be77b5b7"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="95" y="132"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="36"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="112" height="133">
+          <string name="_hash" value="c3e3095a2b9bf8bbec599a22f18be7bee00196685963d017d36e3a17b4a99cc3"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="99" y="130"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="36"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="215" height="214">
+          <string name="_hash" value="e5a242f65de1d73434b0bb22679d4fd6fc876fda0a89181cae92ae1ca30d3fb9"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="111" y="133"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-37" y="43"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO2">
+      <imgdir name="0">
+        <uol name="effect" value="../../heal/2/effect"/>
+        <uol name="weapon" value="../../heal/2/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <uol name="effect" value="../../heal/1/effect"/>
+        <uol name="weapon" value="../../heal/1/weapon"/>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="208" height="215">
+          <string name="_hash" value="59a7b518546cd207c77a31b8335c0accc915ed460be52e57b27a85073c21164f"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="118" y="99"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="42"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO3">
+      <imgdir name="0">
+        <canvas name="effect" width="86" height="152">
+          <string name="_hash" value="6d03c6fe8fffe8055fb494f8d59aac7e302375bdb0ef3e6c87735a5d4d7be05a"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="126"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="45"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="246" height="198">
+          <string name="_hash" value="3bed17111b5b8827cdb2b2c0ded55b24c6fca48a0e8526da8d8141dae40062ff"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="130" y="81"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="43"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="230" height="250">
+          <string name="_hash" value="b324c37392cda2b491f559226de0e22ef0bcf3a05f60e7e35fdb68e431c395b7"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="128" y="134"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-31" y="40"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingOF">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="109">
+          <string name="_hash" value="76417bbd4efedf417bd79ab9a7d1610084b6db2dba7d530f82a62203ef8a3ab6"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-7" y="131"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="158" height="250">
+          <string name="_hash" value="eed37627caeaa8f0bc801834676e48fd3f23dfdf56aec436b9d48e4f1adee24d"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="50" y="125"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="34"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="203" height="188">
+          <string name="_hash" value="6c0d1999f12ee6d96ee0199d3970d0506f507cf5919c733082bbcc3a97161edc"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="136" y="129"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="36"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="238" height="210">
+          <string name="_hash" value="a46c5d41509a2862cd7cf723ebdae86fd932db5d30e990d4f04bd22333da4061"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="127" y="102"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-29" y="42"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingP1">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-43" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-32" y="38"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="202" height="148">
+          <string name="_hash" value="19e0d20e4411a6a2ec1f67f58aaa3332826a906be892d64fdc2c8d8288d0dba3"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="86" y="121"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="40"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="213" height="225">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="123" y="120"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-37" y="37"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingP2">
+      <imgdir name="0">
+        <canvas name="effect" width="43" height="48">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-31" y="55"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="38"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="158" height="244">
+          <string name="_hash" value="a640328126e057cfb3ac00f1a2663c595b00cdcc3e72093d0ed7b7975e01725e"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="89" y="130"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="39"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="237" height="184">
+          <string name="_hash" value="129c7c2cfde92baf237e07b0e763eb9017fedce1888ba6c44643a5e712223bbc"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="113" y="77"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-36" y="37"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingPF">
+      <imgdir name="0">
+        <uol name="effect" value="../../stabTF/0/effect"/>
+        <uol name="weapon" value="../../stabTF/0/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <uol name="effect" value="../../stabTF/1/effect"/>
+        <uol name="weapon" value="../../stabTF/1/weapon"/>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="223" height="217">
+          <string name="_hash" value="174082ccd522d2d706980608b28602c7173e7c9dc61868820eb3461b6efa93a7"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="109" y="115"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="30"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="208" height="216">
+          <string name="_hash" value="f89a9ddf638baa2ef2be17e8fc7868d6118f11e48e2c4937adcc875c7cf731b9"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="126" y="104"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-18" y="41"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT1">
+      <imgdir name="0">
+        <canvas name="effect" width="43" height="48">
+          <string name="_hash" value="6b4bf66a6c48377f0c9dbe7213d49516d427b5a11ec6a3c99cf286555d91a0ad"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-46" y="57"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-32" y="37"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="158" height="250">
+          <string name="_hash" value="6e6e16ef40a6c961cd20cb2b42d878f7d55f20d9e54e6598bfa48a0374b59ea8"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="84" y="132"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="39"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="234" height="184">
+          <string name="_hash" value="5ae789270140f6440be1de10b401e38e36a8edf25235a119b18defd344a382a2"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="107" y="79"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-36" y="37"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT2">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <string name="_hash" value="6f5ad1c1773099340c92d177a0f93623a532049db176a290f6ded922bdca9552"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-33" y="109"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="41"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="208" height="160">
+          <string name="_hash" value="c6855d08b2e19b6edd256ba22f7eafbc129aeabc57341c93296a835536dbd762"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="91" y="132"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="40"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="213" height="225">
+          <string name="_hash" value="660974109564d2d4d97a3afd80611023910c7dae8a2d1f30b035a68bcc08cf7c"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="124" y="120"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-35" y="38"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT3">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <string name="_hash" value="d4a66e6863863d96eca4860f01f568f7b0bad53aefa0515e509f2c0858ff2b19"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="104" y="68"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="38"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="113" height="146">
+          <string name="_hash" value="67480c391a2ad35b37580e2679e5e99bfb042f18fe6b0d3d7b611c71e04e1bfa"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="126" y="96"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-29" y="43"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="215" height="242">
+          <string name="_hash" value="c266c4f56851d7e9854677384c991373b898a6799119124de424f9a2b23382d2"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="109" y="133"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="44"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingTF">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="59" y="28"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-17" y="35"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="155" height="125">
+          <string name="_hash" value="f0a12bdba70c350316797ab876f80d9a37324edbd293addff4a06bfd38da0e37"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="80" y="6"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="38"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="170" height="132">
+          <string name="_hash" value="950d45c6ab6c8b98c49157ba79dc7779a2383d752930df30510d6e566c591c5d"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="53" y="127"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="43"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="250" height="188">
+          <string name="_hash" value="751560e9fa5fe5c4e797dd7112813b274d24eab6ac2f6b294eba1644b5cf7b1c"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="125" y="80"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="40"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="walk1">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <string name="_hash" value="fa4b876dba1711526f84796a998cb72b0ec644f9b6b2cd89609ab899a8edc684"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="32"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <string name="_hash" value="c9f9548cbe6d8d38e5f7f5fbb208bba235bff9e56d3db9884ad1e559cf13f3b1"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <string name="_hash" value="1c7e9a90ded48b035903f88bafc484a9f096b84cf1e6253629e7576656cd8668"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="34"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <string name="_hash" value="40e016f7c1519ac74717a77f6c85fb8360c26e542c779bbc77d21fe07b34f11f"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="35"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="walk2">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="32"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="33"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="34"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <string name="_hash" value="184685a104f1397b18c58cd06dcbf03317827feac005a5c508bb560433fa4c0a"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="35"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+  </imgdir>
+  <uol name="31" value="30"/>
+  <uol name="32" value="30"/>
+  <uol name="33" value="30"/>
+  <uol name="37" value="30"/>
+  <uol name="38" value="30"/>
+  <uol name="40" value="30"/>
+  <uol name="41" value="30"/>
+  <uol name="42" value="30"/>
+  <uol name="43" value="30"/>
+  <uol name="44" value="30"/>
+  <uol name="45" value="30"/>
+  <uol name="46" value="30"/>
+  <uol name="47" value="30"/>
+  <imgdir name="48">
+    <uol name="alert" value="../30/alert"/>
+    <imgdir name="backspin">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="doublefire">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="doubleupper">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="7">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="dragonstrike">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="10">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="11">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="7">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="8">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="9">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="eburster">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="7">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="eorb">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fist">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="10">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="11">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="12">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="13">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="14">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="15">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="16">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="17">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="18">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="19">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="20">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="21">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="22">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="backWeapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="23">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="24">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="7">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="8">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="9">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="ladder" value="../30/ladder"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="rope" value="../30/rope"/>
+    <imgdir name="screw">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="shoot1" value="../30/shoot1"/>
+    <uol name="shoot2" value="../30/shoot2"/>
+    <uol name="shootF" value="../30/shootF"/>
+    <uol name="sit" value="../30/sit"/>
+    <imgdir name="somersault">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="6">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="7">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="8">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponOverArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="stabT1" value="../30/stabT1"/>
+    <uol name="stabT2" value="../30/stabT2"/>
+    <uol name="stabTF" value="../30/stabTF"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="stand2" value="../30/stand2"/>
+    <imgdir name="straight">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="swingP1" value="../30/swingP1"/>
+    <uol name="swingP2" value="../30/swingP2"/>
+    <uol name="swingPF" value="../30/swingPF"/>
+    <uol name="swingT1" value="../30/swingT1"/>
+    <uol name="swingT2" value="../30/swingT2"/>
+    <uol name="swingT3" value="../30/swingT3"/>
+    <uol name="swingTF" value="../30/swingTF"/>
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="walk2" value="../30/walk2"/>
+  </imgdir>
+  <imgdir name="49">
+    <imgdir name="alert">
+      <imgdir name="0">
+        <canvas name="effect" width="72" height="82">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-38" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="34"/>
+          <string name="z" value="weaponOverHand"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="249" height="95">
+          <string name="_hash" value="ff4cd597f4fb73b1e11472aea718d0cd8fec62579cd1ca92b512124a205c98bb"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-20" y="34"/>
+          <string name="z" value="weaponOverHand"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="249" height="214">
+          <string name="_hash" value="9d4836375058f09244001c7db95bf99d16ec714781e90a4846d4884cd2bc3368"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="108"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-19" y="34"/>
+          <string name="z" value="weaponOverHand"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="coolingeffect">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="doublefire">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fake">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowArm"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fireburner">
+      <uol name="0" value="../coolingeffect/0"/>
+      <uol name="1" value="../coolingeffect/1"/>
+      <uol name="2" value="../coolingeffect/2"/>
+      <uol name="3" value="../coolingeffect/3"/>
+    </imgdir>
+    <imgdir name="fly">
+      <imgdir name="0">
+        <canvas name="effect" width="125" height="142">
+          <string name="_hash" value="f767162a6fbb172620fff3d812008a958c82416a8c9b8d223247bd43c06f2896"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="38" y="71"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="28"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="148" height="165">
+          <string name="_hash" value="4c175afb0f1271c5188673b3eda27c089fd91b11d289ba9661455592b8ad8148"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="51" y="89"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="29"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="homing">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="jump">
+      <imgdir name="0">
+        <canvas name="effect" width="174" height="166">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="78" y="106"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-28" y="34"/>
+          <string name="z" value="weaponOverGlove"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="ladder" value="../30/ladder"/>
+    <imgdir name="prone">
+      <imgdir name="0">
+        <canvas name="effect" width="218" height="116">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="114" y="18"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-14" y="55"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="proneStab">
+      <imgdir name="0">
+        <uol name="effect" value="../../prone/0/effect"/>
+        <uol name="weapon" value="../../prone/0/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="245" height="201">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="146" y="102"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-13" y="56"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="rope" value="../30/rope"/>
+    <imgdir name="shoot2">
+      <imgdir name="0">
+        <canvas name="effect" width="47" height="81">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="99"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="41"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="sit" value="../30/sit"/>
+    <imgdir name="stabO1">
+      <imgdir name="0">
+        <canvas name="effect" width="206" height="139">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="92" y="54"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="37"/>
+          <string name="z" value="weaponOverArmBelowHead"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="240" height="176">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="139" y="81"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="64" y="38"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO2">
+      <imgdir name="0">
+        <canvas name="effect" width="211" height="116">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="98" y="26"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="35"/>
+          <string name="z" value="weaponOverArmBelowHead"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="246" height="201">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="140" y="95"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="66" y="38"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT2">
+      <imgdir name="1">
+        <canvas name="effect" width="208" height="144">
+          <string name="_hash" value="283dfa9724a170a14c6ffed506167a74de76407f00fa02677a94374f20e9f1e4"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="93" y="52"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-30" y="43"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand1">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="31"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO3">
+      <imgdir name="0">
+        <canvas name="effect" width="86" height="152">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="126"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-27" y="45"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="246" height="198">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="130" y="81"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="43"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="230" height="250">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="128" y="134"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-31" y="40"/>
+          <string name="z" value="weaponBelowBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingOF">
+      <imgdir name="3">
+        <canvas name="effect" width="250" height="215">
+          <string name="_hash" value="42e54a44fd9c53a4d9a9cdd662b60bf44178f88835d9c53e6bb5ebef5c881298"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="130" y="124"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-29" y="42"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingP1">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-43" y="107"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-32" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="202" height="148">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="86" y="121"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="40"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="213" height="225">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="123" y="120"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-37" y="37"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingP2">
+      <imgdir name="0">
+        <canvas name="effect" width="43" height="48">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-31" y="55"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-23" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="158" height="244">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="89" y="130"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="39"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="237" height="184">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="113" y="77"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-36" y="37"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingPF">
+      <imgdir name="3">
+        <canvas name="effect" width="208" height="216">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="126" y="104"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-18" y="41"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT1">
+      <imgdir name="0">
+        <canvas name="effect" width="43" height="48">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-46" y="57"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-32" y="37"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="158" height="250">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="84" y="132"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="39"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="234" height="236">
+          <string name="_hash" value="2d1711c53d17b864f936c6eb0976360af03031c0551e8af009f7d60f121e9655"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="107" y="131"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-36" y="37"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT2">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-33" y="109"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-21" y="41"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="208" height="160">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="91" y="132"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-26" y="40"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="231" height="216">
+          <string name="_hash" value="1dd99887e3e0e8539215f07791f25da32198de84c61a0fd8fdf51aea9a7e39cc"/>
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="124" y="100"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-35" y="38"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT3">
+      <imgdir name="0">
+        <canvas name="effect" width="75" height="94">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="104" y="68"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="38"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="113" height="146">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="126" y="96"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-29" y="43"/>
+          <string name="z" value="weaponOverBody"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="215" height="242">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="109" y="133"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-34" y="44"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="walk1">
+      <imgdir name="0">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="34" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="32"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="33"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="36" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-24" y="34"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="effect" width="1" height="1">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="0" y="0"/>
+          <string name="z" value="characterEnd"/>
+        </canvas>
+        <canvas name="weapon" width="35" height="45">
+          <imgdir name="map">
+            <vector name="navel" x="0" y="0"/>
+          </imgdir>
+          <vector name="origin" x="-25" y="35"/>
+          <string name="z" value="weapon"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <int name="cash" value="1"/>
+    <canvas name="icon" width="31" height="36">
+      <string name="_hash" value="8009aa45ddb5bff0b1595252fa43fae94f3eac896572949fb834f140e2656bf0"/>
+      <vector name="origin" x="-1" y="34"/>
+    </canvas>
+    <canvas name="iconRaw" width="31" height="36">
+      <string name="_hash" value="20f277df696a56e43415050c07c49521581fd54faa3a7543aaa0de7342533469"/>
+      <vector name="origin" x="-1" y="34"/>
+    </canvas>
+    <string name="islot" value="Wp"/>
+    <int name="reqDEX" value="0"/>
+    <int name="reqINT" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqLUK" value="0"/>
+    <int name="reqSTR" value="0"/>
+    <string name="vslot" value="Wp"/>
+  </imgdir>
+</imgdir>

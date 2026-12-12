@@ -451,7 +451,7 @@ public class PacketCreator {
             return;
         }
         p.writeByte(equip.getUpgradeSlots()); // upgrade slots
-        p.writeByte(equip.getLevel()); // level
+        p.writeShort(equip.getLevel()); // ForgeMS matched client: unsigned 16-bit successful-scroll count
         p.writeShort(equip.getStr()); // str
         p.writeShort(equip.getDex()); // dex
         p.writeShort(equip.getInt()); // int
@@ -1965,13 +1965,6 @@ public class PacketCreator {
 
         p.writeShort(chr.getJob().getId());
 
-                /* replace "p.writeShort(chr.getJob().getId())" with this snippet for 3rd person FJ animation on all classes
-                if (chr.getJob().isA(Job.HERMIT) || chr.getJob().isA(Job.DAWNWARRIOR2) || chr.getJob().isA(Job.NIGHTWALKER2)) {
-			p.writeShort(chr.getJob().getId());
-                } else {
-			p.writeShort(412);
-                }*/
-
         addCharLook(p, chr, false);
         p.writeInt(chr.getInventory(InventoryType.CASH).countById(ItemId.HEART_SHAPED_CHOCOLATE));
         p.writeInt(chr.getItemEffect());
@@ -2307,6 +2300,7 @@ public class PacketCreator {
 
     public static Packet summonAttack(int cid, int summonOid, byte direction, List<SummonAttackTarget> targets) {
         OutPacket p = OutPacket.create(SendOpcode.SUMMON_ATTACK);
+        var entries=new java.util.ArrayList<net.server.channel.handlers.WideDamageProtocol.Entry>();
         //b2 00 29 f7 00 00 9a a3 04 00 c8 04 01 94 a3 04 00 06 ff 2b 00
         p.writeInt(cid);
         p.writeInt(summonOid);
@@ -2316,9 +2310,12 @@ public class PacketCreator {
         for (SummonAttackTarget target : targets) {
             p.writeInt(target.monsterOid()); // oid
             p.writeByte(6); // who knows
-            p.writeInt(target.damage()); // damage
+            var line=new net.server.channel.handlers.WideDamageProtocol.Line(target.damage(),false);
+            entries.add(new net.server.channel.handlers.WideDamageProtocol.Entry(p.getBytes().length,line));
+            p.writeInt(line.legacy()); // legacy view plus exact magnitude in the trailer
         }
 
+        net.server.channel.handlers.WideDamageProtocol.append(p,entries);
         return p;
     }
 
@@ -2345,8 +2342,9 @@ public class PacketCreator {
                                           int numAttackedAndDamage, Map<Integer, AttackTarget> targets, int speed,
                                           int direction, int display) {
         final OutPacket p = OutPacket.create(SendOpcode.CLOSE_RANGE_ATTACK);
-        addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, 0, targets, speed, direction,
+        var wideEntries = addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, 0, targets, speed, direction,
                 display);
+        net.server.channel.handlers.WideDamageProtocol.append(p,wideEntries);
         return p;
     }
 
@@ -2354,9 +2352,10 @@ public class PacketCreator {
                                       int projectile, Map<Integer, AttackTarget> targets, int speed, int direction,
                                       int display) {
         final OutPacket p = OutPacket.create(SendOpcode.RANGED_ATTACK);
-        addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, projectile, targets, speed, direction,
+        var wideEntries = addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, projectile, targets, speed, direction,
                 display);
         p.writeInt(0);
+        net.server.channel.handlers.WideDamageProtocol.append(p,wideEntries);
         return p;
     }
 
@@ -2364,17 +2363,19 @@ public class PacketCreator {
                                      Map<Integer, AttackTarget> targets, int charge, int speed, int direction,
                                      int display) {
         final OutPacket p = OutPacket.create(SendOpcode.MAGIC_ATTACK);
-        addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, 0, targets, speed, direction,
+        var wideEntries = addAttackBody(p, chr, skill, skilllevel, stance, numAttackedAndDamage, 0, targets, speed, direction,
                 display);
         if (charge != -1) {
             p.writeInt(charge);
         }
+        net.server.channel.handlers.WideDamageProtocol.append(p,wideEntries);
         return p;
     }
 
-    private static void addAttackBody(OutPacket p, Character chr, int skill, int skilllevel, int stance,
+    private static java.util.List<net.server.channel.handlers.WideDamageProtocol.Entry> addAttackBody(OutPacket p, Character chr, int skill, int skilllevel, int stance,
                                       int numAttackedAndDamage, int projectile, Map<Integer, AttackTarget> targets,
                                       int speed, int direction, int display) {
+        var wideEntries=new java.util.ArrayList<net.server.channel.handlers.WideDamageProtocol.Entry>();
         p.writeInt(chr.getId());
         p.writeByte(numAttackedAndDamage);
         p.writeByte(0x5B);//?
@@ -2396,11 +2397,16 @@ public class PacketCreator {
                 if (skill == ChiefBandit.MESO_EXPLOSION) {
                     p.writeByte(value.damageLines().size());
                 }
-                for (Integer damageLine : value.damageLines()) {
-                    p.writeInt(damageLine);
+                for (int i=0;i<value.damageLines().size();i++) {
+                    var line=value.wideLines().isEmpty()
+                            ? new net.server.channel.handlers.WideDamageProtocol.Line(net.server.channel.handlers.PlayerDamage.decodeHitDamage(value.damageLines().get(i)),net.server.channel.handlers.PlayerDamage.isCriticalHit(value.damageLines().get(i)))
+                            : value.wideLines().get(i);
+                    wideEntries.add(new net.server.channel.handlers.WideDamageProtocol.Entry(p.getBytes().length,line));
+                    p.writeInt(line.legacy());
                 }
             }
         }
+            return wideEntries;
     }
 
     public static Packet throwGrenade(int cid, Point pos, int keyDown, int skillId, int skillLevel) { // packets found thanks to GabrielSin
@@ -3264,6 +3270,14 @@ public class PacketCreator {
      * @param owner
      * @return
      */
+    /**
+     * Compatibility overload for map/shop code that has a Character rather
+     * than a precomputed owner flag. Keeps the ForgeMS boolean API intact.
+     */
+    public static Packet getPlayerShop(PlayerShop shop, Character player) {
+        return getPlayerShop(shop, shop.isOwner(player));
+    }
+
     public static Packet getPlayerShop(PlayerShop shop, boolean owner) {
         final OutPacket p = OutPacket.create(SendOpcode.PLAYER_INTERACTION);
         p.writeByte(PlayerInteractionHandler.Action.ROOM.getCode());
@@ -4085,7 +4099,17 @@ public class PacketCreator {
     }
 
     public static Packet damageMonster(int oid, int damage) {
-        return damageMonster(oid, damage, 0, 0);
+        return damageMonster(oid,(long)damage);
+    }
+
+    public static Packet damageMonster(int oid,long damage) {
+        if(damage<0)return damageMonster(oid,(int)Math.max(Integer.MIN_VALUE,damage),0,0);
+        final OutPacket p=OutPacket.create(SendOpcode.DAMAGE_MONSTER);
+        p.writeInt(oid);p.writeByte(0);
+        var line=new net.server.channel.handlers.WideDamageProtocol.Line(damage,false);
+        int offset=p.getBytes().length;p.writeInt(line.legacy());p.writeInt(0);p.writeInt(0);
+        net.server.channel.handlers.WideDamageProtocol.append(p,List.of(new net.server.channel.handlers.WideDamageProtocol.Entry(offset,line)));
+        return p;
     }
 
     public static Packet healMonster(int oid, int heal, int curhp, int maxhp) {

@@ -104,10 +104,12 @@ var status = -1;
 var eim;
 
 function start() {
+    if (forgeSoloBegin()) return;
     action(1, 0, 0);
 }
 
 function action(mode, type, selection) {
+    if (forgeSoloPuzzle != null) { forgeSoloReply(mode); return; }
     eim = cm.getEventInstance();
 
     if (mode == -1) {
@@ -280,4 +282,63 @@ function action(mode, type, selection) {
             cm.dispose();
         }
     }
+}
+
+
+// Solo placement guesses replace only simultaneous bodies, not the stage reward or gate.
+var forgeSoloPuzzle = null;
+function forgeSoloEligible(e, required) {
+    return e != null && e.getPlayerCount() > 0 && e.getPlayerCount() < required && e.isEventLeader(cm.getPlayer());
+}
+function forgeSoloReply(mode) {
+    var p = forgeSoloPuzzle;
+    forgeSoloPuzzle = null;
+    var e = cm.getEventInstance();
+    if (mode != 1 || !forgeSoloEligible(e, p.required) || cm.getMapId() != p.map) { cm.dispose(); return; }
+    var raw = String(cm.getText()).replace(/^\s+|\s+$/g, "");
+    if (!/^\d(?:\s*,\s*\d)*$/.test(raw)) { cm.sendOk("Enter the requested numbers separated by commas."); cm.dispose(); return; }
+    var guess = raw.split(/\s*,\s*/);
+    var total = 0, correct = 0;
+    if (guess.length != p.target.length) { cm.sendOk("Enter exactly " + p.target.length + " numbers."); cm.dispose(); return; }
+    for (var i = 0; i < guess.length; i++) {
+        var n = Number(guess[i]);
+        if (n > p.max) { cm.sendOk("Each position must be between 0 and " + p.max + "."); cm.dispose(); return; }
+        total += n;
+        if (n == Number(p.target[i])) correct++;
+    }
+    if (total != p.total) { cm.sendOk("Your placements must total " + p.total + "."); cm.dispose(); return; }
+    if (correct == guess.length) {
+        p.clear(e);
+        cm.sendOk("Correct! Continue through the stage normally.");
+    } else {
+        e.showWrongEffect();
+        cm.sendOk("That combination is incorrect. " + correct + " of " + guess.length + " positions match. Talk to me to try again.");
+    }
+    cm.dispose();
+}
+function forgeSoloAsk(target, total, max, clear) {
+    forgeSoloPuzzle = {map:cm.getMapId(), target:target, total:total, max:max, clear:clear, required:total};
+    cm.sendGetText("#eSmall-party puzzle assist#n\r\nEnter the number of players you would place at each numbered position, separated by commas. Enter " + target.length + " numbers, totaling " + total + ". Each number is 0 to " + max + ".\r\nThis replaces simultaneous platform occupancy; the hidden combination remains unchanged.");
+    return true;
+}
+
+function forgeSoloBegin() {
+ var e = cm.getEventInstance(), m = cm.getMapId();
+ if (!forgeSoloEligible(e,3) || m < 103000800 || m > 103000803) return false;
+ if (m == 103000800 && e.getProperty("1stageclear") == null) {
+  if(e.getPlayerCount()!=1)return false;
+  var question = e.gridCheck(cm.getPlayer());
+  if (question < 1) { question=Math.floor(Math.random()*stage1Questions.length)+1; e.gridInsert(cm.getPlayer(),question); }
+  var answer=stage1Answers[question-1];
+  if(cm.itemQuantity(4001007)==answer) { cm.gainItem(4001007,-answer); clearStage(1,e,m); e.gridClear(); cm.sendOk("Correct! You collected the required coupons. Continue to the next stage."); }
+  else cm.sendOk(stage1Questions[question-1]+"\\r\\nSolo run: collect the coupons yourself and bring exactly that many back to me.");
+  cm.dispose(); return true;
+ }
+ if (m == 103000800) return false;
+ var n = m - 103000800 + 1;
+ if (e.getProperty(n + "stageclear") != null) return false;
+ var combos = n == 2 ? stage2Combos : (n == 3 ? stage3Combos : stage4Combos);
+ var key = "stg" + n + "Property", c = e.getProperty(key);
+ if (c == null) { c = Math.floor(Math.random() * combos.length); e.setProperty(key, String(c)); }
+ return forgeSoloAsk(combos[Number(c)], 3, 1, function(e) { clearStage(n,e,m); });
 }

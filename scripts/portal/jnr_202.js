@@ -1,5 +1,5 @@
 function enter(pi) {
-    if (pi.getMap().getReactorByName("jnr32_out").getState() == 1) {
+    if ((pi.getMap().getReactorByName("jnr32_out").getState() == 1) || (pi.getEventInstance() != null && pi.getEventInstance().getPlayerCount() > 0 && pi.getEventInstance().getPlayerCount() < 4)) {
         pi.playPortalSound();
         pi.warp(926110200, 2);
         return true;

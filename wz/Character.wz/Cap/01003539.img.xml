@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01003539.img">
+  <imgdir name="alert">
+    <imgdir name="0">
+      <canvas name="default" width="36" height="17">
+        <string name="_hash" value="ba88ddb8ad3e75e675b86e8bcf35b283ece08709f8c241b870f023647719e632"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="15" y="21"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="backDefault">
+    <canvas name="default" width="37" height="21">
+      <string name="_hash" value="9ebe5f0851f67ac288d10bfe9a1b87e498696b58c3f68ab5b05fecf61caa93cb"/>
+      <imgdir name="map">
+        <vector name="brow" x="0" y="0"/>
+      </imgdir>
+      <vector name="origin" x="14" y="23"/>
+      <string name="z" value="capOverHair"/>
+    </canvas>
+  </imgdir>
+  <imgdir name="default">
+    <uol name="default" value="../alert/0/default"/>
+  </imgdir>
+  <imgdir name="fly">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="heal">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <int name="cash" value="1"/>
+    <canvas name="icon" width="33" height="26">
+      <string name="_hash" value="3438b03eec9f72414da1d01fe0ecd99599afcda294202ad6b36e6a9bc01abbd4"/>
+      <vector name="origin" x="0" y="26"/>
+    </canvas>
+    <canvas name="iconRaw" width="33" height="18">
+      <string name="_hash" value="dc3e91bb9cf2b4272e0b4185aa6f5773fd34f04ff1b2f7da892250958338a245"/>
+      <vector name="origin" x="0" y="26"/>
+    </canvas>
+    <string name="islot" value="Cp"/>
+    <int name="reqDEX" value="0"/>
+    <int name="reqINT" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqLUK" value="0"/>
+    <int name="reqSTR" value="0"/>
+    <string name="vslot" value="CpH5"/>
+  </imgdir>
+  <imgdir name="jump">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="ladder">
+    <imgdir name="0">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="prone">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="proneStab">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="rope">
+    <imgdir name="0">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shoot1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shoot2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="4">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shootF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="sit">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabO1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabO2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabOF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabT1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabT2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabTF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stand1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stand2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingO1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingO2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingO3">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingOF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingP1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingP2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingPF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT3">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingTF">
+    <imgdir name="0">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+</imgdir>

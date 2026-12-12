@@ -161,7 +161,7 @@ public class CashShop {
         }
 
         public boolean isOnSale() {
-            return onSale;
+            return onSale && !CashItemFactory.isRestrictedSale(itemId);
         }
 
         public Item toItem() {
@@ -178,7 +178,7 @@ public class CashShop {
                 item = new Item(itemId, (byte) 0, count, petid);
             }
 
-            if (ItemConstants.EXPIRING_ITEMS) {
+            if (ItemConstants.EXPIRING_ITEMS && !server.progression.ForgeNxItemPolicy.isPermanent(itemId)) {
                 if (period == 1) {
                     switch (itemId) {
                         case ItemId.DROP_COUPON_2X_4H,
@@ -249,6 +249,8 @@ public class CashShop {
                 loadedItems.put(sn, new CashItem(sn, itemId, price, period, count, onSale));
             }
             CashItemFactory.items = loadedItems;
+            server.progression.ForgeNxItemPolicy.registerCommodities(
+                    loadedItems.values().stream().map(CashItem::getItemId).toList());
 
             Map<Integer, List<Integer>> loadedPackages = new HashMap<>();
             for (Data cashPackage : etc.getData("CashPackage.img").getChildren()) {
@@ -282,7 +284,7 @@ public class CashShop {
 
             List<CashItem> itemPool = items.values().stream()
                     .filter(CashItem::isOnSale)
-                    .filter(cashItem -> !ItemId.isCashPackage(cashItem.itemId))
+                    .filter(cashItem -> !ItemId.isCashPackage(cashItem.itemId) && cashItem.isOnSale())
                     .toList();
             return Optional.of(getRandomItem(itemPool));
         }
@@ -309,6 +311,14 @@ public class CashShop {
             return packages.containsKey(itemId);
         }
 
+        public static boolean isRestrictedSale(int itemId) {
+            if (itemId == server.progression.ForgeNxItemPolicy.FRAMELESS_GLASSES) return true;
+            List<Integer> contents = packages.get(itemId);
+            if (contents == null) return false;
+            return contents.stream().map(items::get).filter(java.util.Objects::nonNull)
+                    .anyMatch(item -> item.itemId == server.progression.ForgeNxItemPolicy.FRAMELESS_GLASSES);
+        }
+
         public static List<SpecialCashItem> getSpecialCashItems() {
             return specialcashitems;
         }
@@ -317,7 +327,7 @@ public class CashShop {
     public record CashShopSurpriseResult(Item usedCashShopSurprise, Item reward) {
     }
 
-    public int getCash(int type) {
+    public synchronized int getCash(int type) {
         return switch (type) {
             case NX_CREDIT -> nxCredit;
             case MAPLE_POINT -> maplePoint;
@@ -327,7 +337,7 @@ public class CashShop {
 
     }
 
-    public void gainCash(int type, int cash) {
+    public synchronized void gainCash(int type, int cash) {
         switch (type) {
             case NX_CREDIT -> nxCredit += cash;
             case MAPLE_POINT -> maplePoint += cash;
@@ -480,7 +490,7 @@ public class CashShop {
         notes--;
     }
 
-    public void save(Connection con) throws SQLException {
+    public synchronized void save(Connection con) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("UPDATE `accounts` SET `nxCredit` = ?, `maplePoint` = ?, `nxPrepaid` = ? WHERE `id` = ?")) {
             ps.setInt(1, nxCredit);
             ps.setInt(2, maplePoint);

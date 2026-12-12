@@ -24,6 +24,9 @@ package server.maps;
 import client.Character;
 import client.Client;
 import client.SkillFactory;
+import server.maps.AbstractAnimatedMapObject;
+import server.maps.MapObjectType;
+import server.maps.SummonMovementType;
 import tools.PacketCreator;
 
 import java.awt.*;
@@ -89,7 +92,7 @@ public class Summon extends AbstractAnimatedMapObject {
     }
 
     @Override
-    public MapObjectType getType() {
+    public server.maps.MapObjectType getType() {
         return MapObjectType.SUMMON;
     }
 

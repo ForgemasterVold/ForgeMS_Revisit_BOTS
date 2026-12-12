@@ -27,11 +27,17 @@ package server.events.gm;
  */
 public class Event {
     private final int mapid;
+    private final String name;
     private int limit;
 
     public Event(int mapid, int limit) {
+        this(mapid, limit, "Event");
+    }
+
+    public Event(int mapid, int limit, String name) {
         this.mapid = mapid;
         this.limit = limit;
+        this.name = name == null || name.isBlank() ? "Event" : name;
     }
 
     public int getMapId() {
@@ -42,6 +48,10 @@ public class Event {
         return limit;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void minusLimit() {
         this.limit--;
     }
@@ -49,4 +59,4 @@ public class Event {
     public void addLimit() {
         this.limit++;
     }
-}  
+}

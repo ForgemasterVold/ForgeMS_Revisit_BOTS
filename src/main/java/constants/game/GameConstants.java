@@ -304,6 +304,8 @@ public class GameConstants {
             530000, 550000, 570000, 590000, 610000, 630000, 650000, 670000, 690000, 710000, 730000, 750000, 770000, 790000, 810000, 830000, 850000, 870000, 890000, 910000};
 
     public static String getJobName(int jobid) {
+        String northernRole = ForgeExplorerRoles.nameOf(jobid);
+        if (northernRole != null) return northernRole;
         String name = jobNames.get(jobid);
 
         if (name == null) {
@@ -478,7 +480,7 @@ public class GameConstants {
                 return 120;   // 3rd job
 
             default:
-                return (job.getId() / 1000 == 1) ? 120 : 200;   // 4th job: cygnus is 120, rest is 200
+                return 200;   // All final advancements share the ForgeMS level-200 cap
         }
     }
 

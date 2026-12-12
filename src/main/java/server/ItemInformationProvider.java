@@ -1062,12 +1062,18 @@ public class ItemInformationProvider {
     }
 
     public Item scrollEquipWithId(Item equip, int scrollId, boolean usingWhiteScroll, int vegaItemId, boolean isGM) {
-        boolean assertGM = (isGM && YamlConfig.config.server.USE_PERFECT_GM_SCROLL);
+        return scrollEquipWithId(equip, scrollId, usingWhiteScroll, vegaItemId, isGM, false);
+    }
+
+    public Item scrollEquipWithId(Item equip, int scrollId, boolean usingWhiteScroll, int vegaItemId,
+                                  boolean isGM, boolean perfectGmReward) {
+        if (perfectGmReward && !isGM) throw new IllegalArgumentException("Perfect reward scrolling requires GM authority");
+        boolean assertGM = isGM; // GM accounts always succeed; this policy is independent of configuration.
 
         if (equip instanceof Equip nEquip) {
             Map<String, Integer> stats = this.getEquipStats(scrollId);
 
-            if (((nEquip.getUpgradeSlots() > 0 || ItemConstants.isCleanSlate(scrollId))) || assertGM) {
+            if (((nEquip.getUpgradeSlots() > 0 || ItemConstants.isCleanSlate(scrollId))) || isGM) {
                 double prop = (double) stats.get("success");
 
                 switch (vegaItemId) {
@@ -1086,7 +1092,9 @@ public class ItemInformationProvider {
                         break;
                 }
 
-                if (assertGM || rollSuccessChance(prop)) {
+                if (assertGM
+                        || YamlConfig.config.server.USE_100_PERCENT_SCROLL_SUCCESS
+                        || rollSuccessChance(prop)) {
                     short flag = nEquip.getFlag();
                     switch (scrollId) {
                         case ItemId.SPIKES_SCROLL:
@@ -1116,18 +1124,17 @@ public class ItemInformationProvider {
                             break;
                     }
                     if (!ItemConstants.isCleanSlate(scrollId)) {
-                        if (!assertGM && !ItemConstants.isModifierScroll(scrollId)) {   // issue with modifier scrolls taking slots found thanks to Masterrulax, justin, BakaKnyx
+                        if (!isGM && !ItemConstants.isModifierScroll(scrollId)) {   // issue with modifier scrolls taking slots found thanks to Masterrulax, justin, BakaKnyx
                             nEquip.setUpgradeSlots((byte) (nEquip.getUpgradeSlots() - 1));
                         }
-                        nEquip.setLevel((byte) (nEquip.getLevel() + 1));
+                        nEquip.setLevel(Math.min(Equip.MAX_SCROLL_LEVEL, nEquip.getLevel() + 1));
                     }
                 } else {
-                    if (!YamlConfig.config.server.USE_PERFECT_SCROLLING && !usingWhiteScroll && !ItemConstants.isCleanSlate(scrollId) && !assertGM && !ItemConstants.isModifierScroll(scrollId)) {
+                    if (!YamlConfig.config.server.USE_PERFECT_SCROLLING && !usingWhiteScroll && !ItemConstants.isCleanSlate(scrollId) && !isGM && !ItemConstants.isModifierScroll(scrollId)) {
                         nEquip.setUpgradeSlots((byte) (nEquip.getUpgradeSlots() - 1));
                     }
-                    if (Randomizer.nextInt(100) < stats.get("cursed")) {
-                        return null;
-                    }
+                    // ForgeMS scrolling never destroys equipment. Ordinary
+                    // failed attempts still spend their upgrade slot above.
                 }
             }
         }
@@ -1238,6 +1245,7 @@ public class ItemInformationProvider {
                 }
             }
         }
+        server.progression.ForgeNxItemPolicy.applyGlassesStats(nEquip);
         return nEquip.copy();
     }
 
@@ -1250,6 +1258,10 @@ public class ItemInformationProvider {
     }
 
     public Equip randomizeStats(Equip equip) {
+        if (equip.getItemId() == server.progression.ForgeNxItemPolicy.FRAMELESS_GLASSES) {
+            server.progression.ForgeNxItemPolicy.applyGlassesStats(equip);
+            return equip;
+        }
         equip.setStr(getRandStat(equip.getStr(), 5));
         equip.setDex(getRandStat(equip.getDex(), 5));
         equip.setInt(getRandStat(equip.getInt(), 5));
@@ -1276,6 +1288,10 @@ public class ItemInformationProvider {
     }
 
     public Equip randomizeUpgradeStats(Equip equip) {
+        if (equip.getItemId() == server.progression.ForgeNxItemPolicy.FRAMELESS_GLASSES) {
+            server.progression.ForgeNxItemPolicy.applyGlassesStats(equip);
+            return equip;
+        }
         equip.setStr(getRandUpgradedStat(equip.getStr(), 2));
         equip.setDex(getRandUpgradedStat(equip.getDex(), 2));
         equip.setInt(getRandUpgradedStat(equip.getInt(), 2));
@@ -1392,6 +1408,7 @@ public class ItemInformationProvider {
     }
 
     public boolean isLootRestricted(int itemId) {
+        if (isCash(itemId) || constants.inventory.ItemConstants.isPet(itemId)) return false;
         if (dropRestrictionCache.containsKey(itemId)) {
             return dropRestrictionCache.get(itemId);
         }

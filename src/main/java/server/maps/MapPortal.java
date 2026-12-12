@@ -21,6 +21,9 @@
 */
 package server.maps;
 
+import server.maps.GenericPortal;
+import server.maps.Portal;
+
 public class MapPortal extends GenericPortal {
     public MapPortal() {
         super(Portal.MAP_PORTAL);

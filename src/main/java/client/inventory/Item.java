@@ -165,11 +165,12 @@ public class Item implements Comparable<Item> {
     }
 
     public long getExpiration() {
-        return expiration;
+        return server.progression.ForgeNxItemPolicy.expiration(id, expiration);
     }
 
     public void setExpiration(long expire) {
-        this.expiration = !ItemConstants.isPermanentItem(id) ? expire : ItemConstants.isPet(id) ? Long.MAX_VALUE : -1;
+        long normalized = server.progression.ForgeNxItemPolicy.expiration(id, expire);
+        this.expiration = !ItemConstants.isPermanentItem(id) ? normalized : ItemConstants.isPet(id) ? Long.MAX_VALUE : -1;
     }
 
     public int getSN() {

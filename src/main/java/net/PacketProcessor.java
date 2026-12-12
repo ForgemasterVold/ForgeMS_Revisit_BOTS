@@ -445,6 +445,10 @@ public final class PacketProcessor {
         registerHandler(RecvOpcode.WATER_OF_LIFE, new UseWaterOfLifeHandler());
         registerHandler(RecvOpcode.ADMIN_CHAT, new AdminChatHandler());
         registerHandler(RecvOpcode.MOVE_DRAGON, new MoveDragonHandler());
+        registerHandler(RecvOpcode.DAILY_CHECKIN, new net.server.channel.handlers.DailyCheckinHandler());
+        registerHandler(RecvOpcode.DAMAGE_SKIN_APPLY, new net.server.channel.handlers.DamageSkinHandler(1));
+        registerHandler(RecvOpcode.DAMAGE_SKIN_PURCHASE, new net.server.channel.handlers.DamageSkinHandler(2));
+        registerHandler(RecvOpcode.DAMAGE_SKIN_READY, new net.server.channel.handlers.DamageSkinHandler(0));
         registerHandler(RecvOpcode.OPEN_ITEMUI, new RaiseUIStateHandler());
         registerHandler(RecvOpcode.USE_ITEMUI, new RaiseIncExpHandler());
         registerHandler(RecvOpcode.CHANGE_QUICKSLOT, new QuickslotKeyMappedModifiedHandler());

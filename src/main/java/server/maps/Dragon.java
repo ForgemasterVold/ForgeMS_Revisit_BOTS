@@ -23,6 +23,8 @@ package server.maps;
 
 import client.Character;
 import client.Client;
+import server.maps.AbstractAnimatedMapObject;
+import server.maps.MapObjectType;
 import tools.PacketCreator;
 
 

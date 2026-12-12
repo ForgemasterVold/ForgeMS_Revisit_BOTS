@@ -23,6 +23,9 @@ package server.maps;
 
 import provider.Data;
 import provider.DataTool;
+import server.maps.GenericPortal;
+import server.maps.MapPortal;
+import server.maps.Portal;
 
 import java.awt.*;
 

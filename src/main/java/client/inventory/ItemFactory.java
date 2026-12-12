@@ -112,12 +112,14 @@ public enum ItemFactory {
         equip.setWatk((short) rs.getInt("watk"));
         equip.setWdef((short) rs.getInt("wdef"));
         equip.setUpgradeSlots((byte) rs.getInt("upgradeslots"));
-        equip.setLevel(rs.getByte("level"));
+        equip.setLevel(rs.getInt("level"));
         equip.setItemExp(rs.getInt("itemexp"));
         equip.setItemLevel(rs.getByte("itemlevel"));
         equip.setExpiration(rs.getLong("expiration"));
         equip.setGiftFrom(rs.getString("giftFrom"));
         equip.setRingId(rs.getInt("ringid"));
+
+        server.progression.ForgeNxItemPolicy.applyGlassesStats(equip);
 
         return equip;
     }

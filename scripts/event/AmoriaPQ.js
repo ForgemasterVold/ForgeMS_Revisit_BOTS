@@ -25,8 +25,8 @@
 
 var isPq = true;
 var onlyMarriedPlayers = true;
-var minPlayers = 6, maxPlayers = 6;
-var minLevel = 40, maxLevel = 255;
+var minPlayers = 1, maxPlayers = 6;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 670010200;
 var exitMap = 670011000;
 var recruitMap = 670010100;
@@ -117,7 +117,7 @@ function getEligibleParty(party) {      //selects, from the given party, the tea
         }
     }
 
-    if (!(hasLeader && eligible.length >= minPlayers && eligible.length <= maxPlayers && mask == 3)) {
+    if (!(hasLeader && eligible.length >= minPlayers && eligible.length <= maxPlayers && (mask == 3 || eligible.length < 6))) {
         eligible = [];
     }
     if (onlyMarriedPlayers && hasNotMarried) {
@@ -194,6 +194,8 @@ function isTeamAllCouple(eim) {     // everyone partner of someone on the team
 }
 
 function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");
     if (isTeamAllCouple(eim)) {
         eim.setIntProperty("marriedGroup", 1);
     }
@@ -202,6 +204,7 @@ function afterSetup(eim) {
 function respawnStages(eim) {}
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap);
     player.changeMap(map, map.getPortal(0));
 }

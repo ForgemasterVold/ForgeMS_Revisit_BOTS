@@ -59,4 +59,20 @@ public class Aran {
     public static final int HEROS_WILL = 21121008;
     public static final int HIDDEN_OVER_DOUBLE = 21120009;
     public static final int HIDDEN_OVER_TRIPLE = 21120010;
+    /** The client emits hidden upgraded attack IDs; their learned level belongs to the passive. */
+    public static int governingSkill(int id) {
+        return switch (id) {
+            case HIDDEN_FULL_DOUBLE, HIDDEN_FULL_TRIPLE -> FULL_SWING;
+            case HIDDEN_OVER_DOUBLE, HIDDEN_OVER_TRIPLE -> OVER_SWING;
+            default -> id;
+        };
+    }
+    public static int comboRequired(int id) {
+        return switch (id) {
+            case COMBO_SMASH, COMBO_DRAIN -> 30;
+            case COMBO_FENRIR -> 100;
+            case COMBO_TEMPEST, COMBO_BARRIER -> 200;
+            default -> 0;
+        };
+    }
 }

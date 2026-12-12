@@ -188,6 +188,7 @@ public final class TakeDamageHandler extends AbstractPacketHandler {
             }
         }
 
+        damage = server.ForgeRebirthAreaBalance.incoming(map.getId(),attacker,damage);
         if (damage == -1) {
             fake = 4020002 + (chr.getJob().getId() / 10 - 40) * 100000;
         }

@@ -84,6 +84,8 @@ import server.life.Element;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Collection;
+import java.util.Collections;
 
 public class SkillFactory {
     private static volatile Map<Integer, Skill> skills = new HashMap<>();
@@ -93,6 +95,9 @@ public class SkillFactory {
         return skills.get(id);
     }
 
+    public static Collection<Skill> getAllSkills() {
+        return Collections.unmodifiableCollection(skills.values());
+    }
     public static void loadAllSkills() {
         final Map<Integer, Skill> loadedSkills = new HashMap<>();
         final DataDirectoryEntry root = datasource.getRoot();

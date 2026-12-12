@@ -926,12 +926,25 @@ public class StatEffect {
     public boolean applyTo(Character chr, Point pos) {
         return applyTo(chr, chr, true, pos, false, 1);
     }
-
+    /**
+     * Grant this buff to {@code target} as if cast by {@code caster}, via the
+     * internal non-primary apply path: the target gets the real, working buff
+     * (stat + icons + foreign aura) with NO MP cost and NO cast animation on them.
+     * Lets SoloMapling bots hand party/support buffs to nearby players and bots.
+     */
+    public boolean applyToTarget(Character caster, Character target) {
+        return applyTo(caster, target, false, null, false, 1);
+    }
     // primary: the player caster of the buff
     private boolean applyTo(Character applyfrom, Character applyto, boolean primary, Point pos, boolean useMaxRange, int affectedPlayers) {
         if (skill && (sourceid == GM.HIDE || sourceid == SuperGM.HIDE)) {
             applyto.toggleHide(false);
             return true;
+        }
+
+        if (primary && isComboReset() && applyfrom.getCombo() < Aran.comboRequired(sourceid)) {
+            applyfrom.sendPacket(PacketCreator.enableActions());
+            return false;
         }
 
         if (primary && isHeal()) {
@@ -959,8 +972,6 @@ public class StatEffect {
             applyto.dispelDebuffs();
         } else if (isCureAllAbnormalStatus()) {
             applyto.purgeDebuffs();
-        } else if (isComboReset()) {
-            applyto.setCombo((short) 0);
         }
         /*if (applyfrom.getMp() < getMpCon()) {
          AutobanFactory.MPCON.addPoint(applyfrom.getAutobanManager(), "mpCon hack for skill:" + sourceid + "; Player MP: " + applyto.getMp() + " MP Needed: " + getMpCon());
@@ -970,6 +981,9 @@ public class StatEffect {
             applyto.sendPacket(PacketCreator.enableActions());
             return false;
         }
+
+        // Only a successful originating cast spends combo; party recipients retain theirs.
+        if (primary && isComboReset()) applyfrom.setCombo((short) 0);
 
         if (moveTo != -1) {
             if (moveTo != applyto.getMapId()) {
@@ -1215,6 +1229,12 @@ public class StatEffect {
         }
         Rectangle bounds = new Rectangle(mylt.x, mylt.y, myrb.x - mylt.x, myrb.y - mylt.y);
         return bounds;
+    }
+    public Rectangle getAttackBox(Point from, boolean facingLeft) {
+        if (lt == null || rb == null) {
+            return null;
+        }
+        return calculateBoundingBox(from, facingLeft);
     }
 
     public int getBuffLocalDuration() {
@@ -1545,7 +1565,7 @@ public class StatEffect {
         return false;
     }
 
-    private boolean isPartyBuff() {
+    public boolean isPartyBuff() {
         if (lt == null || rb == null) {
             return false;
         }

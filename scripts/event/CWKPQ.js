@@ -24,8 +24,8 @@
  */
 
 var isPq = true;
-var minPlayers = 6, maxPlayers = 30;
-var minLevel = 90, maxLevel = 255;
+var minPlayers = 1, maxPlayers = 30;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 610030100;
 var exitMap = 610030020;
 var recruitMap = 610030020;
@@ -89,7 +89,9 @@ function setEventRewards(eim) {
     eim.setEventClearStageMeso(mesoStages);
 }
 
-function afterSetup(eim) {}
+function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");}
 
 function getNameFromList(index, array) {
     return array[index];
@@ -225,6 +227,7 @@ function setup(channel) {
 }
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     eim.dropMessage(5, "[Expedition] " + player.getName() + " has entered the map.");
     var map = eim.getMapInstance(610030100 + (eim.getIntProperty("current_instance") * 100));
     player.changeMap(map, map.getPortal(0));
@@ -357,10 +360,24 @@ function clearPQ(eim) {
     eim.setEventCleared();
 }
 
-function monsterKilled(mob, eim) {}
+function monsterKilled(mob, eim, hasKiller) {
+    if (forgeAssistMonsterKilled(mob,eim,hasKiller)) return;}
 
 function allMonstersDead(eim) {}
 
 function cancelSchedule() {}
 
 function dispose(eim) {}
+
+function forgeAssistMonsterKilled(mob,eim,hasKiller) {
+ var key="forgeAssist:"+mob.getMap().getId(),tag=eim.getProperty(key+":tag");
+ if(tag==null || String(mob.getStats().getName())!=String(tag))return false;
+ if(hasKiller && mob.getHpLong()<=0 && eim.getProperty(key+":state")=="active") {
+  var seen=key+":seen:"+mob.getObjectId();
+  if(eim.getProperty(seen)==null) {
+   eim.setProperty(seen,"true");
+   eim.setProperty(key+":kills",String(Math.min(eim.getIntProperty(key+":target"),eim.getIntProperty(key+":kills")+1)));
+  }
+ }
+ return true;
+}

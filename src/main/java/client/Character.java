@@ -23,6 +23,7 @@
 package client;
 
 import client.autoban.AutobanManager;
+import client.command.commands.ForgeEconomyConstants;
 import client.creator.CharacterFactoryRecipe;
 import client.inventory.Equip;
 import client.inventory.Inventory;
@@ -76,6 +77,7 @@ import constants.skills.Ranger;
 import constants.skills.Shadower;
 import constants.skills.Sniper;
 import constants.skills.ThunderBreaker;
+import constants.skills.UniversalFlashJump;
 import constants.skills.Warrior;
 import net.packet.Packet;
 import net.server.PlayerBuffValueHolder;
@@ -148,6 +150,10 @@ import server.partyquest.MonsterCarnival;
 import server.partyquest.MonsterCarnivalParty;
 import server.partyquest.PartyQuest;
 import server.quest.Quest;
+import service.GoldLeafExchangeService;
+import service.NxRewardService;
+import service.RebirthProgressService;
+import soloMapling.ArtificialPlayer.BotTier;
 import tools.DatabaseConnection;
 import tools.LongTool;
 import tools.PacketCreator;
@@ -226,10 +232,17 @@ public class Character extends AbstractCharacterObject {
     private int omokwins, omokties, omoklosses, matchcardwins, matchcardties, matchcardlosses;
     private int owlSearch;
     private long lastfametime, lastUsedCashItem, lastExpression = 0, lastHealed, lastDeathtime, jailExpiration = -1;
+    private long lifetimeGoldLeavesEarned;
+    private volatile server.DailyCheckinState dailyCheckinState = server.DailyCheckinState.EMPTY;
+    public server.DailyCheckinState getDailyCheckinState() { return dailyCheckinState; }
+    public void setDailyCheckinState(server.DailyCheckinState state) { dailyCheckinState = java.util.Objects.requireNonNull(state); }
+    private long reborns;
     private transient int localstr, localdex, localluk, localint_, localmagic, localwatk;
     private transient int equipmaxhp, equipmaxmp, equipstr, equipdex, equipluk, equipint_, equipmagic, equipwatk, localchairhp, localchairmp;
     private int localchairrate;
     private boolean hidden, equipchanged = true, berserk, hasMerchant, hasSandboxItem = false, whiteChat = false, canRecvPartySearchInvite = true;
+    private boolean autoRebirth;
+    private boolean autoGoldLeaf;
     private boolean equippedMesoMagnet = false, equippedItemPouch = false, equippedPetItemIgnore = false;
     private boolean usedSafetyCharm = false;
     private float autopotHpAlert, autopotMpAlert;
@@ -355,6 +368,7 @@ public class Character extends AbstractCharacterObject {
     private boolean pendingNameChange; //only used to change name on logout, not to be relied upon elsewhere
     private long loginTime;
     private boolean chasing = false;
+    private BotTier botTier = BotTier.getDefaultTier(); // Initialize with default tier (C)
 
     private Character() {
         super.setListener(new AbstractCharacterListener() {
@@ -789,8 +803,8 @@ public class Character extends AbstractCharacterObject {
         return false;
     }
 
-    public int calculateMaxBaseDamage(int watk, WeaponType weapon) {
-        int mainstat, secondarystat;
+    public long calculateMaxBaseDamage(int watk, WeaponType weapon) {
+        long mainstat, secondarystat;
         if (getJob().isA(Job.THIEF) && weapon == WeaponType.DAGGER_OTHER) {
             weapon = WeaponType.DAGGER_THIEVES;
         }
@@ -800,16 +814,16 @@ public class Character extends AbstractCharacterObject {
             secondarystat = localstr;
         } else if (weapon == WeaponType.CLAW || weapon == WeaponType.DAGGER_THIEVES) {
             mainstat = localluk;
-            secondarystat = localdex + localstr;
+            secondarystat = (long) localdex + localstr;
         } else {
             mainstat = localstr;
             secondarystat = localdex;
         }
-        return (int) Math.ceil(((weapon.getMaxDamageMultiplier() * mainstat + secondarystat) / 100.0) * watk);
+        return (long) Math.ceil(((weapon.getMaxDamageMultiplier() * mainstat + secondarystat) / 100.0) * watk);
     }
 
-    public int calculateMaxBaseDamage(int watk) {
-        int maxbasedamage;
+    public long calculateMaxBaseDamage(int watk) {
+        long maxbasedamage;
         Item weapon_item = getInventory(InventoryType.EQUIPPED).getItem((short) -11);
         if (weapon_item != null) {
             maxbasedamage = calculateMaxBaseDamage(watk, ItemInformationProvider.getInstance().getWeaponType(weapon_item.getItemId()));
@@ -820,8 +834,8 @@ public class Character extends AbstractCharacterObject {
                     weapMulti = 4.2;
                 }
 
-                int attack = (int) Math.min(Math.floor((2 * getLevel() + 31) / 3), 31);
-                maxbasedamage = (int) Math.ceil((localstr * weapMulti + localdex) * attack / 100.0);
+                long attack = (long) Math.min(Math.floor((2L * getLevel() + 31) / 3), 31);
+                maxbasedamage = (long) Math.ceil((localstr * weapMulti + localdex) * attack / 100.0);
             } else {
                 maxbasedamage = 1;
             }
@@ -829,8 +843,8 @@ public class Character extends AbstractCharacterObject {
         return maxbasedamage;
     }
 
-    public int calculateMaxBaseMagicDamage(int matk) {
-        int maxbasedamage = matk;
+    public long calculateMaxBaseMagicDamage(int matk) {
+        long maxbasedamage = matk;
         int totalint = getTotalInt();
 
         if (totalint > 2000) {
@@ -846,17 +860,16 @@ public class Character extends AbstractCharacterObject {
             }
         }
 
-        return (maxbasedamage * 107) / 100;
+        return (maxbasedamage * 107L) / 100L;
     }
 
     public void setCombo(short count) {
         if (count < combocounter) {
             cancelEffectFromBuffStat(BuffStat.ARAN_COMBO);
         }
-        combocounter = (short) Math.min(30000, count);
-        if (count > 0) {
-            sendPacket(PacketCreator.showCombo(combocounter));
-        }
+        combocounter = (short) Math.max(0, Math.min(30000, count));
+        // Combo spend/reset must clear the native display and skill activation gate too.
+        sendPacket(PacketCreator.showCombo(combocounter));
     }
 
     public void setLastCombo(long time) {
@@ -1151,6 +1164,12 @@ public class Character extends AbstractCharacterObject {
             this.job = newJob;
         }
 
+        // Job advancement and ForgeMS rebirth must never remove the server-owned
+        // movement entitlement. Synchronize only when a damaged/missing entry had
+        // to be repaired; intact characters already have the skill client-side.
+        ensureUniversalFlashJump(true);
+        server.skills.ForgeMaxSkillService.maxCurrentJobSkills(this);
+
         int spGain = 1;
         if (GameConstants.hasSPTable(newJob)) {
             spGain += 2;
@@ -1423,6 +1442,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void changeMap(final MapleMap target, Portal pto) {
+        if (!server.progression.ForgeBotRoomPolicy.canEnter(this, target.getId())) return;
         canWarpCounter++;
 
         eventChangedMap(target.getId());    // player can be dropped from an event here, hence the new warping target.
@@ -1442,6 +1462,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void changeMap(final MapleMap target, final Point pos) {
+        if (!server.progression.ForgeBotRoomPolicy.canEnter(this, target.getId())) return;
         canWarpCounter++;
 
         eventChangedMap(target.getId());
@@ -1813,14 +1834,32 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void changeSkillLevel(Skill skill, byte newLevel, int newMasterlevel, long expiration) {
+        changeSkillLevel(skill, newLevel, newMasterlevel, expiration, true);
+    }
+
+    /** Initialization before SET_FIELD must never emit in-game UPDATE_SKILLS packets. */
+    public void changeSkillLevelSilently(Skill skill, byte newLevel, int newMasterlevel, long expiration) {
+        changeSkillLevel(skill, newLevel, newMasterlevel, expiration, false);
+    }
+
+    private void changeSkillLevel(Skill skill, byte newLevel, int newMasterlevel, long expiration, boolean synchronizeClient) {
+        if (UniversalFlashJump.isFlashJump(skill.getId())) {
+            // Universal movement is a permanent ForgeMS entitlement, not
+            // spendable job SP. Skill resets may repair it but may not delete it.
+            newLevel = (byte) skill.getMaxLevel();
+            newMasterlevel = skill.getMaxLevel();
+            expiration = -1;
+        }
         if (newLevel > -1) {
             skills.put(skill, new SkillEntry(newLevel, newMasterlevel, expiration));
-            if (!GameConstants.isHiddenSkills(skill.getId())) {
+            if (skill.getId() == Aran.FULL_SWING || skill.getId() == Aran.OVER_SWING) ensureAranSwingSkills();
+            if (synchronizeClient && !GameConstants.isHiddenSkills(skill.getId())) {
                 sendPacket(PacketCreator.updateSkill(skill.getId(), newLevel, newMasterlevel, expiration));
             }
         } else {
             skills.remove(skill);
-            sendPacket(PacketCreator.updateSkill(skill.getId(), newLevel, newMasterlevel, -1)); //Shouldn't use expiration anymore :)
+            if (skill.getId() == Aran.FULL_SWING || skill.getId() == Aran.OVER_SWING) ensureAranSwingSkills();
+            if (synchronizeClient) sendPacket(PacketCreator.updateSkill(skill.getId(), newLevel, newMasterlevel, -1));
             try (Connection con = DatabaseConnection.getConnection();
                  PreparedStatement ps = con.prepareStatement("DELETE FROM skills WHERE skillid = ? AND characterid = ?")) {
                 ps.setInt(1, skill.getId());
@@ -1830,6 +1869,58 @@ public class Character extends AbstractCharacterObject {
                 ex.printStackTrace();
             }
         }
+    }
+
+    /** Hidden swing stages derive from their learned passive, including GM grants and old saves. */
+    public void ensureAranSwingSkills() {
+        for (int id : new int[]{Aran.HIDDEN_FULL_DOUBLE, Aran.HIDDEN_FULL_TRIPLE, Aran.HIDDEN_OVER_DOUBLE, Aran.HIDDEN_OVER_TRIPLE}) {
+            Skill derived = SkillFactory.getSkill(id);
+            SkillEntry parent = skills.get(SkillFactory.getSkill(Aran.governingSkill(id)));
+            if (derived == null) continue;
+            if (parent == null || parent.skillevel <= 0) skills.remove(derived);
+            else skills.put(derived, new SkillEntry((byte)Math.min(parent.skillevel, derived.getMaxLevel()), parent.masterlevel, parent.expiration));
+        }
+    }
+
+    /**
+     * Adds the permanent max-level Flash Jump entitlement used by ForgeMS universal double jump.
+     * This method intentionally updates the in-memory skill list without sending a standalone
+     * packet; login and character creation serialize the complete skill list afterward.
+     *
+     * @return {@code true} when the entitlement was added or repaired
+     */
+    public boolean ensureUniversalFlashJump() {
+        return ensureUniversalFlashJump(false);
+    }
+
+    private boolean ensureUniversalFlashJump(boolean synchronizeClient) {
+        boolean hermit = ensureUniversalFlashJump(UniversalFlashJump.SKILL_ID, synchronizeClient);
+        boolean nightWalker = ensureUniversalFlashJump(UniversalFlashJump.NIGHT_WALKER_SKILL_ID, synchronizeClient);
+        return hermit || nightWalker;
+    }
+
+    private boolean ensureUniversalFlashJump(int skillId, boolean synchronizeClient) {
+        Skill flashJump = SkillFactory.getSkill(skillId);
+        if (flashJump == null) {
+            log.error("Unable to grant universal Flash Jump: skill {} is not loaded", skillId);
+            return false;
+        }
+
+        int maxLevel = flashJump.getMaxLevel();
+        SkillEntry current = skills.get(flashJump);
+        if (current != null
+                && current.skillevel == maxLevel
+                && current.masterlevel == maxLevel
+                && current.expiration == -1) {
+            return false;
+        }
+
+        skills.put(flashJump, new SkillEntry((byte) maxLevel, maxLevel, -1));
+        if (synchronizeClient) {
+            sendPacket(PacketCreator.updateSkill(
+                    flashJump.getId(), (byte) maxLevel, maxLevel, -1));
+        }
+        return true;
     }
 
     public void changeTab(int tab) {
@@ -3234,6 +3325,17 @@ public class Character extends AbstractCharacterObject {
         return nextMeso <= Integer.MAX_VALUE;
     }
 
+    /** Reserve a service fee using the same lock as every other wallet update. */
+    public boolean trySpendMeso(int cost) {
+        if(cost<0)throw new IllegalArgumentException("Negative service fee");
+        petLock.lock();
+        try {
+            if(meso.get()<cost)return false;
+            gainMeso(-cost,true,false,true);
+            return true;
+        } finally {petLock.unlock();}
+    }
+
     public void gainMeso(int gain) {
         gainMeso(gain, true, false, true);
     }
@@ -3265,8 +3367,11 @@ public class Character extends AbstractCharacterObject {
         } else {
             sendPacket(PacketCreator.enableActions());
         }
-    }
 
+        if (nextMeso == Integer.MAX_VALUE) {
+            tryAutoGoldLeafExchange();
+        }
+    }
     public void genericGuildMessage(int code) {
         this.sendPacket(GuildPackets.genericGuildMessage((byte) code));
     }
@@ -3274,6 +3379,40 @@ public class Character extends AbstractCharacterObject {
     public int getAccountID() {
         return accountid;
     }
+
+    public int getID() {
+        return id;
+    }
+
+    public void setID(int id) {
+        this.id = id;
+    }
+
+    public synchronized void tryAutoGoldLeafExchange() {
+        if (!autoGoldLeaf
+                || !YamlConfig.config.server.USE_AUTO_GOLD_LEAF
+                || getMeso() != Integer.MAX_VALUE) {
+            return;
+        }
+
+        GoldLeafExchangeService.ExchangeResult result =
+                GoldLeafExchangeService.getInstance().exchangeOne(this);
+        switch (result) {
+            case SUCCESS -> dropMessage(5,
+                    "AutoGL converted 2,000,000,000 mesos into 1 Golden Maple Leaf.");
+            case SUCCESS_TRACKING_FAILED -> dropMessage(5,
+                    "AutoGL completed, but lifetime tracking failed. Please contact a staff member.");
+            case INVENTORY_FULL -> dropMessage(5,
+                    "AutoGL could not exchange: make room in your ETC inventory.");
+            case ITEM_AWARD_FAILED -> dropMessage(5,
+                    "AutoGL exchange failed. Please contact a staff member.");
+            case INSUFFICIENT_MESOS -> {
+                // The cap check above makes this unreachable during normal operation.
+            }
+        }
+    }
+
+
 
     public List<PlayerCoolDownValueHolder> getAllCooldowns() {
         List<PlayerCoolDownValueHolder> ret = new ArrayList<>();
@@ -5279,6 +5418,36 @@ public class Character extends AbstractCharacterObject {
     public int getTotalStr() {
         return localstr;
     }
+    // ── GCMoveSystem (GreenCat dynamic movement): total move-speed / jump stat.
+    // base 100 + equip bonuses + active buff. Feeds BotMovementProfile.fromCharacter
+    // which selects the baked nav-graph profile bucket.
+    public int getTotalMoveSpeedStat() {
+        int total = 100;
+        for (Item item : getInventory(InventoryType.EQUIPPED)) {
+            if (item instanceof Equip equip) {
+                total += equip.getSpeed();
+            }
+        }
+        Integer speedBuff = getBuffedValue(BuffStat.SPEED);
+        if (speedBuff != null) {
+            total += speedBuff;
+        }
+        return Math.max(1, total);
+    }
+
+    public int getTotalJumpStat() {
+        int total = 100;
+        for (Item item : getInventory(InventoryType.EQUIPPED)) {
+            if (item instanceof Equip equip) {
+                total += equip.getJump();
+            }
+        }
+        Integer jumpBuff = getBuffedValue(BuffStat.JUMP);
+        if (jumpBuff != null) {
+            total += jumpBuff;
+        }
+        return Math.max(1, total);
+    }
 
     public int getTotalDex() {
         return localdex;
@@ -5301,7 +5470,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public int getMaxClassLevel() {
-        return isCygnus() ? 120 : 200;
+        return 200;
     }
 
     public int getMaxLevel() {
@@ -5314,6 +5483,30 @@ public class Character extends AbstractCharacterObject {
 
     public int getMeso() {
         return meso.get();
+    }
+
+    public long getLifetimeGoldLeavesEarned() {
+        return lifetimeGoldLeavesEarned;
+    }
+
+    public long getReborns() {
+        return reborns;
+    }
+
+    public boolean isAutoRebirth() {
+        return autoRebirth;
+    }
+
+    public void setAutoRebirth(boolean autoRebirth) {
+        this.autoRebirth = autoRebirth;
+    }
+
+    public boolean isAutoGoldLeaf() {
+        return autoGoldLeaf;
+    }
+
+    public void setAutoGoldLeaf(boolean autoGoldLeaf) {
+        this.autoGoldLeaf = autoGoldLeaf;
     }
 
     public int getMerchantMeso() {
@@ -5864,7 +6057,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public int getSkillLevel(int skill) {
-        SkillEntry ret = skills.get(SkillFactory.getSkill(skill));
+        SkillEntry ret = skills.get(SkillFactory.getSkill(Aran.governingSkill(skill)));
         if (ret == null) {
             return 0;
         }
@@ -5872,10 +6065,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public byte getSkillLevel(Skill skill) {
-        if (skills.get(skill) == null) {
-            return 0;
-        }
-        return skills.get(skill).skillevel;
+        return skill == null ? 0 : (byte) getSkillLevel(skill.getId());
     }
 
     public long getSkillExpiration(int skill) {
@@ -6100,25 +6290,7 @@ public class Character extends AbstractCharacterObject {
     }
 
     public void increaseGuildCapacity() {
-        int cost = Guild.getIncreaseGuildCost(getGuild().getCapacity());
-
-        if (getMeso() < cost) {
-            dropMessage(1, "You don't have enough mesos.");
-            return;
-        }
-
-        if (Server.getInstance().increaseGuildCapacity(guildid)) {
-            gainMeso(-cost, true, false, true);
-        } else {
-            dropMessage(1, "Your guild already reached the maximum capacity of players.");
-        }
-    }
-
-    private static String getTimeRemaining(long timeLeft) {
-        int seconds = (int) Math.floor(timeLeft / SECONDS.toMillis(1)) % 60;
-        int minutes = (int) Math.floor(timeLeft / MINUTES.toMillis(1)) % 60;
-
-        return (minutes > 0 ? (String.format("%02d", minutes) + " minutes, ") : "") + String.format("%02d", seconds) + " seconds";
+        dropMessage(1,net.server.guild.ForgeGuildService.expand(this));
     }
 
     public boolean isBuffFrom(BuffStat stat, Skill skill) {
@@ -6438,6 +6610,24 @@ public class Character extends AbstractCharacterObject {
         }
 
         if (level % 20 == 0) {
+            NxRewardService.LevelRewardResult nxReward =
+                    NxRewardService.getInstance().awardLevelMilestone(this, level);
+            switch (nxReward.status()) {
+                case AWARDED -> this.yellowMessage(
+                        "Level " + level + " milestone: you earned "
+                                + String.format("%,d", ForgeEconomyConstants.NX_LEVEL_REWARD)
+                                + " NX Credit. Current NX: "
+                                + String.format("%,d", nxReward.nxBalance()) + ".");
+                case BALANCE_LIMIT -> this.yellowMessage(
+                        "Level " + level
+                                + " NX reward could not be added because your NX balance is at its limit.");
+                case ERROR -> this.yellowMessage(
+                        "Level " + level
+                                + " NX reward could not be recorded. Please contact a staff member.");
+                case ALREADY_AWARDED, NOT_A_MILESTONE -> {
+                    // Persistent ledger prevented a duplicate reward.
+                }
+            }
             if (YamlConfig.config.server.USE_ADD_SLOTS_BY_LEVEL == true) {
                 if (!isGM()) {
                     for (byte i = 1; i < 5; i++) {
@@ -6485,6 +6675,49 @@ public class Character extends AbstractCharacterObject {
                 }
             }
         }
+
+        if (autoRebirth
+                && YamlConfig.config.server.USE_REBIRTH_SYSTEM
+                && YamlConfig.config.server.USE_AUTO_REBIRTH
+                && level >= Math.min(YamlConfig.config.server.AUTO_REBIRTH_LEVEL, getRebirthRequiredLevel())) {
+            executeReborn();
+        }
+    }
+
+    /**
+     * Executes the single authoritative rebirth flow used by both manual and automatic rebirths.
+     * The counter is persisted before any character reset is applied.
+     *
+     * @return {@code true} when a rebirth completed, otherwise {@code false}
+     */
+    public int getRebirthRequiredLevel() {
+        return getMaxClassLevel(); // All supported class families rebirth at 200.
+    }
+
+    public synchronized boolean executeReborn() {
+        return executeReborn(Job.BEGINNER);
+    }
+
+    public synchronized boolean executeReborn(Job startingJob) {
+        if (startingJob != Job.BEGINNER && startingJob != Job.NOBLESSE && startingJob != Job.LEGEND) {
+            return false;
+        }
+        if (!YamlConfig.config.server.USE_REBIRTH_SYSTEM || level != getRebirthRequiredLevel()) {
+            return false;
+        }
+
+        try {
+            RebirthProgressService.getInstance().incrementRebirthCount(this);
+        } catch (RuntimeException e) {
+            log.error("Failed to persist rebirth for character {}", id, e);
+            return false;
+        }
+        changeJob(startingJob);
+
+        int resetLevel = Math.max(1, Math.min(getMaxClassLevel() - 1, YamlConfig.config.server.REBIRTH_RESET_LEVEL));
+        setLevel(resetLevel - 1);
+        levelUp(true);
+        return true;
     }
 
     public boolean leaveParty() {
@@ -6810,6 +7043,8 @@ public class Character extends AbstractCharacterObject {
         ret.setRemainingSp(this.getRemainingSps());
         ret.exp.set(this.getExp());
         ret.fame = this.getFame();
+        ret.lifetimeGoldLeavesEarned = this.getLifetimeGoldLeavesEarned();
+        ret.reborns = this.getReborns();
         ret.gachaexp.set(this.getGachaExp());
         ret.mapid = this.getMapId();
         ret.initialSpawnPoint = this.getInitialSpawnpoint();
@@ -6882,6 +7117,9 @@ public class Character extends AbstractCharacterObject {
                     ret.remainingAp = rs.getInt("ap");
                     ret.loadCharSkillPoints(rs.getString("sp").split(","));
                     ret.meso.set(rs.getInt("meso"));
+                    ret.lifetimeGoldLeavesEarned = rs.getLong("lifetimeGoldLeavesEarned");
+                    ret.reborns = rs.getLong("reborns");
+                    ret.dailyCheckinState = new server.DailyCheckinState(rs.getInt("checkinDay"), rs.getInt("checkinClaimed"), rs.getLong("checkinLastClaim"));
                     ret.merchantmeso = rs.getInt("MerchantMesos");
                     ret.setGMLevel(rs.getInt("gm"));
                     ret.skinColor = SkinColor.getById(rs.getInt("skincolor"));
@@ -7195,6 +7433,9 @@ public class Character extends AbstractCharacterObject {
                         }
                     }
                 }
+
+                ret.ensureUniversalFlashJump();
+                ret.ensureAranSwingSkills();
 
                 // Cooldowns (load)
                 try (PreparedStatement ps = con.prepareStatement("SELECT SkillID,StartTime,length FROM cooldowns WHERE charid = ?")) {
@@ -7554,9 +7795,10 @@ public class Character extends AbstractCharacterObject {
         }
     }
 
-    private void setChair(int chair) {
+    public void setChair(int chair) {
         this.chair.set(chair);
     }
+
 
     public void respawn(int returnMap) {
         respawn(null, returnMap);    // unspecified EIM, don't force EIM unregister in this case
@@ -8079,8 +8321,11 @@ public class Character extends AbstractCharacterObject {
         List<Pair<Skill, Integer>> startingSkills = recipe.getStartingSkillLevel();
         for (Pair<Skill, Integer> skEntry : startingSkills) {
             Skill skill = skEntry.getLeft();
-            this.changeSkillLevel(skill, skEntry.getRight().byteValue(), skill.getMaxLevel(), -1);
+            this.changeSkillLevelSilently(skill, skEntry.getRight().byteValue(), skill.getMaxLevel(), -1);
         }
+
+            ensureUniversalFlashJump();
+            server.skills.ForgeMaxSkillService.maxCurrentJobSkills(this, false);
 
         List<Pair<Item, InventoryType>> itemsWithType = recipe.getStartingItems();
         for (Pair<Item, InventoryType> itEntry : itemsWithType) {
@@ -8256,7 +8501,7 @@ public class Character extends AbstractCharacterObject {
             con.setTransactionIsolation(Connection.TRANSACTION_READ_UNCOMMITTED);
 
             try {
-                try (PreparedStatement ps = con.prepareStatement("UPDATE characters SET level = ?, fame = ?, str = ?, dex = ?, luk = ?, `int` = ?, exp = ?, gachaexp = ?, hp = ?, mp = ?, maxhp = ?, maxmp = ?, sp = ?, ap = ?, gm = ?, skincolor = ?, gender = ?, job = ?, hair = ?, face = ?, map = ?, meso = ?, hpMpUsed = ?, spawnpoint = ?, party = ?, buddyCapacity = ?, messengerid = ?, messengerposition = ?, mountlevel = ?, mountexp = ?, mounttiredness= ?, equipslots = ?, useslots = ?, setupslots = ?, etcslots = ?,  monsterbookcover = ?, vanquisherStage = ?, dojoPoints = ?, lastDojoStage = ?, finishedDojoTutorial = ?, vanquisherKills = ?, matchcardwins = ?, matchcardlosses = ?, matchcardties = ?, omokwins = ?, omoklosses = ?, omokties = ?, dataString = ?, fquest = ?, jailexpire = ?, partnerId = ?, marriageItemId = ?, lastExpGainTime = ?, ariantPoints = ?, partySearch = ? WHERE id = ?", Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement ps = con.prepareStatement("UPDATE characters SET level = ?, fame = ?, str = ?, dex = ?, luk = ?, `int` = ?, exp = ?, gachaexp = ?, hp = ?, mp = ?, maxhp = ?, maxmp = ?, sp = ?, ap = ?, gm = ?, skincolor = ?, gender = ?, job = ?, hair = ?, face = ?, map = ?, meso = ?, hpMpUsed = ?, spawnpoint = ?, party = ?, buddyCapacity = ?, messengerid = ?, messengerposition = ?, mountlevel = ?, mountexp = ?, mounttiredness= ?, equipslots = ?, useslots = ?, setupslots = ?, etcslots = ?,  monsterbookcover = ?, vanquisherStage = ?, dojoPoints = ?, lastDojoStage = ?, finishedDojoTutorial = ?, vanquisherKills = ?, matchcardwins = ?, matchcardlosses = ?, matchcardties = ?, omokwins = ?, omoklosses = ?, omokties = ?, dataString = ?, fquest = ?, jailexpire = ?, partnerId = ?, marriageItemId = ?, lastExpGainTime = ?, ariantPoints = ?, partySearch = ?, reborns = ? WHERE id = ?", Statement.RETURN_GENERATED_KEYS)) {
                     ps.setInt(1, level);    // thanks CanIGetaPR for noticing an unnecessary "level" limitation when persisting DB data
                     ps.setInt(2, fame);
 
@@ -8370,7 +8615,8 @@ public class Character extends AbstractCharacterObject {
                     ps.setTimestamp(53, new Timestamp(lastExpGainTime));
                     ps.setInt(54, ariantPoints);
                     ps.setBoolean(55, canRecvPartySearchInvite);
-                    ps.setInt(56, id);
+                    ps.setLong(56, reborns);
+                    ps.setInt(57, id);
 
                     int updateRows = ps.executeUpdate();
                     if (updateRows < 1) {
@@ -8563,6 +8809,12 @@ public class Character extends AbstractCharacterObject {
                     psEvent.executeBatch();
                 }
 
+                // Check-in state and its meso reward commit in this same character-save transaction.
+                try (PreparedStatement daily = con.prepareStatement("UPDATE characters SET checkinDay=?, checkinClaimed=?, checkinLastClaim=? WHERE id=?")) {
+                    var state = dailyCheckinState;
+                    daily.setInt(1, state.day()); daily.setInt(2, state.mask()); daily.setLong(3, state.lastClaim()); daily.setInt(4, id);
+                    daily.executeUpdate();
+                }
                 deleteQuestProgressWhereCharacterId(con, id);
 
                 // Quests and medals
@@ -8773,6 +9025,20 @@ public class Character extends AbstractCharacterObject {
 
     public void setFame(int fame) {
         this.fame = fame;
+    }
+
+    public void setLifetimeGoldLeavesEarned(long lifetimeGoldLeavesEarned) {
+        if (lifetimeGoldLeavesEarned < 0) {
+            throw new IllegalArgumentException("Lifetime Gold Leaves earned must not be negative");
+        }
+        this.lifetimeGoldLeavesEarned = lifetimeGoldLeavesEarned;
+    }
+
+    public void setReborns(long reborns) {
+        if (reborns < 0) {
+            throw new IllegalArgumentException("Rebirth count must not be negative");
+        }
+        this.reborns = reborns;
     }
 
     public void setFamilyId(int familyId) {
@@ -10202,6 +10468,15 @@ public class Character extends AbstractCharacterObject {
         return isGM() && whiteChat;
     }
 
+    /**
+     * Controls the v83 character-chat presentation for the current session.
+     * This remains ordinary CHATTEXT tied to this character; it does not grant
+     * notice/system-message capabilities.
+     */
+    public void setWhiteChat(boolean enabled) {
+        whiteChat = enabled;
+    }
+
     public void toggleWhiteChat() {
         whiteChat = !whiteChat;
     }
@@ -10904,5 +11179,20 @@ public class Character extends AbstractCharacterObject {
 
     public void setChasing(boolean chasing) {
         this.chasing = chasing;
+    }
+
+/**
+ /**
+ * Sets the bot tier for this character.
+ */
+public void setTier(BotTier newTier) {
+    this.botTier = BotTier.TierManager.safeTierSet(this.botTier, newTier);
+}
+
+    /**
+     * Gets the current bot tier.
+     */
+    public BotTier getTier() {
+        return BotTier.TierManager.getSafeTier(botTier);
     }
 }

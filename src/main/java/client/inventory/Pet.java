@@ -130,7 +130,7 @@ public class Pet extends Item {
              PreparedStatement ps = con.prepareStatement("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag) VALUES (?, ?, 1, 0, 100, 0, 0)")) {
             int ret = CashIdGenerator.generateCashId();
             ps.setInt(1, ret);
-            ps.setString(2, ItemInformationProvider.getInstance().getName(itemid));
+            ps.setString(2, defaultName(itemid));
             ps.executeUpdate();
             return ret;
         } catch (SQLException e) {
@@ -144,7 +144,7 @@ public class Pet extends Item {
              PreparedStatement ps = con.prepareStatement("INSERT INTO pets (petid, name, level, closeness, fullness, summoned, flag) VALUES (?, ?, ?, ?, ?, 0, 0)")) {
             int ret = CashIdGenerator.generateCashId();
             ps.setInt(1, ret);
-            ps.setString(2, ItemInformationProvider.getInstance().getName(itemid));
+            ps.setString(2, defaultName(itemid));
             ps.setByte(3, level);
             ps.setInt(4, tameness);
             ps.setInt(5, fullness);
@@ -325,4 +325,5 @@ public class Pet extends Item {
             }
         }
     }
+    private static String defaultName(int id){String name=ItemInformationProvider.getInstance().getName(id);if(name==null||name.isBlank())return "ForgePet";return name.length()>13?name.substring(0,13):name;}
 }

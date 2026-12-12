@@ -21,6 +21,8 @@
 */
 package server.maps;
 
+import server.maps.Foothold;
+
 import java.awt.*;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -34,7 +36,7 @@ public class FootholdTree {
     private FootholdTree ne = null;
     private FootholdTree sw = null;
     private FootholdTree se = null;
-    private final List<Foothold> footholds = new LinkedList<>();
+    private final List<server.maps.Foothold> footholds = new LinkedList<>();
     private final Point p1;
     private final Point p2;
     private final Point center;
@@ -56,7 +58,7 @@ public class FootholdTree {
         center = new Point((p2.x - p1.x) / 2, (p2.y - p1.y) / 2);
     }
 
-    public void insert(Foothold f) {
+    public void insert(server.maps.Foothold f) {
         if (depth == 0) {
             if (f.getX1() > maxDropX) {
                 maxDropX = f.getX1();
@@ -94,11 +96,11 @@ public class FootholdTree {
         }
     }
 
-    private List<Foothold> getRelevants(Point p) {
+    private List<server.maps.Foothold> getRelevants(Point p) {
         return getRelevants(p, new LinkedList<>());
     }
 
-    private List<Foothold> getRelevants(Point p, List<Foothold> list) {
+    private List<server.maps.Foothold> getRelevants(Point p, List<server.maps.Foothold> list) {
         list.addAll(footholds);
         if (nw != null) {
             if (p.x <= center.x && p.y <= center.y) {
@@ -114,9 +116,9 @@ public class FootholdTree {
         return list;
     }
 
-    private Foothold findWallR(Point p1, Point p2) {
-        Foothold ret;
-        for (Foothold f : footholds) {
+    private server.maps.Foothold findWallR(Point p1, Point p2) {
+        server.maps.Foothold ret;
+        for (server.maps.Foothold f : footholds) {
             if (f.isWall() && f.getX1() >= p1.x && f.getX1() <= p2.x &&
                     f.getY1() >= p1.y && f.getY2() <= p1.y) {
                 return f;
@@ -149,23 +151,23 @@ public class FootholdTree {
         return null;
     }
 
-    public Foothold findWall(Point p1, Point p2) {
+    public server.maps.Foothold findWall(Point p1, Point p2) {
         if (p1.y != p2.y) {
             throw new IllegalArgumentException();
         }
         return findWallR(p1, p2);
     }
 
-    public Foothold findBelow(Point p) {
-        List<Foothold> relevants = getRelevants(p);
-        List<Foothold> xMatches = new LinkedList<>();
-        for (Foothold fh : relevants) {
+    public server.maps.Foothold findBelow(Point p) {
+        List<server.maps.Foothold> relevants = getRelevants(p);
+        List<server.maps.Foothold> xMatches = new LinkedList<>();
+        for (server.maps.Foothold fh : relevants) {
             if (fh.getX1() <= p.x && fh.getX2() >= p.x) {
                 xMatches.add(fh);
             }
         }
         Collections.sort(xMatches);
-        for (Foothold fh : xMatches) {
+        for (server.maps.Foothold fh : xMatches) {
             if (!fh.isWall()) {
                 if (fh.getY1() != fh.getY2()) {
                     int calcY;
@@ -215,5 +217,23 @@ public class FootholdTree {
 
     public int getMinDropX() {
         return minDropX;
+    }
+
+    // ── GCMoveSystem (GreenCat dynamic movement): recursive quadtree flatten.
+    // Used by the nav-graph baker to enumerate every foothold.
+    public List<server.maps.Foothold> getAllFootholds() {
+        List<server.maps.Foothold> all = new LinkedList<>();
+        collectAll(all);
+        return all;
+    }
+
+    private void collectAll(List<Foothold> out) {
+        out.addAll(footholds);
+        if (nw != null) {
+            nw.collectAll(out);
+            ne.collectAll(out);
+            sw.collectAll(out);
+            se.collectAll(out);
+        }
     }
 }

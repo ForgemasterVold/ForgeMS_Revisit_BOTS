@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01902306.img">
+  <imgdir name="fly">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="e3a3e5eb4e914e585ddfec33a98c6564fa9c19a0525094b236318f16eae9b569"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <string name="_hash" value="a262bbc0221f2d3f7e1f9e49c2316561aae350cbe8e79cd81678ce4241a1a63b"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="126" height="136">
+        <string name="_hash" value="0263505dd7f7b6dab7f8723e63e5122867bcb209d49ed80b74cafa3458ac9244"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <string name="_hash" value="d1ce1e4d33698da4aa989fc6090a01d975d230345ac463ac4051de2098834312"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="0e64838f81c83fd0db7fb76688a8db188a078bd3e6fc42e6ecf3bfb265ae8886"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="81" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <string name="_hash" value="2ed844bdec79ffcf3f2f2d50d74d3bf92cf8d504b1a7a8d676e43a84f08c0a41"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="d242f7d0c6d123afbc5619719c26ba2f3172c5c990bb9cde29a05c150867f8e1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="125" height="136">
+        <string name="_hash" value="862e69f890e73844a55c183517bd015e3706c874b04773d76863957b69a1e15d"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="86" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="59934c92f080565f5e199a0cdb6a43d410e75b4b11e3a70ffc5c6ca91c8957d1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <canvas name="icon" width="32" height="32">
+      <string name="_hash" value="7b21ef9273be82f3f097abaa77d883b4a37e5e7ed7a8efc9c900f543fb61abb1"/>
+      <vector name="origin" x="0" y="32"/>
+    </canvas>
+    <canvas name="iconRaw" width="32" height="32">
+      <string name="_hash" value="7b21ef9273be82f3f097abaa77d883b4a37e5e7ed7a8efc9c900f543fb61abb1"/>
+      <vector name="origin" x="0" y="32"/>
+    </canvas>
+    <int name="notSale" value="1"/>
+    <int name="only" value="1"/>
+    <int name="tradeBlock" value="1"/>
+    <int name="cash" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="tuc" value="0"/>
+    <int name="price" value="0"/>
+    <int name="slotMax" value="1"/>
+    <string name="islot" value="Tm"/>
+    <string name="vslot" value="Tm"/>
+    <int name="tamingMob" value="1"/>
+  </imgdir>
+  <imgdir name="jump">
+    <imgdir name="0">
+      <canvas name="0" width="120" height="136">
+        <vector name="lt" x="-81" y="-152"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="-5"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="ladder">
+    <imgdir name="0">
+      <canvas name="0" width="108" height="169">
+        <string name="_hash" value="05890ea74a299929f48e19f5f5475893385d2c46d24afc7aca78be87e25909ff"/>
+        <vector name="lt" x="-55" y="-136"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-20"/>
+        </imgdir>
+        <vector name="origin" x="54" y="136"/>
+        <vector name="rb" x="57" y="34"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="240"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="108" height="169">
+        <string name="_hash" value="e3e9f469d22fe8e1bcd9ccb62d3d759e75b1d59b895f921cfef09fca8690c986"/>
+        <vector name="lt" x="-55" y="-136"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-20"/>
+        </imgdir>
+        <vector name="origin" x="55" y="136"/>
+        <vector name="rb" x="57" y="34"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="240"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="prone">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <vector name="lt" x="-91" y="-136"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-79"/>
+        </imgdir>
+        <vector name="origin" x="87" y="137"/>
+        <vector name="rb" x="38" y="-2"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-79"/>
+        </imgdir>
+        <vector name="origin" x="7" y="111"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="rope">
+    <imgdir name="0">
+      <canvas name="0" width="108" height="169">
+        <string name="_hash" value="6e5a32d18d80feb43275cef47b27062d9d06f34de14fd7fddb71f20c2eb40647"/>
+        <vector name="lt" x="-55" y="-136"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-20"/>
+        </imgdir>
+        <vector name="origin" x="53" y="136"/>
+        <vector name="rb" x="57" y="34"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="240"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="112" height="167">
+        <string name="_hash" value="1c28c3b0c7be06cc93e371c298df04b3d7d1a71f955e9e73666eafae48987ed6"/>
+        <vector name="lt" x="-55" y="-136"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-20"/>
+        </imgdir>
+        <vector name="origin" x="55" y="133"/>
+        <vector name="rb" x="57" y="34"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="240"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stand1">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="e3a3e5eb4e914e585ddfec33a98c6564fa9c19a0525094b236318f16eae9b569"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <string name="_hash" value="a262bbc0221f2d3f7e1f9e49c2316561aae350cbe8e79cd81678ce4241a1a63b"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="126" height="136">
+        <string name="_hash" value="0263505dd7f7b6dab7f8723e63e5122867bcb209d49ed80b74cafa3458ac9244"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <string name="_hash" value="d1ce1e4d33698da4aa989fc6090a01d975d230345ac463ac4051de2098834312"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="0e64838f81c83fd0db7fb76688a8db188a078bd3e6fc42e6ecf3bfb265ae8886"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="81" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <string name="_hash" value="2ed844bdec79ffcf3f2f2d50d74d3bf92cf8d504b1a7a8d676e43a84f08c0a41"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="d242f7d0c6d123afbc5619719c26ba2f3172c5c990bb9cde29a05c150867f8e1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="125" height="136">
+        <string name="_hash" value="862e69f890e73844a55c183517bd015e3706c874b04773d76863957b69a1e15d"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="86" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="59934c92f080565f5e199a0cdb6a43d410e75b4b11e3a70ffc5c6ca91c8957d1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stand2">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="e3a3e5eb4e914e585ddfec33a98c6564fa9c19a0525094b236318f16eae9b569"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <string name="_hash" value="a262bbc0221f2d3f7e1f9e49c2316561aae350cbe8e79cd81678ce4241a1a63b"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="126" height="136">
+        <string name="_hash" value="0263505dd7f7b6dab7f8723e63e5122867bcb209d49ed80b74cafa3458ac9244"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <string name="_hash" value="d1ce1e4d33698da4aa989fc6090a01d975d230345ac463ac4051de2098834312"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="0e64838f81c83fd0db7fb76688a8db188a078bd3e6fc42e6ecf3bfb265ae8886"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="81" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <string name="_hash" value="2ed844bdec79ffcf3f2f2d50d74d3bf92cf8d504b1a7a8d676e43a84f08c0a41"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="d242f7d0c6d123afbc5619719c26ba2f3172c5c990bb9cde29a05c150867f8e1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="125" height="136">
+        <string name="_hash" value="862e69f890e73844a55c183517bd015e3706c874b04773d76863957b69a1e15d"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="86" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="59934c92f080565f5e199a0cdb6a43d410e75b4b11e3a70ffc5c6ca91c8957d1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="tired">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <vector name="lt" x="-89" y="-142"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="-2"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk1">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="e3a3e5eb4e914e585ddfec33a98c6564fa9c19a0525094b236318f16eae9b569"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <string name="_hash" value="a262bbc0221f2d3f7e1f9e49c2316561aae350cbe8e79cd81678ce4241a1a63b"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="126" height="136">
+        <string name="_hash" value="0263505dd7f7b6dab7f8723e63e5122867bcb209d49ed80b74cafa3458ac9244"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <string name="_hash" value="d1ce1e4d33698da4aa989fc6090a01d975d230345ac463ac4051de2098834312"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="0e64838f81c83fd0db7fb76688a8db188a078bd3e6fc42e6ecf3bfb265ae8886"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="81" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <string name="_hash" value="2ed844bdec79ffcf3f2f2d50d74d3bf92cf8d504b1a7a8d676e43a84f08c0a41"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="d242f7d0c6d123afbc5619719c26ba2f3172c5c990bb9cde29a05c150867f8e1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="125" height="136">
+        <string name="_hash" value="862e69f890e73844a55c183517bd015e3706c874b04773d76863957b69a1e15d"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="86" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="59934c92f080565f5e199a0cdb6a43d410e75b4b11e3a70ffc5c6ca91c8957d1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk2">
+    <imgdir name="0">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="e3a3e5eb4e914e585ddfec33a98c6564fa9c19a0525094b236318f16eae9b569"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="87" y="152"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <string name="_hash" value="a262bbc0221f2d3f7e1f9e49c2316561aae350cbe8e79cd81678ce4241a1a63b"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-94"/>
+        </imgdir>
+        <vector name="origin" x="7" y="126"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="126" height="136">
+        <string name="_hash" value="0263505dd7f7b6dab7f8723e63e5122867bcb209d49ed80b74cafa3458ac9244"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <string name="_hash" value="d1ce1e4d33698da4aa989fc6090a01d975d230345ac463ac4051de2098834312"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="0e64838f81c83fd0db7fb76688a8db188a078bd3e6fc42e6ecf3bfb265ae8886"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="81" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <string name="_hash" value="2ed844bdec79ffcf3f2f2d50d74d3bf92cf8d504b1a7a8d676e43a84f08c0a41"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="120" height="136">
+        <string name="_hash" value="d242f7d0c6d123afbc5619719c26ba2f3172c5c990bb9cde29a05c150867f8e1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="81" y="156"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="56" height="79">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-98"/>
+        </imgdir>
+        <vector name="origin" x="7" y="130"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="125" height="136">
+        <string name="_hash" value="862e69f890e73844a55c183517bd015e3706c874b04773d76863957b69a1e15d"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="86" y="155"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="57" height="77">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-97"/>
+        </imgdir>
+        <vector name="origin" x="7" y="129"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="126" height="137">
+        <string name="_hash" value="59934c92f080565f5e199a0cdb6a43d410e75b4b11e3a70ffc5c6ca91c8957d1"/>
+        <vector name="lt" x="-87" y="-146"/>
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="87" y="153"/>
+        <vector name="rb" x="38" y="0"/>
+        <string name="z" value="tamingMobFront"/>
+      </canvas>
+      <canvas name="1" width="59" height="76">
+        <imgdir name="map">
+          <vector name="navel" x="16" y="-95"/>
+        </imgdir>
+        <vector name="origin" x="7" y="127"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="120"/>
+    </imgdir>
+  </imgdir>
+</imgdir>

@@ -27,6 +27,8 @@ import net.packet.ByteBufOutPacket;
 import net.packet.InPacket;
 import net.packet.OutPacket;
 import net.packet.Packet;
+import server.maps.AbstractMapObject;
+import server.maps.AnimatedMapObject;
 
 import java.util.Arrays;
 

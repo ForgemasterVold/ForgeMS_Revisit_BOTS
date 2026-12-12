@@ -21,6 +21,9 @@
 */
 package server.maps;
 
+import server.maps.MapObject;
+import server.maps.MapObjectType;
+
 import java.awt.*;
 
 public abstract class AbstractMapObject implements MapObject {

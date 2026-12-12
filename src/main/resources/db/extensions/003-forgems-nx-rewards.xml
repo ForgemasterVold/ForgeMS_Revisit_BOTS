@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-create-forgems-nx-rewards" author="forgems">
+        <createTable tableName="forge_nx_claims">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_forge_nx_claims" nullable="false"/>
+            </column>
+            <column name="account_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="character_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="claimed_at" type="TIMESTAMP(3)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="forge_nx_claims" indexName="idx_forge_nx_claim_window">
+            <column name="account_id"/>
+            <column name="claimed_at"/>
+        </createIndex>
+        <addForeignKeyConstraint constraintName="fk_forge_nx_claim_account"
+                                 baseTableName="forge_nx_claims" baseColumnNames="account_id"
+                                 referencedTableName="accounts" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <addForeignKeyConstraint constraintName="fk_forge_nx_claim_character"
+                                 baseTableName="forge_nx_claims" baseColumnNames="character_id"
+                                 referencedTableName="characters" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <createTable tableName="forge_nx_level_rewards">
+            <column name="character_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rebirth_count" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="level" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="account_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="awarded_at" type="TIMESTAMP(3)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="forge_nx_level_rewards"
+                       columnNames="character_id,rebirth_count,level"
+                       constraintName="pk_forge_nx_level_rewards"/>
+        <createIndex tableName="forge_nx_level_rewards" indexName="idx_forge_nx_level_account">
+            <column name="account_id"/>
+            <column name="awarded_at"/>
+        </createIndex>
+        <addForeignKeyConstraint constraintName="fk_forge_nx_level_account"
+                                 baseTableName="forge_nx_level_rewards" baseColumnNames="account_id"
+                                 referencedTableName="accounts" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <addForeignKeyConstraint constraintName="fk_forge_nx_level_character"
+                                 baseTableName="forge_nx_level_rewards" baseColumnNames="character_id"
+                                 referencedTableName="characters" referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>

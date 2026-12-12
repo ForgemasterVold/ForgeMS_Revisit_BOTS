@@ -27,6 +27,7 @@ import client.SkillFactory;
 import client.inventory.InventoryType;
 import client.keybind.KeyBinding;
 import constants.game.GameConstants;
+import constants.skills.UniversalFlashJump;
 import net.AbstractPacketHandler;
 import net.packet.InPacket;
 
@@ -46,8 +47,13 @@ public final class KeymapChangeHandler extends AbstractPacketHandler {
                         Skill skill = SkillFactory.getSkill(action);
                         boolean isBanndedSkill;
                         if (skill != null) {
+                            boolean universalFlashJump = UniversalFlashJump.isFlashJump(action)
+                                    && c.getPlayer().getSkillLevel(skill) > 0;
+                            if (UniversalFlashJump.isFlashJump(action) && !universalFlashJump) {
+                                continue;
+                            }
                             isBanndedSkill = GameConstants.bannedBindSkills(skill.getId());
-                            if (isBanndedSkill || (!c.getPlayer().isGM() && GameConstants.isGMSkills(skill.getId())) || (!GameConstants.isInJobTree(skill.getId(), c.getPlayer().getJob().getId()) && !c.getPlayer().isGM())) { //for those skills are are "technically" in the beginner tab, like bamboo rain in Dojo or skills you find in PYPQ
+                            if (isBanndedSkill || (!c.getPlayer().isGM() && GameConstants.isGMSkills(skill.getId())) || (!GameConstants.isInJobTree(skill.getId(), c.getPlayer().getJob().getId()) && !c.getPlayer().isGM() && !universalFlashJump)) { //for those skills are are "technically" in the beginner tab, like bamboo rain in Dojo or skills you find in PYPQ
                                 //AutobanFactory.PACKET_EDIT.alert(c.getPlayer(), c.getPlayer().getName() + " tried to packet edit keymapping.");
                                 //FilePrinter.printError(FilePrinter.EXPLOITS + c.getPlayer().getName() + ".txt", c.getPlayer().getName() + " tried to use skill " + skill.getId());
                                 //c.disconnect(true, false);

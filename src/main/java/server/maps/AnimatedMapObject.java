@@ -21,6 +21,8 @@
 */
 package server.maps;
 
+import server.maps.MapObject;
+
 public interface AnimatedMapObject extends MapObject {
     int getStance();
     void setStance(int stance);

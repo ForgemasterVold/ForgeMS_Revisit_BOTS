@@ -23,6 +23,9 @@ package server.maps;
 import client.Character;
 import client.Client;
 import client.inventory.Item;
+import server.maps.AbstractMapObject;
+import server.maps.MapObject;
+import server.maps.MapObjectType;
 import tools.PacketCreator;
 
 import java.awt.*;
@@ -34,14 +37,14 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 public class MapItem extends AbstractMapObject {
     protected Client ownerClient;
     protected Item item;
-    protected MapObject dropper;
+    protected server.maps.MapObject dropper;
     protected int character_ownerid, party_ownerid, meso, questid = -1;
     protected byte type;
-    protected boolean pickedUp = false, playerDrop, partyDrop;
+    protected boolean pickedUp = false, playerDrop, partyDrop, permanentOwner;
     protected long dropTime;
     private final Lock itemLock = new ReentrantLock();
 
-    public MapItem(Item item, Point position, MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop) {
+    public MapItem(Item item, Point position, server.maps.MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop) {
         setPosition(position);
         this.item = item;
         this.dropper = dropper;
@@ -54,7 +57,7 @@ public class MapItem extends AbstractMapObject {
         this.playerDrop = playerDrop;
     }
 
-    public MapItem(Item item, Point position, MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop, int questid) {
+    public MapItem(Item item, Point position, server.maps.MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop, int questid) {
         setPosition(position);
         this.item = item;
         this.dropper = dropper;
@@ -68,7 +71,7 @@ public class MapItem extends AbstractMapObject {
         this.questid = questid;
     }
 
-    public MapItem(int meso, Point position, MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop) {
+    public MapItem(int meso, Point position, server.maps.MapObject dropper, Character owner, Client ownerClient, byte type, boolean playerDrop) {
         setPosition(position);
         this.item = null;
         this.dropper = dropper;
@@ -121,10 +124,11 @@ public class MapItem extends AbstractMapObject {
     }
 
     public final boolean hasClientsideOwnership(Character player) {
-        return this.character_ownerid == player.getId() || this.party_ownerid == player.getPartyId() || hasExpiredOwnershipTime();
+        return this.character_ownerid == player.getId() || this.party_ownerid == player.getPartyId() || (!permanentOwner && hasExpiredOwnershipTime());
     }
 
     public final boolean isFFADrop() {
+        if (permanentOwner) return false;
         return type == 2 || type == 3 || hasExpiredOwnershipTime();
     }
 
@@ -153,7 +157,11 @@ public class MapItem extends AbstractMapObject {
             }
         }
 
-        return hasExpiredOwnershipTime();
+        return !permanentOwner && hasExpiredOwnershipTime();
+    }
+
+    public void setPermanentOwner(boolean permanentOwner) {
+        this.permanentOwner = permanentOwner;
     }
 
     public final Client getOwnerClient() {
@@ -197,7 +205,7 @@ public class MapItem extends AbstractMapObject {
     }
 
     @Override
-    public final MapObjectType getType() {
+    public final server.maps.MapObjectType getType() {
         return MapObjectType.ITEM;
     }
 

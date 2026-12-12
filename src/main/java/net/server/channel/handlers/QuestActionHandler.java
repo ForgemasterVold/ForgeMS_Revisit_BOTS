@@ -72,6 +72,14 @@ public final class QuestActionHandler extends AbstractPacketHandler {
         short questid = p.readShort();
         Character player = c.getPlayer();
         Quest quest = Quest.getInstance(questid);
+        if(questid==server.ForgeStarterService.BULB_QUEST){
+            if((action==1||action==2||action==4||action==5)&&p.available()>=4){
+                int npc=p.readInt();
+                if(npc==2101&&player.getMapId()==server.ForgeStarterService.FIELD&&isNpcNearby(p,player,quest,npc))
+                    scripting.npc.NPCScriptManager.getInstance().start(c,npc,"forge_starter",player);
+            }
+            return;
+        }
 
         switch (action) {
         case 0: // Restore lost item, Credits Darter ( Rajan )

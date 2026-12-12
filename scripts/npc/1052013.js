@@ -56,7 +56,7 @@ function action(mode, type, selection) {
                     if (cm.isEventLeader()) {
                         if (cm.haveItem(4001007, couponsNeeded)) {
                             cm.sendNext("Your team collected all the needed coupons, good work!");
-                            cm.gainItem(4001007, couponsNeeded);
+                            cm.gainItem(4001007, -couponsNeeded);
                             eim.clearPQ();
 
                             cm.dispose();
@@ -107,8 +107,10 @@ function action(mode, type, selection) {
             } else if (status == 2) {
                 if (selection == 0) {
                     if (cm.getParty() == null) {
-                        cm.sendOk("You can participate in the party quest only if you are in a party.");
-                        cm.dispose();
+                    if (!em.startInstance(cm.getPlayer())) {
+                        cm.sendOk("Another group is inside on this channel. Please wait or try another channel.");
+                    }
+                    cm.dispose();
                     } else if (!cm.isLeader()) {
                         cm.sendOk("Your party leader must talk to me to start this party quest.");
                         cm.dispose();

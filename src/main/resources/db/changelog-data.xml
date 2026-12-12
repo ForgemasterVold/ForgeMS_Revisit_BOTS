@@ -47,8 +47,19 @@
         <sqlFile path="db/data/152-drop-data.sql"/>
     </changeSet>
 
+    <changeSet id="153" author="ForgeMS">
+        <sqlFile path="db/data/153-forgems-drop-rework.sql"/>
+    </changeSet>
+    <changeSet id="154" author="ForgeMS">
+        <sqlFile path="db/data/154-forgems-shop-expansion.sql"/>
+    </changeSet>
+
     <changeSet id="161" author="Ponk">
         <sqlFile path="db/data/161-admin-data.sql"/>
+    </changeSet>
+
+    <changeSet id="162" author="soloMapling">
+        <sqlFile path="db/data/162-fmbot-data.sql"/>
     </changeSet>
 
 </databaseChangeLog>

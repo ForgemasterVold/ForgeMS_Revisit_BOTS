@@ -27,11 +27,6 @@ actionx = {"Mental": false, "Physical": false};
 
 function start() {
     if (cm.isQuestStarted(6192)) {
-        if (cm.getParty() == null) {
-            cm.sendOk("Form a party to start this instance.");
-            cm.dispose();
-            return;
-        }
 
         var em = cm.getEventManager("ElnathPQ");
         if (em == null) {
@@ -40,6 +35,10 @@ function start() {
             return;
         }
 
+        if (cm.getParty() == null) {
+            if (!em.startInstance(cm.getPlayer())) cm.sendOk("Another group is inside. Please wait or try another channel.");
+            cm.dispose(); return;
+        }
         var eli = em.getEligibleParty(cm.getParty());
         if (eli.size() > 0) {
             if (!em.startInstance(cm.getParty(), cm.getPlayer().getMap(), 1)) {

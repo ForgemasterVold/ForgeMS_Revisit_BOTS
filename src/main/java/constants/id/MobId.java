@@ -15,11 +15,14 @@ public class MobId {
     public static final int SMIRKING_GHOST_STUMP = 1140130;
     public static final int GHOST_STUMP_QUEST = 9101002;
 
+    public static final int PAPULATUS_SPHERE = 8500000;
     public static final int PAPULATUS_CLOCK = 8500001;
+    public static final int PAPULATUS = 8500002;
     public static final int HIGH_DARKSTAR = 8500003;
     public static final int LOW_DARKSTAR = 8500004;
 
     public static final int PIANUS_R = 8510000;
+    public static final int PIANUS_L = 8520000;
     public static final int BLOODY_BOOM = 8510100;
 
     public static final int PINK_BEAN = 8820001;
@@ -54,6 +57,33 @@ public class MobId {
     public static final int DEAD_HORNTAIL_MAX = 8810017;
     public static final int HORNTAIL = 8810018;
     public static final int SUMMON_HORNTAIL = 8810026;
+
+    public static final int CRIMSON_BALROG = 8150000;
+
+    public static final int MANO = 2220000;
+    public static final int STUMPY = 3220000;
+    public static final int FAUST = 5220002;
+    public static final int MUSHMOM = 6130101;
+    public static final int DYLE = 6220000;
+    public static final int ZOMBIE_MUSHMOM = 6300005;
+    public static final int TAE_ROON = 7220000;
+    public static final int KING_SAGE_CAT = 7220002;
+    public static final int ELIZA = 8220000;
+    public static final int SNOWMAN = 8220001;
+    public static final int BLUE_MUSHMOM = 9400205;
+
+    public static final int BLACK_CROW = 9400014;
+    public static final int ANEGO = 9400121; // WZ name: Female Boss
+    public static final int HEADLESS_HORSEMAN = 9400549;
+    public static final int BIGFOOT = 9400575;
+
+    public static final int BALROG_BODY = 8830000;
+    public static final int BALROG_LEFT_CLAW = 8830001;
+    public static final int BALROG_RIGHT_CLAW = 8830002;
+    public static final int BALROG_SEALED_BODY = 8830003;
+    public static final int BALROG_SEALED_LEFT_CLAW = 8830004;
+    public static final int BALROG_SEALED_RIGHT_CLAW = 8830005;
+    public static final int BALROG_LEFT_CLAW_TRIGGER = 8830006;
 
     public static boolean isDeadHorntailPart(int mobId) {
         return mobId >= DEAD_HORNTAIL_MIN && mobId <= DEAD_HORNTAIL_MAX;

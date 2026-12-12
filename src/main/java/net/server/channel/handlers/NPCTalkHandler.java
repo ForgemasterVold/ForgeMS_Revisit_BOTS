@@ -33,6 +33,7 @@ import scripting.npc.NPCScriptManager;
 import server.life.NPC;
 import server.life.PlayerNPC;
 import server.maps.MapObject;
+import server.maps.fm.ForgeMainFmServiceNpc;
 import tools.PacketCreator;
 
 public final class NPCTalkHandler extends AbstractPacketHandler {
@@ -65,8 +66,14 @@ public final class NPCTalkHandler extends AbstractPacketHandler {
                     return;
                 }
 
-                // Custom handling to reduce the amount of scripts needed.
-                if (npc.getId() >= NpcId.GACHAPON_MIN && npc.getId() <= NpcId.GACHAPON_MAX) {
+                ForgeMainFmServiceNpc service = ForgeMainFmServiceNpc.find(c.getPlayer().getMapId(), npc.getId());
+                // FM service definitions are authoritative; do not fall through to GMS dialogue.
+                String starterScript = server.ForgeStarterService.scriptFor(c.getPlayer().getMapId(), npc.getId());
+                if (starterScript != null) {
+                    NPCScriptManager.getInstance().start(c, npc.getId(), oid, starterScript, c.getPlayer());
+                } else if (service != null) {
+                    NPCScriptManager.getInstance().start(c, npc.getId(), oid, service.scriptName(), c.getPlayer());
+                } else if (npc.getId() >= NpcId.GACHAPON_MIN && npc.getId() <= NpcId.GACHAPON_MAX) {
                     NPCScriptManager.getInstance().start(c, npc.getId(), "gachapon", null);
                 } else if (npc.getName().endsWith("Maple TV")) {
                     NPCScriptManager.getInstance().start(c, npc.getId(), "mapleTV", null);

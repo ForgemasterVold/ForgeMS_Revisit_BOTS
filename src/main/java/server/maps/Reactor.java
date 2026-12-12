@@ -28,6 +28,10 @@ import net.server.services.task.channel.OverallService;
 import net.server.services.type.ChannelServices;
 import scripting.reactor.ReactorScriptManager;
 import server.TimerManager;
+import server.maps.AbstractMapObject;
+import server.maps.MapObjectType;
+import server.maps.MapleMap;
+import server.maps.ReactorStats;
 import server.partyquest.GuardianSpawnPoint;
 import tools.PacketCreator;
 import tools.Pair;
@@ -44,11 +48,11 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 public class Reactor extends AbstractMapObject {
     private final int rid;
-    private final ReactorStats stats;
+    private final server.maps.ReactorStats stats;
     private byte state;
     private byte evstate;
     private int delay;
-    private MapleMap map;
+    private server.maps.MapleMap map;
     private String name;
     private boolean alive;
     private boolean shouldCollect;
@@ -60,7 +64,7 @@ public class Reactor extends AbstractMapObject {
     private final Lock reactorLock = new ReentrantLock(true);
     private final Lock hitLock = new ReentrantLock(true);
 
-    public Reactor(ReactorStats stats, int rid) {
+    public Reactor(server.maps.ReactorStats stats, int rid) {
         this.evstate = (byte) 0;
         this.stats = stats;
         this.rid = rid;
@@ -126,7 +130,7 @@ public class Reactor extends AbstractMapObject {
     }
 
     @Override
-    public MapObjectType getType() {
+    public server.maps.MapObjectType getType() {
         return MapObjectType.REACTOR;
     }
 
@@ -138,7 +142,7 @@ public class Reactor extends AbstractMapObject {
         return attackHit;
     }
 
-    public void setMap(MapleMap map) {
+    public void setMap(server.maps.MapleMap map) {
         this.map = map;
     }
 

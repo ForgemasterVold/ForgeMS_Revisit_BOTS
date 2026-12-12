@@ -23,6 +23,8 @@ package scripting.npc;
 
 import client.Character;
 import client.*;
+import client.Job;
+import client.inventory.Equip;
 import client.inventory.Item;
 import client.inventory.ItemFactory;
 import client.inventory.Pet;
@@ -47,6 +49,7 @@ import provider.DataProviderFactory;
 import provider.wz.WZFiles;
 import scripting.AbstractPlayerInteraction;
 import server.*;
+import server.console.service.ExchangeLogService;
 import server.SkillbookInformationProvider.SkillBookEntry;
 import server.events.gm.Event;
 import server.expeditions.Expedition;
@@ -77,6 +80,42 @@ import static java.util.concurrent.TimeUnit.MINUTES;
  * @author Matze
  */
 public class NPCConversationManager extends AbstractPlayerInteraction {
+    private boolean isForgeStarterGuide() {
+        String expected = server.ForgeStarterService.scriptFor(getPlayer().getMapId(), npc);
+        return expected != null && expected.equals(scriptName);
+    }
+    public boolean forgeStarterBundleClaimed() { return server.ForgeStarterBundle.claimed(getPlayer()); }
+    public String forgeStarterBundleMenu() { return server.ForgeStarterBundle.menu(); }
+    public String forgeStarterBundlePreview(int choice) { return server.ForgeStarterBundle.preview(getPlayer(), choice); }
+    public String forgeStarterBundleClaim(int choice) { return isForgeStarterGuide() && npc == 9000000 ? server.ForgeStarterBundle.claim(getPlayer(), choice) : "Unavailable"; }
+    public int forgeStarterStage() { return server.ForgeStarterService.stage(getPlayer()); }
+    public String forgeStarterProgress() { return server.ForgeStarterService.progress(getPlayer()); }
+    public String forgeStarterBegin() { return isForgeStarterGuide() ? server.ForgeStarterService.begin(getPlayer()) : "Unavailable"; }
+    public boolean forgeStarterTurnIn() { return isForgeStarterGuide() && server.ForgeStarterService.turnIn(getPlayer()); }
+    public void forgeStarterTravel() {
+        if (!isForgeStarterGuide() || server.ForgeStarterService.stage(getPlayer()) < 2) return;
+        if (getPlayer().getMapId() != server.ForgeStarterService.START && getPlayer().getMapId() != server.ForgeStarterService.LEGACY_START) return;
+        var map = getClient().getChannelServer().getMapFactory().getMap(server.ForgeStarterService.FM);
+        var guide = map.getNPCById(9000000);
+        if (guide == null) throw new IllegalStateException("ForgeMS arrival guide is unavailable");
+        var position = guide.getPosition();
+        getPlayer().changeMap(map, new java.awt.Point(position.x - 90, position.y));
+    }
+    public boolean forgeStarterArrive() { return isForgeStarterGuide() && server.ForgeStarterService.arrive(getPlayer()); }
+    public void forgeStarterFinishGuide() { if (isForgeStarterGuide()) server.ForgeStarterService.finishGuide(getPlayer()); }
+
+    public java.util.List<server.ForgeSaddleShopService.Offer> getForgeSaddleOffers() {
+        return npc == 22000 && "forge_chair_shop".equals(scriptName)
+                ? server.ForgeSaddleShopService.offers() : java.util.List.of();
+    }
+    public String buyForgeSaddle(int itemId) {
+        if (npc != 22000 || !"forge_chair_shop".equals(scriptName)) return "This purchase is unavailable.";
+        return server.ForgeSaddleShopService.purchase(getClient(), itemId);
+    }
+
+    public String createForgeGuild(String name) {return net.server.guild.ForgeGuildService.create(getPlayer(),name);}
+    public String expandForgeGuild() {return net.server.guild.ForgeGuildService.expand(getPlayer());}
+
     private static final Logger log = LoggerFactory.getLogger(NPCConversationManager.class);
 
     private final int npc;
@@ -282,6 +321,15 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
         getPlayer().gainMeso(gain.intValue());
     }
 
+    public void logBeltExchange(int consumedBeltId, int awardedBeltId, long rebirths) {
+        ExchangeLogService.getInstance().recordBeltExchange(
+                getPlayer(), consumedBeltId, awardedBeltId, rebirths);
+    }
+
+    public void logMsiExchange(Equip equipment) {
+        ExchangeLogService.getInstance().recordMsiExchange(getPlayer(), equipment);
+    }
+
     public void gainExp(int gain) {
         getPlayer().gainExp(gain, true, true);
     }
@@ -360,14 +408,18 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
         return getPlayer().getGender();
     }
 
-    public void changeJobById(int a) {
-        getPlayer().changeJob(Job.getById(a));
-    }
+
 
     public void changeJob(Job job) {
         getPlayer().changeJob(job);
     }
+    public void changeJobById(int jobId) {
+        Job job = Job.getById(jobId);
 
+        if (job != null) {
+            getPlayer().changeJob(job);
+        }
+    }
     public String getJobName(int id) {
         return GameConstants.getJobName(id);
     }
@@ -1099,4 +1151,8 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
 
         return false;
     }
+    public java.util.List<String> getIocCategories(){return server.ForgeIocShopService.categories();}
+    public java.util.List<server.ForgeIocShopService.Offer> getIocOffers(int category,int page){return getPlayer().gmLevel()<2?java.util.List.of():server.ForgeIocShopService.offers(category,page);}
+    public int getIocPages(int category){return getPlayer().gmLevel()<2?0:server.ForgeIocShopService.pages(category);}
+    public String buyIocItem(int id){return server.ForgeIocShopService.buy(getPlayer(),id);}
 }

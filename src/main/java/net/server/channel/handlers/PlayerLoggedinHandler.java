@@ -20,6 +20,7 @@
  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 package net.server.channel.handlers;
+import server.skills.ForgeMaxSkillService;
 
 import client.BuddyList;
 import client.BuddylistEntry;
@@ -59,8 +60,10 @@ import org.slf4j.LoggerFactory;
 import scripting.event.EventInstanceManager;
 import server.life.MobSkill;
 import service.NoteService;
+import soloMapling.ArtificialPlayer.BotHelpers;
 import tools.DatabaseConnection;
 import tools.PacketCreator;
+import server.maps.fm.ForgeMainFmServiceNpc;
 import tools.Pair;
 import tools.packets.WeddingPackets;
 
@@ -240,6 +243,10 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
                 player.silentApplyDiseases(diseases);
             }
 
+            // Repair existing staff characters too, before their skill book is serialized.
+            if (player.isGM() && (player.getJob().getId() == 900 || player.getJob().getId() == 910)) {
+                ForgeMaxSkillService.maxCurrentJobSkills(player, false);
+            }
             c.sendPacket(PacketCreator.getCharInfo(player));
             if (!player.isHidden()) {
                 if (player.isGM() && YamlConfig.config.server.USE_AUTOHIDE_GM) {
@@ -448,6 +455,9 @@ public final class PlayerLoggedinHandler extends AbstractPacketHandler {
                                 Entry::getValue
                         ));
 
+                npcsIds.putAll(ForgeMainFmServiceNpc.clientScriptOverrides());
+                npcsIds.put(2010007,"Guild Services");
+                npcsIds.put(2010008,"Free Guild Emblem and Border");
                 c.sendPacket(PacketCreator.setNPCScriptable(npcsIds));
             }
 

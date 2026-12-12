@@ -32,6 +32,12 @@ import server.life.AbstractLoadedLife;
 import server.life.LifeFactory;
 import server.life.Monster;
 import server.life.PlayerNPC;
+import server.maps.Foothold;
+import server.maps.FootholdTree;
+import server.maps.MapleMap;
+import server.maps.PortalFactory;
+import server.maps.Reactor;
+import server.maps.ReactorFactory;
 import server.partyquest.GuardianSpawnPoint;
 import tools.DatabaseConnection;
 import tools.StringUtil;
@@ -56,7 +62,7 @@ public class MapFactory {
         mapSource = DataProviderFactory.getDataProvider(WZFiles.MAP);
     }
 
-    private static void loadLifeFromWz(MapleMap map, Data mapData) {
+    private static void loadLifeFromWz(server.maps.MapleMap map, Data mapData) {
         for (Data life : mapData.getChildByPath("life")) {
             life.getName();
             String id = DataTool.getString(life.getChildByPath("id"));
@@ -84,7 +90,7 @@ public class MapFactory {
         }
     }
 
-    private static void loadLifeFromDb(MapleMap map) {
+    private static void loadLifeFromDb(server.maps.MapleMap map) {
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement("SELECT * FROM plife WHERE map = ? and world = ?")) {
             ps.setInt(1, map.getId());
@@ -113,7 +119,11 @@ public class MapFactory {
         }
     }
 
-    private static void loadLifeRaw(MapleMap map, int id, String type, int cy, int f, int fh, int rx0, int rx1, int x, int y, int hide, int mobTime, int team) {
+    private static void loadLifeRaw(server.maps.MapleMap map, int id, String type, int cy, int f, int fh, int rx0, int rx1, int x, int y, int hide, int mobTime, int team) {
+        if (map.getEventInstance() == null && "m".equals(type) && (server.maps.boss.ForgeBossService.suppressNativeSpawn(map.getId(), id)
+                || server.maps.permanent.ForgePermanentSpawnDefinitions.find(map.getId()).isPresent())) {
+            return;
+        }
         AbstractLoadedLife myLife = loadLife(id, type, cy, f, fh, rx0, rx1, x, y, hide);
         if (myLife instanceof Monster monster) {
 
@@ -130,8 +140,8 @@ public class MapFactory {
         }
     }
 
-    public static MapleMap loadMapFromWz(int mapid, int world, int channel, EventInstanceManager event) {
-        MapleMap map;
+    public static server.maps.MapleMap loadMapFromWz(int mapid, int world, int channel, EventInstanceManager event) {
+        server.maps.MapleMap map;
 
         String mapName = getMapName(mapid);
         Data mapData = mapSource.getData(mapName);    // source.getData issue with giving nulls in rare ocasions found thanks to MedicOP
@@ -158,7 +168,14 @@ public class MapFactory {
 
         map.setFieldLimit(DataTool.getInt(infoData.getChildByPath("fieldLimit"), 0));
         map.setMobInterval((short) DataTool.getInt(infoData.getChildByPath("createMobInterval"), 5000));
-        PortalFactory portalFactory = new PortalFactory();
+        // ── GCMoveSystem (GreenCat dynamic movement): populate live terrain model from WZ.
+        // The dynamic physics/nav engine reads these off the LIVE map.
+        map.setSwim(DataTool.getInt(infoData.getChildByPath("swim"), 0) != 0);
+        Data footholdSpeedData = infoData.getChildByPath("fs");
+        if (footholdSpeedData != null) {
+            map.setFootholdSpeed(DataTool.getFloat(footholdSpeedData));
+        }
+        server.maps.PortalFactory portalFactory = new PortalFactory();
         for (Data portal : mapData.getChildByPath("portal")) {
             map.addPortal(portalFactory.makePortal(DataTool.getInt(portal.getChildByPath("pt")), portal));
         }
@@ -191,7 +208,7 @@ public class MapFactory {
             map.setMapLineBoundings(bounds[0], bounds[1], bounds[2], bounds[3]);
         }
 
-        List<Foothold> allFootholds = new LinkedList<>();
+        List<server.maps.Foothold> allFootholds = new LinkedList<>();
         Point lBound = new Point();
         Point uBound = new Point();
         for (Data footRoot : mapData.getChildByPath("foothold")) {
@@ -201,9 +218,11 @@ public class MapFactory {
                     int y1 = DataTool.getInt(footHold.getChildByPath("y1"));
                     int x2 = DataTool.getInt(footHold.getChildByPath("x2"));
                     int y2 = DataTool.getInt(footHold.getChildByPath("y2"));
-                    Foothold fh = new Foothold(new Point(x1, y1), new Point(x2, y2), Integer.parseInt(footHold.getName()));
+                    server.maps.Foothold fh = new server.maps.Foothold(new Point(x1, y1), new Point(x2, y2), Integer.parseInt(footHold.getName()));
                     fh.setPrev(DataTool.getInt(footHold.getChildByPath("prev")));
                     fh.setNext(DataTool.getInt(footHold.getChildByPath("next")));
+                    // GCMoveSystem: ledges flagged forbidFallDown block down-jumps/drops.
+                    fh.setForbidFallDown(DataTool.getInt(footHold.getChildByPath("forbidFallDown"), 0) != 0);
                     if (fh.getX1() < lBound.x) {
                         lBound.x = fh.getX1();
                     }
@@ -220,11 +239,22 @@ public class MapFactory {
                 }
             }
         }
-        FootholdTree fTree = new FootholdTree(lBound, uBound);
+        server.maps.FootholdTree fTree = new FootholdTree(lBound, uBound);
         for (Foothold fh : allFootholds) {
             fTree.insert(fh);
         }
         map.setFootholds(fTree);
+        // GCMoveSystem: parse ropes/ladders from WZ ladderRope into the live map.
+        Data ropeData = mapData.getChildByPath("ladderRope");
+        if (ropeData != null) {
+            for (Data rope : ropeData) {
+                int rx = DataTool.getInt(rope.getChildByPath("x"));
+                int ry1 = DataTool.getInt(rope.getChildByPath("y1"));
+                int ry2 = DataTool.getInt(rope.getChildByPath("y2"));
+                boolean ladder = DataTool.getInt(rope.getChildByPath("l"), 0) == 1;
+                map.addRope(new Rope(rx, ry1, ry2, ladder));
+            }
+        }
         if (mapData.getChildByPath("area") != null) {
             for (Data area : mapData.getChildByPath("area")) {
                 int x1 = DataTool.getInt(area.getChildByPath("x1"));
@@ -291,7 +321,7 @@ public class MapFactory {
             for (Data reactor : mapData.getChildByPath("reactor")) {
                 String id = DataTool.getString(reactor.getChildByPath("id"));
                 if (id != null) {
-                    Reactor newReactor = loadReactor(reactor, id, (byte) DataTool.getInt(reactor.getChildByPath("f"), 0));
+                    server.maps.Reactor newReactor = loadReactor(reactor, id, (byte) DataTool.getInt(reactor.getChildByPath("f"), 0));
                     map.spawnReactor(newReactor);
                 }
             }
@@ -332,6 +362,14 @@ public class MapFactory {
         map.setBackgroundTypes(backTypes);
         map.generateMapDropRangeCache();
 
+        if (event == null) {
+            server.maps.boss.ForgeBossService.installIfConfigured(map);
+            server.maps.permanent.ForgePermanentSpawnService.installIfConfigured(map);
+            server.maps.fm.ForgeMainFmServiceNpcInstaller.installIfConfigured(map);
+            server.ForgeStarterMaps.install(map);
+            server.maps.fmboss.ForgeFmBossSpawnerService.installNpcIfConfigured(map);
+        }
+
         return map;
     }
 
@@ -349,8 +387,8 @@ public class MapFactory {
         return myLife;
     }
 
-    private static Reactor loadReactor(Data reactor, String id, final byte FacingDirection) {
-        Reactor myReactor = new Reactor(ReactorFactory.getReactor(Integer.parseInt(id)), Integer.parseInt(id));
+    private static server.maps.Reactor loadReactor(Data reactor, String id, final byte FacingDirection) {
+        server.maps.Reactor myReactor = new Reactor(ReactorFactory.getReactor(Integer.parseInt(id)), Integer.parseInt(id));
         int x = DataTool.getInt(reactor.getChildByPath("x"));
         int y = DataTool.getInt(reactor.getChildByPath("y"));
         myReactor.setFacingDirection(FacingDirection);

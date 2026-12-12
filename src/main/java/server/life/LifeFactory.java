@@ -21,6 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 package server.life;
 
+import constants.id.MobId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import provider.Data;
@@ -48,6 +49,17 @@ public class LifeFactory {
     private static final Data npcStringData = stringDataWZ.getData("Npc.img");
     private static final Map<Integer, MonsterStats> monsterStats = new HashMap<>();
     private static final Set<Integer> hpbarBosses = getHpBarBosses();
+    /**
+     * These server UI entries do not exist in the distributed v83 client's
+     * UIWindow.img/MobGage/Mob tree. Sending FIELD_EFFECT type 5 for these IDs
+     * makes that client disconnect immediately after the monster spawn packet.
+     */
+    private static final Set<Integer> clientUnsafeHpBarMobs = Set.of(
+            MobId.BLACK_CROW,
+            MobId.HEADLESS_HORSEMAN,
+            MobId.BLUE_MUSHMOM,
+            MobId.ANEGO
+    );
 
     private static Set<Integer> getHpBarBosses() {
         Set<Integer> ret = new HashSet<>();
@@ -58,6 +70,13 @@ public class LifeFactory {
         }
 
         return ret;
+    }
+
+    static boolean shouldUseBossHpBar(int mobId, boolean boss, Set<Integer> availableBossBarIds) {
+        return boss
+                && availableBossBarIds.contains(mobId)
+                && !clientUnsafeHpBarMobs.contains(mobId)
+                && constants.game.ForgeClientBossHpBars.supports(mobId);
     }
 
     public static AbstractLoadedLife getLife(int id, String type) {
@@ -165,7 +184,7 @@ public class LifeFactory {
         stats.setDropPeriod(DataTool.getIntConvert("dropItemPeriod", monsterInfoData, stats.getDropPeriod() / 10000) * 10000);
 
         // thanks yuxaij, Riizade, Z1peR, Anesthetic for noticing some bosses crashing players due to missing requirements
-        boolean hpbarBoss = stats.isBoss() && hpbarBosses.contains(mid);
+        boolean hpbarBoss = shouldUseBossHpBar(mid, stats.isBoss(), hpbarBosses);
         stats.setTagColor(hpbarBoss ? DataTool.getIntConvert("hpTagColor", monsterInfoData, 0) : 0);
         stats.setTagBgColor(hpbarBoss ? DataTool.getIntConvert("hpTagBgcolor", monsterInfoData, 0) : 0);
 

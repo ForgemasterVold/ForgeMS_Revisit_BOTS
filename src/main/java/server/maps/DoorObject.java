@@ -23,6 +23,9 @@ import client.Character;
 import client.Client;
 import constants.id.MapId;
 import net.server.world.Party;
+import server.maps.AbstractMapObject;
+import server.maps.MapObjectType;
+import server.maps.MapleMap;
 import tools.PacketCreator;
 
 import java.awt.*;
@@ -37,15 +40,15 @@ public class DoorObject extends AbstractMapObject {
     private final int ownerId;
     private int pairOid;
 
-    private final MapleMap from;
-    private final MapleMap to;
+    private final server.maps.MapleMap from;
+    private final server.maps.MapleMap to;
     private int linkedPortalId;
     private Point linkedPos;
 
     private final Lock rlock;
     private final Lock wlock;
 
-    public DoorObject(int owner, MapleMap destination, MapleMap origin, int townPortalId, Point targetPosition, Point toPosition) {
+    public DoorObject(int owner, server.maps.MapleMap destination, server.maps.MapleMap origin, int townPortalId, Point targetPosition, Point toPosition) {
         super();
         setPosition(targetPosition);
 
@@ -158,15 +161,15 @@ public class DoorObject extends AbstractMapObject {
         return getLinkedPortalId() == -1;
     }
 
-    public MapleMap getFrom() {
+    public server.maps.MapleMap getFrom() {
         return from;
     }
 
-    public MapleMap getTo() {
+    public server.maps.MapleMap getTo() {
         return to;
     }
 
-    public MapleMap getTown() {
+    public server.maps.MapleMap getTown() {
         return inTown() ? from : to;
     }
 
@@ -183,7 +186,7 @@ public class DoorObject extends AbstractMapObject {
     }
 
     @Override
-    public MapObjectType getType() {
+    public server.maps.MapObjectType getType() {
         return MapObjectType.DOOR;
     }
 }

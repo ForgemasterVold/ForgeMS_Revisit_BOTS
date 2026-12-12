@@ -22,13 +22,15 @@
 package server.maps;
 
 import server.TimerManager;
+import server.maps.MapleMap;
+import server.maps.Portal;
 
 import java.util.concurrent.ScheduledFuture;
 
 public class MapMonitor {
     private ScheduledFuture<?> monitorSchedule;
-    private MapleMap map;
-    private Portal portal;
+    private server.maps.MapleMap map;
+    private server.maps.Portal portal;
 
     public MapMonitor(final MapleMap map, String portal) {
         this.map = map;

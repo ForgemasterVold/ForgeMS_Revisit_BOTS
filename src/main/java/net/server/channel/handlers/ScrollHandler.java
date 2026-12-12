@@ -70,7 +70,10 @@ public final class ScrollHandler extends AbstractPacketHandler {
                     legendarySpirit = true;
                     toScroll = (Equip) chr.getInventory(InventoryType.EQUIP).getItem(equipSlot);
                 }
-                byte oldLevel = toScroll.getLevel();
+                if (toScroll.getLevel() >= Equip.MAX_SCROLL_LEVEL) {
+                chr.dropMessage(5, "This item has reached +9999."); c.sendPacket(PacketCreator.enableActions()); return;
+            }
+            int oldLevel = toScroll.getLevel();
                 byte oldSlots = toScroll.getUpgradeSlots();
                 Inventory useInventory = chr.getInventory(InventoryType.USE);
                 Item scroll = useInventory.getItem(scrollSlot);
@@ -79,7 +82,7 @@ public final class ScrollHandler extends AbstractPacketHandler {
                 if (ItemConstants.isCleanSlate(scroll.getItemId()) && !ii.canUseCleanSlate(toScroll)) {
                     announceCannotScroll(c, legendarySpirit);
                     return;
-                } else if (!ItemConstants.isModifierScroll(scroll.getItemId()) && toScroll.getUpgradeSlots() < 1) {
+                } else if (!ItemConstants.isModifierScroll(scroll.getItemId()) && toScroll.getUpgradeSlots() < 1 && !chr.isGM()) {
                     announceCannotScroll(c, legendarySpirit);   // thanks onechord for noticing zero upgrade slots freezing Legendary Scroll UI
                     return;
                 }
@@ -107,7 +110,7 @@ public final class ScrollHandler extends AbstractPacketHandler {
                 ScrollResult scrollSuccess = Equip.ScrollResult.FAIL; // fail
                 if (scrolled == null) {
                     scrollSuccess = Equip.ScrollResult.CURSE;
-                } else if (scrolled.getLevel() > oldLevel || (ItemConstants.isCleanSlate(scroll.getItemId()) && scrolled.getUpgradeSlots() == oldSlots + 1) || ItemConstants.isFlagModifier(scroll.getItemId(), scrolled.getFlag())) {
+                } else if (scrolled.getLevel() > oldLevel || chr.isGM() || (ItemConstants.isCleanSlate(scroll.getItemId()) && scrolled.getUpgradeSlots() == oldSlots + 1) || ItemConstants.isFlagModifier(scroll.getItemId(), scrolled.getFlag())) {
                     scrollSuccess = Equip.ScrollResult.SUCCESS;
                 }
 

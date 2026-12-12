@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01004730.img">
+  <imgdir name="alert">
+    <imgdir name="0">
+      <canvas name="default" width="40" height="39">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="default" width="40" height="39">
+        <string name="_hash" value="5e19644ce2c1c80c2a944a51d39a46b1efac094fe3d3c802b69f0ed49e7e7e10"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="10">
+      <canvas name="default" width="40" height="48">
+        <string name="_hash" value="1410fd7d6256f7a57de067e45a435425cd1aa909366cc27d6c7bb79fd09b27ea"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="57"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="11">
+      <canvas name="default" width="40" height="49">
+        <string name="_hash" value="ed3814843c2350a8de7452fbc4f251c5862bd646d8cd60985a432dd3bcce43db"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="58"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="default" width="40" height="42">
+        <string name="_hash" value="1dbc1ab08c536002ce1e49e05cd5b15fb8302e77012d88ff28d8f41f6156a50c"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="51"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="default" width="40" height="45">
+        <string name="_hash" value="83ffe61b12bba74838209914ad11b03a0addb51813ac166118072b9b741ff626"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="54"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="default" width="40" height="47">
+        <string name="_hash" value="0844d3348e5f5e3444e36ea279d240e6a1b1e6fcfab458d17c755b9d2cbed842"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="56"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="default" width="40" height="48">
+        <string name="_hash" value="f3ebfdf11ac433ad0238afe9f4868243aa5b717794c6c828edadb1c95aac59ef"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="57"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="6">
+      <canvas name="default" width="40" height="49">
+        <string name="_hash" value="738bf3f652bb728d2499ff0aee19aaed8a80fbc9abbb74e325fb2967159ecc49"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="58"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="7">
+      <canvas name="default" width="40" height="42">
+        <string name="_hash" value="88e4f5d8eec187df71bfd0958b5881c9aecf89741341cd46beb8f5948558416d"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="51"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="8">
+      <canvas name="default" width="40" height="45">
+        <string name="_hash" value="0f000d322445f869776276a4c3d540cd8112b695e6d38a59e8a2b9811dc4ae15"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="54"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="9">
+      <canvas name="default" width="40" height="47">
+        <string name="_hash" value="9455f975d218079eed2570abef37e72b836679108a930ed75b7bd1becdd10eca"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="56"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+  </imgdir>
+  <imgdir name="backDefault">
+    <canvas name="default" width="39" height="37">
+      <string name="_hash" value="e235a6dfd3ea0eb886473f036ba9d29cac1fa63546f49dfdb00537a67d4990a5"/>
+      <imgdir name="map">
+        <vector name="brow" x="0" y="0"/>
+      </imgdir>
+      <vector name="origin" x="15" y="43"/>
+      <string name="z" value="capOverHair"/>
+    </canvas>
+  </imgdir>
+  <imgdir name="default">
+    <canvas name="default" width="40" height="39">
+      <string name="_hash" value="a3d6593671d987dcee2aaf692027cd45b93a17765f12c4762b10c68167d42cf3"/>
+      <imgdir name="map">
+        <vector name="brow" x="0" y="0"/>
+      </imgdir>
+      <vector name="origin" x="17" y="48"/>
+      <string name="z" value="capOverHair"/>
+    </canvas>
+  </imgdir>
+  <imgdir name="fly">
+    <imgdir name="0">
+      <canvas name="default" width="40" height="39">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="default" width="40" height="39">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="10">
+      <canvas name="default" width="40" height="48">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="57"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="11">
+      <canvas name="default" width="40" height="49">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="58"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="default" width="40" height="42">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="51"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="default" width="40" height="45">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="54"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="default" width="40" height="47">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="56"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="default" width="40" height="48">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="57"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="6">
+      <canvas name="default" width="40" height="49">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="58"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="7">
+      <canvas name="default" width="40" height="42">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="51"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="8">
+      <canvas name="default" width="40" height="45">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="54"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="9">
+      <canvas name="default" width="40" height="47">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="56"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+  </imgdir>
+  <imgdir name="heal">
+    <imgdir name="0">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <int name="cash" value="1"/>
+    <int name="extendFrame" value="1"/>
+    <canvas name="icon" width="31" height="33">
+      <string name="_hash" value="d5ca1899332d2eae84f89f596b2078bd1303207659b26da4880ec0d48a64b848"/>
+      <vector name="origin" x="-1" y="33"/>
+    </canvas>
+    <canvas name="iconRaw" width="31" height="32">
+      <string name="_hash" value="c87b9679c10a26a40520d5657cd3c814edb48e7f85e495a33209f2a7061eb8b9"/>
+      <vector name="origin" x="-1" y="33"/>
+    </canvas>
+    <string name="islot" value="Cp"/>
+    <int name="reqDEX" value="0"/>
+    <int name="reqINT" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqLUK" value="0"/>
+    <int name="reqSTR" value="0"/>
+    <imgdir name="vehicleDefaultFrame">
+      <int name="jump" value="1"/>
+    </imgdir>
+    <string name="vslot" value="CpH5"/>
+  </imgdir>
+  <imgdir name="jump">
+    <imgdir name="0">
+      <canvas name="default" width="42" height="59">
+        <string name="_hash" value="94127f55aa9f3ae80bd513eb3b00c7e9a36d572a357c651735ebbc0c8fef60cb"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="72"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+  </imgdir>
+  <imgdir name="ladder">
+    <imgdir name="0">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+  </imgdir>
+  <uol name="prone" value="fly"/>
+  <uol name="proneStab" value="fly"/>
+  <uol name="rope" value="ladder"/>
+  <uol name="shoot1" value="heal"/>
+  <imgdir name="shoot2">
+    <imgdir name="0">
+      <canvas name="default" width="40" height="39">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="default" width="40" height="39">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="48"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="default" width="40" height="42">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="51"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="default" width="40" height="45">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="54"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="default" width="40" height="47">
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="17" y="56"/>
+        <string name="z" value="capOverHair"/>
+      </canvas>
+    </imgdir>
+  </imgdir>
+  <uol name="shootF" value="heal"/>
+  <uol name="sit" value="alert"/>
+  <uol name="stabO1" value="fly"/>
+  <uol name="stabO2" value="fly"/>
+  <uol name="stabOF" value="heal"/>
+  <uol name="stabT1" value="heal"/>
+  <uol name="stabT2" value="heal"/>
+  <uol name="stabTF" value="alert"/>
+  <uol name="stand1" value="alert"/>
+  <uol name="stand2" value="alert"/>
+  <uol name="swingO1" value="heal"/>
+  <uol name="swingO2" value="heal"/>
+  <uol name="swingO3" value="heal"/>
+  <imgdir name="swingOF">
+    <imgdir name="0">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+  </imgdir>
+  <uol name="swingP1" value="heal"/>
+  <uol name="swingP2" value="heal"/>
+  <uol name="swingPF" value="alert"/>
+  <uol name="swingT1" value="heal"/>
+  <uol name="swingT2" value="heal"/>
+  <uol name="swingT3" value="heal"/>
+  <imgdir name="swingTF">
+    <imgdir name="0">
+      <uol name="default" value="../../backDefault/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../default/default"/>
+    </imgdir>
+  </imgdir>
+  <uol name="walk1" value="alert"/>
+  <uol name="walk2" value="alert"/>
+</imgdir>

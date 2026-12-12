@@ -54,53 +54,26 @@ function action(mode, type, selection) {
                     cm.sendOk("The Henesys PQ has encountered an error.");
                     cm.dispose();
                     return;
-                } else if (cm.isUsingOldPqNpcStyle()) {
-                    action(1, 0, 0);
-                    return;
                 }
 
-                cm.sendSimple("#e#b<Party Quest: Primrose Hill>\r\n#k#n" + em.getProperty("party") + "\r\n\r\nI'm Tory. Inside here is a beautiful hill where the primrose blooms. There's a tiger that lives in the hill, Growlie, and he seems to be looking for something to eat. Would you like to head over to the hill of primrose and join forces with your party members to help Growlie out?#b\r\n#L0#I want to participate in the party quest.\r\n#L1#I would like to " + (cm.getPlayer().isRecvPartySearchInviteEnabled() ? "disable" : "enable") + " Party Search.\r\n#L2#I would like to hear more details.\r\n#L3#I would like to redeem an instance hat.");
+                cm.sendYesNo("#e#b<Party Quest: Primrose Hill>#k#n\r\n\r\nWould you like to enter the Henesys Party Quest? You may enter at any level, either solo or with your party.");
             } else if (status == 1) {
-                if (selection == 0) {
-                    if (cm.getParty() == null) {
-                        cm.sendOk("Hi there! I'm Tory. This place is covered with mysterious aura of the full moon, and no one person can enter here by him/herself.");
-                        cm.dispose();
-                    } else if (!cm.isLeader()) {
-                        cm.sendOk("If you'd like to enter here, the leader of your party will have to talk to me. Talk to your party leader about this.");
-                        cm.dispose();
-                    } else {
-                        var eli = em.getEligibleParty(cm.getParty());
-                        if (eli.size() > 0) {
-                            if (!em.startInstance(cm.getParty(), cm.getPlayer().getMap(), 1)) {
-                                cm.sendOk("Someone is already attempting the PQ. Please wait for them to finish, or find another channel.");
-                            }
-                        } else {
-                            cm.sendOk("You cannot start this party quest yet, because either your party is not in the range size, some of your party members are not eligible to attempt it or they are not in this map. If you're having trouble finding party members, try Party Search.");
+                if (cm.getParty() == null) {
+                    if (!em.startInstance(cm.getPlayer())) {
+                        cm.sendOk("Someone is already attempting the PQ. Please wait for them to finish, or find another channel.");
+                    }
+                } else if (!cm.isLeader()) {
+                    cm.sendOk("Your party leader must confirm entry for the party, or you can leave the party and enter solo.");
+                } else {
+                    var eli = em.getEligibleParty(cm.getParty());
+                    if (eli.size() > 0) {
+                        if (!em.startInstance(cm.getParty(), cm.getPlayer().getMap(), 1)) {
+                            cm.sendOk("Someone is already attempting the PQ. Please wait for them to finish, or find another channel.");
                         }
-
-                        cm.dispose();
+                    } else {
+                        cm.sendOk("Your party must have 1 to 6 members on this map. Any level is welcome.");
                     }
-                } else if (selection == 1) {
-                    var psState = cm.getPlayer().toggleRecvPartySearchInvite();
-                    cm.sendOk("Your Party Search status is now: #b" + (psState ? "enabled" : "disabled") + "#k. Talk to me whenever you want to change it back.");
-                    cm.dispose();
-                } else if (selection == 2) {
-                    cm.sendOk("#e#b<Party Quest: Primrose Hill>#k#n\r\nCollect primrose seeds from the flowers at the bottom part of the map and drop them by the platforms above the stage. Primrose seed color must match to grow the seeds, so test until you find the correct combination. When all the seeds have been planted, that is, starting second part of the mission, scout the Moon Bunny while it prepares Rice Cakes for the hungry Growlie. Once Growlie becomes satisfied, your mission is complete.");
-                    cm.dispose();
-                } else {
-                    cm.sendYesNo("So you want to exchange #b20 #b#t4001158##k for the instance-designed hat?");
                 }
-            } else {
-                if (cm.hasItem(4001158, 20)) {
-                    if (cm.canHold(1002798)) {
-                        cm.gainItem(4001158, -20);
-                        cm.gainItem(1002798, 20);
-                        cm.sendNext("Here it is. Enjoy!");
-                    }
-                } else {
-                    cm.sendNext("You don't have enough #t4001158# to buy it yet!");
-                }
-
                 cm.dispose();
             }
         } else if (cm.getMapId() == 910010100) {

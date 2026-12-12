@@ -24,8 +24,8 @@
  */
 
 var isPq = true;
-var minPlayers = 3, maxPlayers = 6;
-var minLevel = 51, maxLevel = 70;
+var minPlayers = 1, maxPlayers = 6;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 809050000;
 var exitMap = 809050017;
 var recruitMap = 220000000;
@@ -127,11 +127,14 @@ function setup(level, lobbyid) {
     return eim;
 }
 
-function afterSetup(eim) {}
+function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");}
 
 function respawnStages(eim) {}
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var rand = Math.floor(Math.random() * 15);
 
     var map = eim.getMapInstance(entryMap + rand);

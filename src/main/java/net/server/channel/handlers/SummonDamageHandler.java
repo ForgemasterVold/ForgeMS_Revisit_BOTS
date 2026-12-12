@@ -48,10 +48,11 @@ import java.util.List;
 public final class SummonDamageHandler extends AbstractDealDamageHandler {
     private static final Logger log = LoggerFactory.getLogger(SummonDamageHandler.class);
 
-    public record SummonAttackTarget(int monsterOid, int damage, short delay) {}
+    public record SummonAttackTarget(int monsterOid, long damage, short delay) {}
 
     @Override
     public void handlePacket(InPacket p, Client c) {
+        WideDamageProtocol wide=WideDamageProtocol.read(p);
         int oid = p.readInt();
         Character player = c.getPlayer();
         if (!player.isAlive()) {
@@ -79,9 +80,12 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
             Point curPos = p.readPos();
             Point nextPos = p.readPos();
             short delay = p.readShort();
-            int damage = p.readInt();
+            int offset=p.getPosition();int legacy=p.readInt();
+            var line=wide.take(offset,legacy);
+            long damage=line==null?PlayerDamage.decodeHitDamage(legacy):line.damage();
             targets.add(new SummonAttackTarget(monsterOid, damage, delay));
         }
+        wide.requireConsumed();
         player.getMap().broadcastMessage(player, PacketCreator.summonAttack(player.getId(), summon.getObjectId(),
                 direction, targets), summon.getPosition());
 
@@ -90,9 +94,9 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
         }
 
         boolean magic = summonEffect.getWatk() == 0;
-        int maxDmg = calcMaxDamage(summonEffect, player, magic);    // thanks Darter (YungMoozi) for reporting unchecked max dmg
+        long maxDmg = calcMaxDamage(summonEffect, player, magic);    // thanks Darter (YungMoozi) for reporting unchecked max dmg
         for (SummonAttackTarget target : targets) {
-            int damage = target.damage();
+            long damage = target.damage();
             Monster mob = player.getMap().getMonsterByOid(target.monsterOid());
             if (mob == null) {
                 continue;
@@ -120,7 +124,7 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
         }
     }
 
-    private static int calcMaxDamage(StatEffect summonEffect, Character player, boolean magic) {
+    static long calcMaxDamage(StatEffect summonEffect, Character player, boolean magic) {
         double maxDamage;
 
         if (magic) {
@@ -130,7 +134,7 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
             int watk = Math.max(player.getTotalWatk(), 14);
             Item weapon_item = player.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
 
-            int maxBaseDmg;  // thanks Conrad, Atoot for detecting some summons legitimately hitting over the calculated limit
+            long maxBaseDmg;  // thanks Conrad, Atoot for detecting some summons legitimately hitting over the calculated limit
             if (weapon_item != null) {
                 maxBaseDmg = player.calculateMaxBaseDamage(watk, ItemInformationProvider.getInstance().getWeaponType(weapon_item.getItemId()));
             } else {
@@ -141,6 +145,6 @@ public final class SummonDamageHandler extends AbstractDealDamageHandler {
             maxDamage = maxBaseDmg * (summonDmgMod * summonEffect.getWatk());
         }
 
-        return (int) maxDamage;
+        return (long)Math.max(0,maxDamage);
     }
 }

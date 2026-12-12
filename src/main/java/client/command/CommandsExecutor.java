@@ -24,180 +24,13 @@
 package client.command;
 
 import client.Client;
-import client.command.commands.gm0.ChangeLanguageCommand;
-import client.command.commands.gm0.DisposeCommand;
-import client.command.commands.gm0.DropLimitCommand;
-import client.command.commands.gm0.EnableAuthCommand;
-import client.command.commands.gm0.EquipLvCommand;
-import client.command.commands.gm0.GachaCommand;
-import client.command.commands.gm0.GmCommand;
-import client.command.commands.gm0.HelpCommand;
-import client.command.commands.gm0.JoinEventCommand;
-import client.command.commands.gm0.LeaveEventCommand;
-import client.command.commands.gm0.MapOwnerClaimCommand;
-import client.command.commands.gm0.OnlineCommand;
-import client.command.commands.gm0.RanksCommand;
-import client.command.commands.gm0.RatesCommand;
-import client.command.commands.gm0.ReadPointsCommand;
-import client.command.commands.gm0.ReportBugCommand;
-import client.command.commands.gm0.ShowRatesCommand;
-import client.command.commands.gm0.StaffCommand;
-import client.command.commands.gm0.StatDexCommand;
-import client.command.commands.gm0.StatIntCommand;
-import client.command.commands.gm0.StatLukCommand;
-import client.command.commands.gm0.StatStrCommand;
-import client.command.commands.gm0.TimeCommand;
-import client.command.commands.gm0.ToggleExpCommand;
-import client.command.commands.gm0.UptimeCommand;
-import client.command.commands.gm1.BossHpCommand;
-import client.command.commands.gm1.BuffMeCommand;
-import client.command.commands.gm1.GotoCommand;
-import client.command.commands.gm1.MobHpCommand;
-import client.command.commands.gm1.WhatDropsFromCommand;
-import client.command.commands.gm1.WhoDropsCommand;
-import client.command.commands.gm2.ApCommand;
-import client.command.commands.gm2.BombCommand;
-import client.command.commands.gm2.BuffCommand;
-import client.command.commands.gm2.BuffMapCommand;
-import client.command.commands.gm2.ClearDropsCommand;
-import client.command.commands.gm2.ClearSavedLocationsCommand;
-import client.command.commands.gm2.ClearSlotCommand;
-import client.command.commands.gm2.DcCommand;
-import client.command.commands.gm2.EmpowerMeCommand;
-import client.command.commands.gm2.GachaListCommand;
-import client.command.commands.gm2.GmShopCommand;
-import client.command.commands.gm2.HealCommand;
-import client.command.commands.gm2.HideCommand;
-import client.command.commands.gm2.IdCommand;
-import client.command.commands.gm2.ItemCommand;
-import client.command.commands.gm2.ItemDropCommand;
-import client.command.commands.gm2.JailCommand;
-import client.command.commands.gm2.JobCommand;
-import client.command.commands.gm2.LevelCommand;
-import client.command.commands.gm2.LevelProCommand;
-import client.command.commands.gm2.LootCommand;
-import client.command.commands.gm2.MaxSkillCommand;
-import client.command.commands.gm2.MaxStatCommand;
-import client.command.commands.gm2.MobSkillCommand;
-import client.command.commands.gm2.ReachCommand;
-import client.command.commands.gm2.RechargeCommand;
-import client.command.commands.gm2.ResetSkillCommand;
-import client.command.commands.gm2.SearchCommand;
-import client.command.commands.gm2.SetSlotCommand;
-import client.command.commands.gm2.SetStatCommand;
-import client.command.commands.gm2.SpCommand;
-import client.command.commands.gm2.SummonCommand;
-import client.command.commands.gm2.UnBugCommand;
-import client.command.commands.gm2.UnHideCommand;
-import client.command.commands.gm2.UnJailCommand;
-import client.command.commands.gm2.WarpAreaCommand;
-import client.command.commands.gm2.WarpCommand;
-import client.command.commands.gm2.WarpMapCommand;
-import client.command.commands.gm2.WhereaMiCommand;
-import client.command.commands.gm3.BanCommand;
-import client.command.commands.gm3.ChatCommand;
-import client.command.commands.gm3.CheckDmgCommand;
-import client.command.commands.gm3.ClosePortalCommand;
-import client.command.commands.gm3.DebuffCommand;
-import client.command.commands.gm3.EndEventCommand;
-import client.command.commands.gm3.ExpedsCommand;
-import client.command.commands.gm3.FaceCommand;
-import client.command.commands.gm3.FameCommand;
-import client.command.commands.gm3.FlyCommand;
-import client.command.commands.gm3.GiveMesosCommand;
-import client.command.commands.gm3.GiveNxCommand;
-import client.command.commands.gm3.GiveRpCommand;
-import client.command.commands.gm3.GiveVpCommand;
-import client.command.commands.gm3.HairCommand;
-import client.command.commands.gm3.HealMapCommand;
-import client.command.commands.gm3.HealPersonCommand;
-import client.command.commands.gm3.HpMpCommand;
-import client.command.commands.gm3.HurtCommand;
-import client.command.commands.gm3.IgnoreCommand;
-import client.command.commands.gm3.IgnoredCommand;
-import client.command.commands.gm3.InMapCommand;
-import client.command.commands.gm3.KillAllCommand;
-import client.command.commands.gm3.KillCommand;
-import client.command.commands.gm3.KillMapCommand;
-import client.command.commands.gm3.MaxEnergyCommand;
-import client.command.commands.gm3.MaxHpMpCommand;
-import client.command.commands.gm3.MonitorCommand;
-import client.command.commands.gm3.MonitorsCommand;
-import client.command.commands.gm3.MusicCommand;
-import client.command.commands.gm3.MuteMapCommand;
-import client.command.commands.gm3.NightCommand;
-import client.command.commands.gm3.NoticeCommand;
-import client.command.commands.gm3.NpcCommand;
-import client.command.commands.gm3.OnlineTwoCommand;
-import client.command.commands.gm3.OpenPortalCommand;
-import client.command.commands.gm3.PeCommand;
-import client.command.commands.gm3.PosCommand;
-import client.command.commands.gm3.QuestCompleteCommand;
-import client.command.commands.gm3.QuestResetCommand;
-import client.command.commands.gm3.QuestStartCommand;
-import client.command.commands.gm3.ReloadDropsCommand;
-import client.command.commands.gm3.ReloadEventsCommand;
-import client.command.commands.gm3.ReloadMapCommand;
-import client.command.commands.gm3.ReloadPortalsCommand;
-import client.command.commands.gm3.ReloadShopsCommand;
-import client.command.commands.gm3.RipCommand;
-import client.command.commands.gm3.SeedCommand;
-import client.command.commands.gm3.SpawnCommand;
-import client.command.commands.gm3.StartEventCommand;
-import client.command.commands.gm3.StartMapEventCommand;
-import client.command.commands.gm3.StopMapEventCommand;
-import client.command.commands.gm3.TimerAllCommand;
-import client.command.commands.gm3.TimerCommand;
-import client.command.commands.gm3.TimerMapCommand;
-import client.command.commands.gm3.ToggleCouponCommand;
-import client.command.commands.gm3.UnBanCommand;
-import client.command.commands.gm4.BossDropRateCommand;
-import client.command.commands.gm4.CakeCommand;
-import client.command.commands.gm4.DropRateCommand;
-import client.command.commands.gm4.ExpRateCommand;
-import client.command.commands.gm4.FishingRateCommand;
-import client.command.commands.gm4.ForceVacCommand;
-import client.command.commands.gm4.HorntailCommand;
-import client.command.commands.gm4.ItemVacCommand;
-import client.command.commands.gm4.MesoRateCommand;
-import client.command.commands.gm4.PapCommand;
-import client.command.commands.gm4.PianusCommand;
-import client.command.commands.gm4.PinkbeanCommand;
-import client.command.commands.gm4.PlayerNpcCommand;
-import client.command.commands.gm4.PlayerNpcRemoveCommand;
-import client.command.commands.gm4.PmobCommand;
-import client.command.commands.gm4.PmobRemoveCommand;
-import client.command.commands.gm4.PnpcCommand;
-import client.command.commands.gm4.PnpcRemoveCommand;
-import client.command.commands.gm4.ProItemCommand;
-import client.command.commands.gm4.QuestRateCommand;
-import client.command.commands.gm4.ServerMessageCommand;
-import client.command.commands.gm4.SetEqStatCommand;
-import client.command.commands.gm4.TravelRateCommand;
-import client.command.commands.gm4.ZakumCommand;
-import client.command.commands.gm5.DebugCommand;
-import client.command.commands.gm5.IpListCommand;
-import client.command.commands.gm5.SetCommand;
-import client.command.commands.gm5.ShowMoveLifeCommand;
-import client.command.commands.gm5.ShowPacketsCommand;
-import client.command.commands.gm5.ShowSessionsCommand;
-import client.command.commands.gm6.ClearQuestCacheCommand;
-import client.command.commands.gm6.ClearQuestCommand;
-import client.command.commands.gm6.DCAllCommand;
-import client.command.commands.gm6.DevtestCommand;
-import client.command.commands.gm6.EraseAllPNpcsCommand;
-import client.command.commands.gm6.GetAccCommand;
-import client.command.commands.gm6.MapPlayersCommand;
-import client.command.commands.gm6.SaveAllCommand;
-import client.command.commands.gm6.ServerAddChannelCommand;
-import client.command.commands.gm6.ServerAddWorldCommand;
-import client.command.commands.gm6.ServerRemoveChannelCommand;
-import client.command.commands.gm6.ServerRemoveWorldCommand;
-import client.command.commands.gm6.SetGmLevelCommand;
-import client.command.commands.gm6.ShutdownCommand;
-import client.command.commands.gm6.SpawnAllPNpcsCommand;
-import client.command.commands.gm6.SupplyRateCouponCommand;
-import client.command.commands.gm6.WarpWorldCommand;
+import client.command.commands.gm0.*;
+import client.command.commands.gm1.*;
+import client.command.commands.gm2.*;
+import client.command.commands.gm3.*;
+import client.command.commands.gm4.*;
+import client.command.commands.gm5.*;
+import client.command.commands.gm6.*;
 import constants.id.MapId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -215,6 +48,7 @@ public class CommandsExecutor {
     private static final char GM_HEADING = '!';
 
     private final HashMap<String, Command> registeredCommands = new HashMap<>();
+    private final HashMap<String, Command> playerPrefixCommands = new HashMap<>();
     private final List<Pair<List<String>, List<String>>> commandsNameDesc = new ArrayList<>();
     private Pair<List<String>, List<String>> levelCommandsCursor;
 
@@ -224,10 +58,14 @@ public class CommandsExecutor {
 
     public static boolean isCommand(Client client, String content) {
         char heading = content.charAt(0);
-        if (client.getPlayer().isGM()) {
+        if (client.getPlayer().gmLevel() >= 2) {
             return heading == USER_HEADING || heading == GM_HEADING;
         }
         return heading == USER_HEADING;
+    }
+
+    static boolean acceptsHeadingForRank(char heading, int rank) {
+        return rank >= 2 ? heading == GM_HEADING : heading == USER_HEADING;
     }
 
     private CommandsExecutor() {
@@ -245,6 +83,10 @@ public class CommandsExecutor {
     }
 
     public void handle(Client client, String message) {
+        // A stuck command semaphore must not prevent a self-disconnect request.
+        if ("@unstuck".equalsIgnoreCase(message.strip())) {
+            playerPrefixCommands.get("unstuck").execute(client,new String[0]); return;
+        }
         if (client.tryacquireClient()) {
             try {
                 handleInternal(client, message);
@@ -271,9 +113,20 @@ public class CommandsExecutor {
         final String commandName = splitedMessage[0].toLowerCase();
         final String[] lowercaseParams = splitedMessage[1].toLowerCase().split(splitRegex);
 
-        final Command command = registeredCommands.get(commandName);
+        final Command command = message.charAt(0) == USER_HEADING && playerPrefixCommands.containsKey(commandName)
+                ? playerPrefixCommands.get(commandName) : registeredCommands.get(commandName);
         if (command == null) {
             client.getPlayer().yellowMessage("Command '" + commandName + "' is not available. See @commands for a list of available commands.");
+            return;
+        }
+        char heading = message.charAt(0);
+        boolean eventAtAlias = commandName.equals("startevent") && heading == USER_HEADING;
+        if (command.getRank() >= 2 && !acceptsHeadingForRank(heading, command.getRank()) && !eventAtAlias) {
+            client.getPlayer().yellowMessage("Staff commands must use the ! prefix.");
+            return;
+        }
+        if (command.getRank() < 2 && !acceptsHeadingForRank(heading, command.getRank())) {
+            client.getPlayer().yellowMessage("Player and Honored commands must use the @ prefix.");
             return;
         }
         if (client.getPlayer().gmLevel() < command.getRank()) {
@@ -287,8 +140,9 @@ public class CommandsExecutor {
             params = new String[]{};
         }
 
+        String actorName = client.getPlayer().getName();
         command.execute(client, params);
-        log.info("Chr {} used command {}", client.getPlayer().getName(), command.getClass().getSimpleName());
+        log.info("Chr {} used command {}", actorName, command.getClass().getSimpleName());
     }
 
     private void addCommandInfo(String name, Class<? extends Command> commandClass) {
@@ -340,23 +194,22 @@ public class CommandsExecutor {
     private void registerLv0Commands() {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
 
-        addCommand(new String[]{"help", "commands"}, HelpCommand.class);
-        addCommand("droplimit", DropLimitCommand.class);
+        addCommand(new String[]{"help", "commands", "command"}, HelpCommand.class);
+        addCommand(new String[]{"daily", "checkin"}, client.command.commands.gm0.CheckinCommand.class);
         addCommand("time", TimeCommand.class);
-        addCommand("credits", StaffCommand.class);
         addCommand("uptime", UptimeCommand.class);
-        addCommand("gacha", GachaCommand.class);
         addCommand("dispose", DisposeCommand.class);
+        Command selfUnstuck = new PlayerUnstuckCommand(); selfUnstuck.setRank(0);
+        playerPrefixCommands.put("unstuck", selfUnstuck);
+        addCommandInfo("unstuck", PlayerUnstuckCommand.class);
         addCommand("changel", ChangeLanguageCommand.class);
-        addCommand("equiplv", EquipLvCommand.class);
         addCommand("showrates", ShowRatesCommand.class);
-        addCommand("rates", RatesCommand.class);
         addCommand("online", OnlineCommand.class);
         addCommand("gm", GmCommand.class);
         addCommand("reportbug", ReportBugCommand.class);
         addCommand("points", ReadPointsCommand.class);
         addCommand("joinevent", JoinEventCommand.class);
-        addCommand("leaveevent", LeaveEventCommand.class);
+        addCommand(new String[]{"leaveevent", "leave"}, LeaveEventCommand.class);
         addCommand("ranks", RanksCommand.class);
         addCommand("str", StatStrCommand.class);
         addCommand("dex", StatDexCommand.class);
@@ -364,9 +217,85 @@ public class CommandsExecutor {
         addCommand("luk", StatLukCommand.class);
         addCommand("enableauth", EnableAuthCommand.class);
         addCommand("toggleexp", ToggleExpCommand.class);
-        addCommand("mylawn", MapOwnerClaimCommand.class);
         addCommand("bosshp", BossHpCommand.class);
         addCommand("mobhp", MobHpCommand.class);
+        //ForgeMS Commands
+        addCommand(new String[]{"go", "goto"}, GoCommand.class);
+        addCommand("taxi", TaxiCommand.class);
+        addCommand("job", JobCommand.class);
+        addCommand("jobadv", JobCommand.class);
+        addCommand("whodrops", WhoDropsCommand.class);
+        addCommand("drops", WhoDropsCommand.class);
+        addCommand("whatdropsfrom", WhatDropsFromCommand.class);
+        addCommand("buff", BuffPlayerCommand.class);
+        addCommand("buffp", BuffPartyCommand.class);
+        addCommand("gl", GlCommand.class);
+        addCommand("leaf", GlCommand.class);
+        addCommand(new String[]{"nx", "claimnx", "nxclaim", "freenx", "cash"}, NxCommand.class);
+        addCommand("autogl", AutoGlCommand.class);
+        addCommand("agl", AutoGlCommand.class);
+        addCommand("autoleaf", AutoGlCommand.class);
+        addCommand("autogoldleaf", AutoGlCommand.class);
+        addCommand("autogoldenleaf", AutoGlCommand.class);
+        addCommand("storage", StorageCommand.class);
+        addCommand("style", StyleCommand.class);
+        addCommand("hair", StyleCommand.class);
+        addCommand("face", StyleCommand.class);
+        addCommand("eye", StyleCommand.class);
+        addCommand("skin", StyleCommand.class);
+        addCommand("belt", BeltCommand.class);
+        addCommand("msi", MsiCommand.class);
+        addCommand("chalk", ChalkCommand.class);
+        addCommand("chalktalk", ChalkCommand.class);
+        addCommand("afk", ChalkCommand.class);
+        addCommand("rb", RebirthCommand.class);
+        addCommand("rebirth", RebirthCommand.class);
+        addCommand("reborn", RebirthCommand.class);
+        addCommand("rebirtha", RebirthAranCommand.class);
+        addCommand("rba", RebirthAranCommand.class);
+        addCommand("rebirthk", RebirthCygnusCommand.class);
+        addCommand("rbk", RebirthCygnusCommand.class);
+        addCommand("flashjump", FlashJumpCommand.class);
+        addCommand("autorb", AutoRbCommand.class);
+        addCommand("autorebirth", AutoRbCommand.class);
+        addCommand("autoreborn", AutoRbCommand.class);
+        addCommand("getrb", GetRbCommand.class);
+        addCommand("checkrb", GetRbCommand.class);
+        addCommand("rebirths", GetRbCommand.class);
+        addCommand("qshop", QShopCommand.class);
+        addCommand("quickshop", QShopCommand.class);
+        addCommand("common", CommonShopCommand.class);
+        addCommand("commonequips", CommonShopCommand.class);
+        addCommand("scrolls", ScrollShopCommand.class);
+        addCommand("scroll", ScrollShopCommand.class);
+        addCommand("scrollshop", ScrollShopCommand.class);
+        addCommand(new String[]{"zak", "zakum"}, BossWarpCommands.Zakum.class);
+        addCommand(new String[]{"ht", "horntail"}, BossWarpCommands.Horntail.class);
+        addCommand(new String[]{"pap", "papulatus"}, BossWarpCommands.Papulatus.class);
+        addCommand("pianus", BossWarpCommands.Pianus.class);
+        addCommand("balrog", BossWarpCommands.Balrog.class);
+        addCommand(new String[]{"crimsonbalrog", "crimson"}, BossWarpCommands.CrimsonBalrog.class);
+        addCommand("wshop", WarriorShopCommand.class);
+        addCommand("warrior", WarriorShopCommand.class);
+        addCommand("tshop", ThiefShopCommand.class);
+        addCommand("thief", ThiefShopCommand.class);
+        addCommand("mshop", MageShopCommand.class);
+        addCommand("mage", MageShopCommand.class);
+        addCommand("bshop", BowmanShopCommand.class);
+        addCommand("bow", BowmanShopCommand.class);
+        addCommand("pshop", PirateShopCommand.class);
+        addCommand("pirate", PirateShopCommand.class);
+        addCommand("arshop", AranShopCommand.class);
+        addCommand("aran", AranShopCommand.class);
+        addCommand("ashop", AccessoryShopCommand.class);
+        addCommand("accessory", AccessoryShopCommand.class);
+        addCommand("weaponshop", WeaponShopCommand.class);
+        addCommand("weapons", WeaponShopCommand.class);
+        addCommand("aio", AioShopCommand.class);
+        addCommand("aioshop", AioShopCommand.class);
+        addCommand("shop", QShopCommand.class);
+        addCommand("chair", ChairShopCommand.class);
+
 
         commandsNameDesc.add(levelCommandsCursor);
     }
@@ -374,11 +303,10 @@ public class CommandsExecutor {
 
     private void registerLv1Commands() {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
+        addCommand(new String[]{"changetext", "textcolor", "text"}, 1, ChatTextCommand.class);
 
-        addCommand("whatdropsfrom", 1, WhatDropsFromCommand.class);
-        addCommand("whodrops", 1, WhoDropsCommand.class);
-        addCommand("buffme", 1, BuffMeCommand.class);
-        addCommand("goto", 1, GotoCommand.class);
+        addCommand("honored", 1, HonoredCommand.class);
+        addCommand("rename", 1, RenameCommand.class);
 
         commandsNameDesc.add(levelCommandsCursor);
     }
@@ -387,61 +315,84 @@ public class CommandsExecutor {
     private void registerLv2Commands() {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
 
-        addCommand("recharge", 2, RechargeCommand.class);
-        addCommand("whereami", 2, WhereaMiCommand.class);
-        addCommand("hide", 2, HideCommand.class);
-        addCommand("unhide", 2, UnHideCommand.class);
-        addCommand("sp", 2, SpCommand.class);
-        addCommand("ap", 2, ApCommand.class);
-        addCommand("empowerme", 2, EmpowerMeCommand.class);
-        addCommand("buffmap", 2, BuffMapCommand.class);
-        addCommand("buff", 2, BuffCommand.class);
-        addCommand("bomb", 2, BombCommand.class);
-        addCommand("dc", 2, DcCommand.class);
+        addCommand("check", 2, CheckCommand.class);
         addCommand("cleardrops", 2, ClearDropsCommand.class);
-        addCommand("clearslot", 2, ClearSlotCommand.class);
-        addCommand("clearsavelocs", 2, ClearSavedLocationsCommand.class);
-        addCommand("warp", 2, WarpCommand.class);
-        addCommand(new String[]{"warphere", "summon"}, 2, SummonCommand.class);
-        addCommand(new String[]{"warpto", "reach", "follow"}, 2, ReachCommand.class);
-        addCommand("gmshop", 2, GmShopCommand.class);
-        addCommand("heal", 2, HealCommand.class);
-        addCommand("item", 2, ItemCommand.class);
-        addCommand("drop", 2, ItemDropCommand.class);
-        addCommand("level", 2, LevelCommand.class);
-        addCommand("levelpro", 2, LevelProCommand.class);
-        addCommand("setslot", 2, SetSlotCommand.class);
-        addCommand("setstat", 2, SetStatCommand.class);
-        addCommand("maxstat", 2, MaxStatCommand.class);
-        addCommand("maxskill", 2, MaxSkillCommand.class);
-        addCommand("resetskill", 2, ResetSkillCommand.class);
-        addCommand("search", 2, SearchCommand.class);
-        addCommand("jail", 2, JailCommand.class);
-        addCommand("unjail", 2, UnJailCommand.class);
-        addCommand("job", 2, JobCommand.class);
-        addCommand("unbug", 2, UnBugCommand.class);
+        addCommand("follow", 2, FollowCommand.class);
+        addCommand("forgecheck", 2, ForgeCheckCommand.class);
+        addCommand("hide", 2, HideCommand.class);
         addCommand("id", 2, IdCommand.class);
-        addCommand("gachalist", GachaListCommand.class);
-        addCommand("loot", LootCommand.class);
-        addCommand("mobskill", MobSkillCommand.class);
+        addCommand("startevent", 2, InternStartEventCommand.class);
+        addCommand("iocshop",2,client.command.commands.gm2.IocShopCommand.class);
+        addCommand("damageskin", 2, client.command.commands.gm2.DamageSkinGmCommand.class);
+        Command skinSelection=new client.command.commands.gm0.DamageSkinCommand(); skinSelection.setRank(0);
+        playerPrefixCommands.put("damageskin",skinSelection);
+        addCommand(new String[]{"resetfm","fmreset","resettraining"}, 2, ResetFmCommand.class);
+        for(var entry : service.ForgeEventRulesService.commands().entrySet()) {
+            for(String name : entry.getValue()) {
+                Command rule = new service.ForgeEventRulesService.RulesCommand(entry.getKey());
+                if(registeredCommands.putIfAbsent(name,rule)!=null)throw new IllegalStateException("Event command collision: "+name);
+                levelCommandsCursor.getLeft().add(name);levelCommandsCursor.getRight().add(rule.getDescription());
+            }
+        }
+        addCommand(new String[]{"stopevent", "endevent"}, 2, InternStopEventCommand.class);
+        addCommand(new String[]{"warpto", "reach"}, 2, ReachCommand.class);
+        addCommand("reports", 2, ReportsCommand.class);
+        addCommand("search", 2, SearchCommand.class);
+        addCommand("unbug", 2, UnBugCommand.class);
+        addCommand("unhide", 2, UnHideCommand.class);
+        addCommand("warp", 2, WarpCommand.class);
+        addCommand("where", 2, WhereCommand.class);
+        addCommand("whereami", 2, WhereaMiCommand.class);
+        addCommand("dq", 2, DqCommand.class);
+        addCommand("history", 2, HistoryCommand.class);
+        addCommand("whois", 2, WhoIsCommand.class);
+        addCommand("watch", 2, WatchCommand.class);
+        addCommand("note", 2, NoteCommand.class);
+        addCommand("notes", 2, NotesCommand.class);
+        addCommand("reportinfo", 2, ReportInfoCommand.class);
+        addCommand("eventwarp", 2, EventWarpCommand.class);
+        addCommand("staffhelp", 2, StaffHelpCommand.class);
+        addCommand("unstuck", 2, UnstuckCommand.class);
 
         commandsNameDesc.add(levelCommandsCursor);
     }
 
     private void registerLv3Commands() {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
+        addCommand("scrollforge", 3, client.command.commands.gm3.ScrollForgeCommand.class);
+        addCommand("gmforge", 3, client.command.commands.gm3.ScrollForgeCommand.class);
 
+        addCommand("ap", 3, ApCommand.class);
+        addCommand("sp", 3, SpCommand.class);
+        addCommand("bomb", 3, BombCommand.class);
+        addCommand("gmbuff", 3, BuffCommand.class);
+        addCommand("buffmap", 3, BuffMapCommand.class);
+        addCommand("clearslot", 3, ClearSlotCommand.class);
+        addCommand("clearsavelocs", 3, ClearSavedLocationsCommand.class);
+        addCommand("dc", 3, DcCommand.class);
+        addCommand("empowerme", 3, EmpowerMeCommand.class);
+        addCommand("givejob", 3, GiveJobCommand.class);
+        addCommand("gmshop", 3, GmShopCommand.class);
+        addCommand("heal", 3, HealCommand.class);
+        addCommand("item", 3, ItemCommand.class);
+        addCommand("drop", 3, ItemDropCommand.class);
+        addCommand("jail", 3, JailCommand.class);
+        addCommand("unjail", 3, UnJailCommand.class);
+        addCommand("level", 3, LevelCommand.class);
+        addCommand("levelpro", 3, LevelProCommand.class);
+        addCommand("maxskill", 3, MaxSkillCommand.class);
+        addCommand("maxstat", 3, MaxStatCommand.class);
+        addCommand("mobskill", 3, MobSkillCommand.class);
+        addCommand("resetskill", 3, ResetSkillCommand.class);
+        addCommand("setslot", 3, SetSlotCommand.class);
+        addCommand("setstat", 3, SetStatCommand.class);
+        addCommand(new String[]{"warphere", "summon"}, 3, SummonCommand.class);
+        addCommand("warn", 3, WarnCommand.class);
         addCommand("debuff", 3, DebuffCommand.class);
         addCommand("fly", 3, FlyCommand.class);
         addCommand("spawn", 3, SpawnCommand.class);
         addCommand("mutemap", 3, MuteMapCommand.class);
-        addCommand("checkdmg", 3, CheckDmgCommand.class);
         addCommand("inmap", 3, InMapCommand.class);
-        addCommand("reloadevents", 3, ReloadEventsCommand.class);
-        addCommand("reloaddrops", 3, ReloadDropsCommand.class);
-        addCommand("reloadportals", 3, ReloadPortalsCommand.class);
-        addCommand("reloadmap", 3, ReloadMapCommand.class);
-        addCommand("reloadshops", 3, ReloadShopsCommand.class);
         addCommand("hpmp", 3, HpMpCommand.class);
         addCommand("maxhpmp", 3, MaxHpMpCommand.class);
         addCommand("music", 3, MusicCommand.class);
@@ -450,7 +401,6 @@ public class CommandsExecutor {
         addCommand("ignore", 3, IgnoreCommand.class);
         addCommand("ignored", 3, IgnoredCommand.class);
         addCommand("pos", 3, PosCommand.class);
-        addCommand("togglecoupon", 3, ToggleCouponCommand.class);
         addCommand("togglewhitechat", 3, ChatCommand.class);
         addCommand("fame", 3, FameCommand.class);
         addCommand("givenx", 3, GiveNxCommand.class);
@@ -466,9 +416,6 @@ public class CommandsExecutor {
         addCommand("rip", 3, RipCommand.class);
         addCommand("openportal", 3, OpenPortalCommand.class);
         addCommand("closeportal", 3, ClosePortalCommand.class);
-        addCommand("pe", 3, PeCommand.class);
-        addCommand("startevent", 3, StartEventCommand.class);
-        addCommand("endevent", 3, EndEventCommand.class);
         addCommand("startmapevent", 3, StartMapEventCommand.class);
         addCommand("stopmapevent", 3, StopMapEventCommand.class);
         addCommand("online2", 3, OnlineTwoCommand.class);
@@ -479,9 +426,8 @@ public class CommandsExecutor {
         addCommand("hurt", 3, HurtCommand.class);
         addCommand("killmap", 3, KillMapCommand.class);
         addCommand("night", 3, NightCommand.class);
-        addCommand("npc", 3, NpcCommand.class);
-        addCommand("face", 3, FaceCommand.class);
-        addCommand("hair", 3, HairCommand.class);
+        addCommand("setface", 3, FaceCommand.class);
+        addCommand("sethair", 3, HairCommand.class);
         addCommand("startquest", 3, QuestStartCommand.class);
         addCommand("completequest", 3, QuestCompleteCommand.class);
         addCommand("resetquest", 3, QuestResetCommand.class);
@@ -498,6 +444,14 @@ public class CommandsExecutor {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
 
         addCommand("servermessage", 4, ServerMessageCommand.class);
+        addCommand("checkdmg", 4, CheckDmgCommand.class);
+        addCommand("npc", 4, NpcCommand.class);
+        addCommand("reloadevents", 4, ReloadEventsCommand.class);
+        addCommand("reloaddrops", 4, ReloadDropsCommand.class);
+        addCommand("reloadportals", 4, ReloadPortalsCommand.class);
+        addCommand("reloadmap", 4, ReloadMapCommand.class);
+        addCommand("reloadshops", 4, ReloadShopsCommand.class);
+        addCommand("togglecoupon", 4, ToggleCouponCommand.class);
         addCommand("proitem", 4, ProItemCommand.class);
         addCommand("seteqstat", 4, SetEqStatCommand.class);
         addCommand("exprate", 4, ExpRateCommand.class);
@@ -509,18 +463,19 @@ public class CommandsExecutor {
         addCommand("fishrate", 4, FishingRateCommand.class);
         addCommand("itemvac", 4, ItemVacCommand.class);
         addCommand("forcevac", 4, ForceVacCommand.class);
-        addCommand("zakum", 4, ZakumCommand.class);
-        addCommand("horntail", 4, HorntailCommand.class);
-        addCommand("pinkbean", 4, PinkbeanCommand.class);
-        addCommand("pap", 4, PapCommand.class);
-        addCommand("pianus", 4, PianusCommand.class);
-        addCommand("cake", 4, CakeCommand.class);
         addCommand("playernpc", 4, PlayerNpcCommand.class);
         addCommand("playernpcremove", 4, PlayerNpcRemoveCommand.class);
         addCommand("pnpc", 4, PnpcCommand.class);
         addCommand("pnpcremove", 4, PnpcRemoveCommand.class);
         addCommand("pmob", 4, PmobCommand.class);
         addCommand("pmobremove", 4, PmobRemoveCommand.class);
+        addCommand("bot", 4, ArtificialPlayerCommand.class);
+        addCommand("move", 4, BotMoveCommand.class);
+        addCommand("gcmove", 4, GCMoveCommand.class);
+
+        addCommand("betafmshop", 4, ArtificialFreeMarketCommand.class);
+        addCommand("fmbot", 4, FMBotCommand.class);
+        addCommand("env", 4, EnvironmentCommand.class);
 
         commandsNameDesc.add(levelCommandsCursor);
     }
@@ -534,6 +489,19 @@ public class CommandsExecutor {
         addCommand("showmovelife", 5, ShowMoveLifeCommand.class);
         addCommand("showsessions", 5, ShowSessionsCommand.class);
         addCommand("iplist", 5, IpListCommand.class);
+        addCommand("pe", 5, PeCommand.class);
+        addCommand("warpworld", 5, WarpWorldCommand.class);
+        addCommand("saveall", 5, SaveAllCommand.class);
+        addCommand("dcall", 5, DCAllCommand.class);
+        addCommand("mapplayers", 5, MapPlayersCommand.class);
+        addCommand("shutdown", 5, ShutdownCommand.class);
+        addCommand("clearquestcache", 5, ClearQuestCacheCommand.class);
+        addCommand("clearquest", 5, ClearQuestCommand.class);
+        addCommand("supplyratecoupon", 5, SupplyRateCouponCommand.class);
+        addCommand("spawnallpnpcs", 5, SpawnAllPNpcsCommand.class);
+        addCommand("eraseallpnpcs", 5, EraseAllPNpcsCommand.class);
+        addCommand("addchannel", 5, ServerAddChannelCommand.class);
+        addCommand("removechannel", 5, ServerRemoveChannelCommand.class);
 
         commandsNameDesc.add(levelCommandsCursor);
     }
@@ -542,20 +510,8 @@ public class CommandsExecutor {
         levelCommandsCursor = new Pair<>(new ArrayList<String>(), new ArrayList<String>());
 
         addCommand("setgmlevel", 6, SetGmLevelCommand.class);
-        addCommand("warpworld", 6, WarpWorldCommand.class);
-        addCommand("saveall", 6, SaveAllCommand.class);
-        addCommand("dcall", 6, DCAllCommand.class);
-        addCommand("mapplayers", 6, MapPlayersCommand.class);
         addCommand("getacc", 6, GetAccCommand.class);
-        addCommand("shutdown", 6, ShutdownCommand.class);
-        addCommand("clearquestcache", 6, ClearQuestCacheCommand.class);
-        addCommand("clearquest", 6, ClearQuestCommand.class);
-        addCommand("supplyratecoupon", 6, SupplyRateCouponCommand.class);
-        addCommand("spawnallpnpcs", 6, SpawnAllPNpcsCommand.class);
-        addCommand("eraseallpnpcs", 6, EraseAllPNpcsCommand.class);
-        addCommand("addchannel", 6, ServerAddChannelCommand.class);
         addCommand("addworld", 6, ServerAddWorldCommand.class);
-        addCommand("removechannel", 6, ServerRemoveChannelCommand.class);
         addCommand("removeworld", 6, ServerRemoveWorldCommand.class);
         addCommand("devtest", 6, DevtestCommand.class);
 

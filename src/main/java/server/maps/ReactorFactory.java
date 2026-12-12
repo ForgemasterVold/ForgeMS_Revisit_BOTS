@@ -26,6 +26,7 @@ import provider.DataProvider;
 import provider.DataProviderFactory;
 import provider.DataTool;
 import provider.wz.WZFiles;
+import server.maps.ReactorStats;
 import server.maps.ReactorStats.StateData;
 import tools.Pair;
 import tools.StringUtil;
@@ -37,10 +38,10 @@ import java.util.Map;
 
 public class ReactorFactory {
     private static final DataProvider data = DataProviderFactory.getDataProvider(WZFiles.REACTOR);
-    private static final Map<Integer, ReactorStats> reactorStats = new HashMap<>();
+    private static final Map<Integer, server.maps.ReactorStats> reactorStats = new HashMap<>();
 
-    public static final ReactorStats getReactorS(int rid) {
-        ReactorStats stats = reactorStats.get(rid);
+    public static final server.maps.ReactorStats getReactorS(int rid) {
+        server.maps.ReactorStats stats = reactorStats.get(rid);
         if (stats == null) {
             int infoId = rid;
             Data reactorData = data.getData(StringUtil.getLeftPaddedStr(infoId + ".img", '0', 11));
@@ -50,7 +51,7 @@ public class ReactorFactory {
                 stats = reactorStats.get(infoId);
             }
             if (stats == null) {
-                stats = new ReactorStats();
+                stats = new server.maps.ReactorStats();
                 reactorData = data.getData(StringUtil.getLeftPaddedStr(infoId + ".img", '0', 11));
                 if (reactorData == null) {
                     return stats;
@@ -93,8 +94,8 @@ public class ReactorFactory {
         return stats;
     }
 
-    public static ReactorStats getReactor(int rid) {
-        ReactorStats stats = reactorStats.get(rid);
+    public static server.maps.ReactorStats getReactor(int rid) {
+        server.maps.ReactorStats stats = reactorStats.get(rid);
         if (stats == null) {
             int infoId = rid;
             Data reactorData = data.getData(StringUtil.getLeftPaddedStr(infoId + ".img", '0', 11));

@@ -25,11 +25,13 @@
 */
 
 function enter(pi) {
-    if (pi.getMap().countPlayers() == 1) {
+    var eim = pi.getEventInstance();
+    var smallParty = eim != null && eim.getPlayerCount() > 0 && eim.getPlayerCount() < 6;
+    if (pi.getMap().countPlayers() == 1 && !smallParty) {
         pi.getPlayer().dropMessage(6, "As the last player on this map, you are compelled to wait for the incoming keys.");
         return false;
     } else {
-        if (pi.haveItem(4001087)) {
+        if (pi.haveItem(4001087) && !smallParty) {
             pi.getPlayer().dropMessage(6, "You cannot pass to the next map holding the 1st Crystal Key in your inventory.");
             return false;
         }

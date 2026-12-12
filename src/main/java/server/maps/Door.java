@@ -25,6 +25,9 @@ import client.Character;
 import config.YamlConfig;
 import net.server.services.task.channel.OverallService;
 import net.server.services.type.ChannelServices;
+import server.maps.DoorObject;
+import server.maps.MapleMap;
+import server.maps.Portal;
 import tools.Pair;
 
 import java.awt.*;
@@ -36,15 +39,15 @@ import java.util.Collection;
  */
 public class Door {
     private int ownerId;
-    private MapleMap town;
+    private server.maps.MapleMap town;
     private Portal townPortal;
-    private final MapleMap target;
+    private final server.maps.MapleMap target;
     private Pair<String, Integer> posStatus = null;
     private long deployTime;
     private boolean active;
 
-    private DoorObject townDoor;
-    private DoorObject areaDoor;
+    private server.maps.DoorObject townDoor;
+    private server.maps.DoorObject areaDoor;
 
     public Door(Character owner, Point targetPosition) {
         this.ownerId = owner.getId();
@@ -62,8 +65,8 @@ public class Door {
                 this.active = true;
 
                 if (townPortal != null) {
-                    this.areaDoor = new DoorObject(ownerId, town, target, townPortal.getId(), targetPosition, townPortal.getPosition());
-                    this.townDoor = new DoorObject(ownerId, target, town, -1, townPortal.getPosition(), targetPosition);
+                    this.areaDoor = new server.maps.DoorObject(ownerId, town, target, townPortal.getId(), targetPosition, townPortal.getPosition());
+                    this.townDoor = new server.maps.DoorObject(ownerId, target, town, -1, townPortal.getPosition(), targetPosition);
 
                     this.areaDoor.setPairOid(this.townDoor.getObjectId());
                     this.townDoor.setPairOid(this.areaDoor.getObjectId());
@@ -89,11 +92,11 @@ public class Door {
     }
 
     private void broadcastRemoveDoor(Character owner) {
-        DoorObject areaDoor = this.getAreaDoor();
-        DoorObject townDoor = this.getTownDoor();
+        server.maps.DoorObject areaDoor = this.getAreaDoor();
+        server.maps.DoorObject townDoor = this.getTownDoor();
 
-        MapleMap target = this.getTarget();
-        MapleMap town = this.getTown();
+        server.maps.MapleMap target = this.getTarget();
+        server.maps.MapleMap town = this.getTown();
 
         Collection<Character> targetChars = target.getCharacters();
         Collection<Character> townChars = town.getCharacters();
@@ -129,7 +132,7 @@ public class Door {
         if (destroyDoor != null && destroyDoor.dispose()) {
             long effectTimeLeft = 3000 - destroyDoor.getElapsedDeployTime();   // portal deployment effect duration
             if (effectTimeLeft > 0) {
-                MapleMap town = destroyDoor.getTown();
+                server.maps.MapleMap town = destroyDoor.getTown();
 
                 OverallService service = (OverallService) town.getChannelServer().getServiceAccess(ChannelServices.OVERALL);
                 service.registerOverallAction(town.getId(), () -> {
@@ -149,7 +152,7 @@ public class Door {
         return ownerId;
     }
 
-    public DoorObject getTownDoor() {
+    public server.maps.DoorObject getTownDoor() {
         return townDoor;
     }
 
@@ -157,7 +160,7 @@ public class Door {
         return areaDoor;
     }
 
-    public MapleMap getTown() {
+    public server.maps.MapleMap getTown() {
         return town;
     }
 

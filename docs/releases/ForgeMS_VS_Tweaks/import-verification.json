@@ -1,0 +1,16 @@
+{
+  "status": "staged",
+  "accepted": 4790,
+  "rejected": 2659,
+  "categories": {
+    "hats": 2647,
+    "weapons": 991,
+    "nxWeapons": 472,
+    "pets": 680
+  },
+  "imported": 2621,
+  "normalizedExisting": 14,
+  "canvases": 219065,
+  "links": 261720,
+  "excludedNonV83PetIds": 18
+}

@@ -59,12 +59,10 @@ public class ItemId {
 
     // Chair
     public static final int RELAXER = 3010000;
-    private static final int CHAIR_MIN = RELAXER;
-    private static final int CHAIR_MAX = FISHING_CHAIR;
-
     public static boolean isChair(int itemId) {
-        return itemId >= CHAIR_MIN && itemId <= CHAIR_MAX;
-        // alt: return itemId / 10000 == 301;
+        // Later GMS chairs retain the 0301 setup-item category.
+        // UseChairHandler still requires the character to own the item.
+        return itemId / 10000 == 301;
     }
 
     // Throwing star

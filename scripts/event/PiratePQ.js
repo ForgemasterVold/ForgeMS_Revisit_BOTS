@@ -26,8 +26,8 @@
 var isPq = true;
 var isGrindMode = false;     // stages done after breaking all boxes on maps
 
-var minPlayers = 3, maxPlayers = 6;
-var minLevel = 55, maxLevel = 100;
+var minPlayers = 1, maxPlayers = 6;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 925100000;
 var exitMap = 925100700;
 var recruitMap = 251010404;
@@ -203,7 +203,9 @@ function setup(level, lobbyid) {
     return eim;
 }
 
-function afterSetup(eim) {}
+function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");}
 
 function respawnStages(eim) {
     var stg = eim.getIntProperty("stage2");
@@ -216,6 +218,7 @@ function respawnStages(eim) {
 }
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap);
     player.changeMap(map, map.getPortal(0));
 }

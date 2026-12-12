@@ -27,6 +27,7 @@ import config.YamlConfig;
 import net.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import server.console.ConsoleActivityService;
 import tools.PacketCreator;
 
 import java.util.Collection;
@@ -102,11 +103,17 @@ public enum AutobanFactory {
         if (YamlConfig.config.server.USE_AUTOBAN_LOG) {
             final String chrName = chr != null ? Character.makeMapleReadable(chr.getName()) : "";
             log.info("Autoban alert - chr {} caused {}-{}", chrName, this.name(), reason);
+            ConsoleActivityService.getInstance().security(
+                    "Alert: " + (chrName.isBlank() ? "unknown character" : chrName)
+                            + " triggered " + name() + " — " + reason);
         }
     }
 
     public void autoban(Character chr, String value) {
         if (YamlConfig.config.server.USE_AUTOBAN) {
+            ConsoleActivityService.getInstance().security(
+                    "Enforcement: " + Character.makeMapleReadable(chr.getName())
+                            + " triggered " + name() + " — " + value);
             chr.autoban("Autobanned for (" + this.name() + ": " + value + ")");
             //chr.sendPolice("You will be disconnected for (" + this.name() + ": " + value + ")");
         }

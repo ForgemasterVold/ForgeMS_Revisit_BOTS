@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="005-create-forgems-moderation-history" author="forgems">
+        <createTable tableName="forge_moderation_history">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_forge_moderation_history" nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(3)"><constraints nullable="false"/></column>
+            <column name="actor_character_id" type="INT"><constraints nullable="false"/></column>
+            <column name="actor_name" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="actor_gm_level" type="INT"><constraints nullable="false"/></column>
+            <column name="target_character_id" type="INT"><constraints nullable="false"/></column>
+            <column name="target_name" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="category" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="action_type" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="reason" type="TEXT"><constraints nullable="false"/></column>
+            <column name="result" type="VARCHAR(32)"><constraints nullable="false"/></column>
+            <column name="duration_minutes" type="INT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+        </createTable>
+        <createIndex tableName="forge_moderation_history" indexName="idx_forge_moderation_history_target_time">
+            <column name="target_character_id"/>
+            <column name="created_at"/>
+        </createIndex>
+        <createIndex tableName="forge_moderation_history" indexName="idx_forge_moderation_history_actor_time">
+            <column name="actor_character_id"/>
+            <column name="created_at"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

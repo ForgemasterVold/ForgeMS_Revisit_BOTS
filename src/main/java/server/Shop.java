@@ -22,6 +22,7 @@
 package server;
 
 import client.Client;
+import client.Character;
 import client.inventory.InventoryType;
 import client.inventory.Item;
 import client.inventory.Pet;
@@ -162,7 +163,7 @@ public class Shop {
     }
 
     private static boolean canSell(Item item, short quantity) {
-        if (item == null) { //Basic check
+        if (item == null || ForgeStarterService.isForgepass(item)) { // Starter passes are not saleable
             return false;
         }
 
@@ -240,6 +241,24 @@ public class Shop {
     private ShopItem findBySlot(short slot) {
         return items.get(slot);
     }
+    public List<ShopItem> getOffers() { return List.copyOf(items); }
+
+    /** Headless purchase adapter; normal shop prices, currency and space checks remain authoritative. */
+    public boolean buyForBot(Character player, int itemId, short quantity) {
+        if (!server.progression.ForgeBotActions.isManaged(player) || quantity < 1) return false;
+        synchronized (player) {
+            for (short slot = 0; slot < items.size(); slot++) {
+                ShopItem offer = items.get(slot);
+                if (offer.getItemId() != itemId || offer.getPrice() <= 0) continue;
+                long total = (long) offer.getPrice() * quantity;
+                if (total > player.getMeso() || !InventoryManipulator.checkSpace(player.getClient(), itemId, quantity, "")) return false;
+                int before = player.getInventory(ItemConstants.getInventoryType(itemId)).countById(itemId);
+                buy(player.getClient(), slot, itemId, quantity);
+                return player.getInventory(ItemConstants.getInventoryType(itemId)).countById(itemId) > before;
+            }
+            return false;
+        }
+    }
 
     public static Shop createFromDB(int id, boolean isShopId) {
         Shop ret = null;
@@ -269,7 +288,9 @@ public class Shop {
                 ps.setInt(1, shopId);
 
                 try (ResultSet rs = ps.executeQuery()) {
-                    List<Integer> recharges = new ArrayList<>(rechargeableItems);
+                    // The dedicated cosmetic test shop must contain only its SQL catalog.
+                    List<Integer> recharges = (shopId == 22000 || (shopId >= 2220000 && shopId < 2220041)) && ret.getNpcId() == 22000
+                            ? new ArrayList<>() : new ArrayList<>(rechargeableItems);
                     while (rs.next()) {
                         if (ItemConstants.isRechargeable(rs.getInt("itemid"))) {
                             ShopItem starItem = new ShopItem((short) 1, rs.getInt("itemid"), rs.getInt("price"), rs.getInt("pitch"));

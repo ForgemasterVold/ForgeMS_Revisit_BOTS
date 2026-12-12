@@ -1,6 +1,7 @@
 package config;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ServerConfig {
@@ -20,6 +21,8 @@ public class ServerConfig {
     public int CHANNEL_LOCKS;
 
     public long RESPAWN_INTERVAL;
+    public long FORGE_FM_PERMANENT_SPAWN_MIN_DELAY;
+    public long FORGE_FM_PERMANENT_SPAWN_MAX_DELAY;
     public long PURGING_INTERVAL;
     public long RANKING_INTERVAL;
     public long COUPON_INTERVAL;
@@ -52,6 +55,23 @@ public class ServerConfig {
     //Other configuration
     public boolean SHUTDOWNHOOK;
 
+    // SoloMaple bot environment startup is opt-in for ForgeMS.
+    public boolean SPAWN_BOTS_ON_STARTUP;
+
+    //ForgeMS in-process owner console and authenticated remote staff transport.
+    public boolean USE_ADMIN_CONSOLE;
+    public boolean USE_REMOTE_ADMIN_API;
+    public String REMOTE_ADMIN_API_BIND;
+    public int REMOTE_ADMIN_API_PORT;
+    public boolean REMOTE_ADMIN_API_REQUIRE_TLS;
+    public boolean USE_PUBLIC_API;
+    public String PUBLIC_API_BIND;
+    public int PUBLIC_API_PORT;
+    public String PUBLIC_API_SERVER_STATE;
+    public String PUBLIC_API_PATCH_MANIFEST;
+    public String PUBLIC_API_CLIENT_DOWNLOAD;
+    public String PUBLIC_API_ALLOWED_ORIGIN;
+
     //Server Flags
     public boolean USE_CUSTOM_KEYSET;
     public boolean USE_DEBUG;
@@ -62,7 +82,15 @@ public class ServerConfig {
     public boolean USE_SUPPLY_RATE_COUPONS;
     public boolean USE_IP_VALIDATION;
     public boolean USE_CHARACTER_ACCOUNT_CHECK;
-
+    public boolean USE_REBIRTH_SYSTEM;
+    public boolean USE_AUTO_REBIRTH;
+    public boolean USE_AUTO_GOLD_LEAF;
+    public boolean USE_FORGE_REBIRTH_MOB_DROP_POLICY;
+    public List<Integer> FORGE_MOB_DROP_ITEM_ALLOWLIST = List.of();
+    public int AUTO_REBIRTH_LEVEL;
+    public boolean REQUIRE_FIRST_MANUAL_REBIRTH;
+    public int REBIRTH_RESET_LEVEL;
+    public boolean USE_100_PERCENT_SCROLL_SUCCESS;
     public boolean USE_MAXRANGE;
     public boolean USE_MAXRANGE_ECHO_OF_HERO;
     public boolean USE_MTS;

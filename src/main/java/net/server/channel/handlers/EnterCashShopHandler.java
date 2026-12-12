@@ -28,15 +28,22 @@ import net.packet.InPacket;
 import net.server.Server;
 import server.maps.MiniDungeonInfo;
 import tools.PacketCreator;
+import net.packet.Packet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Flav
  */
 public class EnterCashShopHandler extends AbstractPacketHandler {
+    private static final Logger log = LoggerFactory.getLogger(EnterCashShopHandler.class);
     @Override
     public void handlePacket(InPacket p, Client c) {
+        if (!c.tryacquireClient()) return;
+        boolean detaching = false;
         try {
             Character mc = c.getPlayer();
+            if (mc == null) return;
 
             if (mc.cannotEnterCashShop()) {
                 c.sendPacket(PacketCreator.enableActions());
@@ -59,13 +66,19 @@ public class EnterCashShopHandler extends AbstractPacketHandler {
                 return;
             }
 
+            // Finish packet construction before changing map/world state.
+            Packet open = PacketCreator.openCashShop(c, false);
+            Packet inventory = PacketCreator.showCashInventory(c);
+            Packet gifts = PacketCreator.showGifts(mc.getCashShop().loadGifts());
+            Packet wishlist = PacketCreator.showWishList(mc, false);
+            Packet balances = PacketCreator.showCash(mc);
+
             mc.closePlayerInteractions();
             mc.closePartySearchInteractions();
 
             mc.unregisterChairBuff();
             Server.getInstance().getPlayerBuffStorage().addBuffsToStorage(mc.getId(), mc.getAllBuffs());
             Server.getInstance().getPlayerBuffStorage().addDiseasesToStorage(mc.getId(), mc.getAllDiseases());
-            mc.setAwayFromChannelWorld();
             mc.notifyMapTransferToPartner(-1);
             mc.removeIncomingInvites();
             mc.cancelAllBuffs(true);
@@ -78,18 +91,26 @@ public class EnterCashShopHandler extends AbstractPacketHandler {
             mc.forfeitExpirableQuests();
             mc.cancelQuestExpirationTask();
 
-            c.sendPacket(PacketCreator.openCashShop(c, false));
-            c.sendPacket(PacketCreator.showCashInventory(c));
-            c.sendPacket(PacketCreator.showGifts(mc.getCashShop().loadGifts()));
-            c.sendPacket(PacketCreator.showWishList(mc, false));
-            c.sendPacket(PacketCreator.showCash(mc));
-
-            c.getChannelServer().removePlayer(mc);
+            // Other clients must remove the old avatar before this client
+            // receives its Cash Shop scene. A later send/save failure cannot
+            // leave the player visible in the old map.
+            detaching = true;
             mc.getMap().removePlayer(mc);
+            c.getChannelServer().removePlayer(mc);
+            mc.setAwayFromChannelWorld();
             mc.getCashShop().open(true);
+            c.sendPacket(open);
+            c.sendPacket(inventory);
+            c.sendPacket(gifts);
+            c.sendPacket(wishlist);
+            c.sendPacket(balances);
             mc.saveCharToDB();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Cash Shop transition failed for account {} (detaching={})", c.getAccID(), detaching, e);
+            if (detaching) c.disconnect(false, true);
+            else c.sendPacket(PacketCreator.enableActions());
+        } finally {
+            c.releaseClient();
         }
     }
 }

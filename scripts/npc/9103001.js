@@ -66,7 +66,9 @@ function action(mode, type, selection) {
         } else if (status == 1) {
             if (selection == 0) {
                 if (cm.getParty() == null) {
-                    cm.sendOk("Try taking on the Maze Quest with your party.");
+                    if (!em.startInstance(cm.getPlayer())) {
+                        cm.sendOk("Another group is inside on this channel. Please wait or try another channel.");
+                    }
                     cm.dispose();
                 } else if (!cm.isLeader()) {
                     cm.sendOk("If you DO decide to tackle it, please have your Party Leader notify me!");

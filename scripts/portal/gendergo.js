@@ -1,4 +1,10 @@
 function enter(pi) {
+    var soloEvent = pi.getEventInstance();
+    if (soloEvent != null && soloEvent.getPlayerCount() > 0 && soloEvent.getPlayerCount() < 6 && pi.getMapId() == 670010200) {
+        pi.playPortalSound();
+        pi.warp(pi.getMapId(), pi.getPortal().getName() == "female00" ? "female01" : "male01");
+        return true;
+    }
     var map = pi.getPlayer().getMap();
     if (pi.getPortal().getName() == "female00") {
         if (pi.getPlayer().getGender() == 1) {

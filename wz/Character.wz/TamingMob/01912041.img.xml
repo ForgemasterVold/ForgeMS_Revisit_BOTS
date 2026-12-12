@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01912041.img">
+  <imgdir name="1902048">
+    <imgdir name="fly">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-61"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="64"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-61"/>
+          </imgdir>
+          <vector name="origin" x="4" y="68"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-60"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="63"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-60"/>
+          </imgdir>
+          <vector name="origin" x="4" y="67"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-61"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="64"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-61"/>
+          </imgdir>
+          <vector name="origin" x="4" y="68"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-62"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="65"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-62"/>
+          </imgdir>
+          <vector name="origin" x="4" y="69"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-63"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="66"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-63"/>
+          </imgdir>
+          <vector name="origin" x="4" y="70"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-62"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="65"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-62"/>
+          </imgdir>
+          <vector name="origin" x="4" y="69"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="jump">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="10" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="66"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="10" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="0" y="70"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="ladder">
+      <imgdir name="0">
+        <canvas name="0" width="33" height="21">
+          <string name="_hash" value="fbbe3ca0b6b6976a8c64e7556618a3ae209276f8b02d39331c7be55539ed417d"/>
+          <imgdir name="map">
+            <vector name="navel" x="1" y="-8"/>
+          </imgdir>
+          <vector name="origin" x="16" y="24"/>
+          <string name="z" value="backSaddle"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="33" height="21">
+          <imgdir name="map">
+            <vector name="navel" x="1" y="-8"/>
+          </imgdir>
+          <vector name="origin" x="16" y="24"/>
+          <string name="z" value="backSaddle"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="prone">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="16" y="-46"/>
+          </imgdir>
+          <vector name="origin" x="-13" y="47"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="16" y="-46"/>
+          </imgdir>
+          <vector name="origin" x="-6" y="51"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="rope">
+      <imgdir name="0">
+        <canvas name="0" width="33" height="21">
+          <imgdir name="map">
+            <vector name="navel" x="1" y="-11"/>
+          </imgdir>
+          <vector name="origin" x="16" y="27"/>
+          <string name="z" value="backSaddle"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="33" height="21">
+          <imgdir name="map">
+            <vector name="navel" x="1" y="-11"/>
+          </imgdir>
+          <vector name="origin" x="16" y="27"/>
+          <string name="z" value="backSaddle"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand1">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-58"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="60"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-58"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="64"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="59"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="63"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="57"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="61"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="59"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="63"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand2">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-58"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="60"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-58"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="64"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="59"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="63"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="57"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="61"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="59"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-57"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="63"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="tired">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-45"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="46"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-45"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="50"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="walk1">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="80336a9f7f472e1501c5247ed9774111872dc916e752836a8e546f4b8e3a70cf"/>
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="61"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <string name="_hash" value="2e6f9be3b9ac5a2a19766d3762f39db433e7b7b6e103bd16c2923595d2404970"/>
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="65"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="6cd5b9ae85a5cd2b2ae3e51cb230a5ff8bcf58bf30e9d1a4224bd0e72e2f66b3"/>
+          <imgdir name="map">
+            <vector name="navel" x="7" y="-68"/>
+          </imgdir>
+          <vector name="origin" x="-4" y="70"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="7" y="-68"/>
+          </imgdir>
+          <vector name="origin" x="3" y="74"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="66"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="4" y="70"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="61"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="4" y="65"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="8" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-5" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="8" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="2" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="9b40b23a1493d6a72a9e7e181b7c6913607a4bc3e88bb039de821af432ec6fd5"/>
+          <imgdir name="map">
+            <vector name="navel" x="13" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-9" y="57"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="2" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="walk2">
+      <imgdir name="0">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="80336a9f7f472e1501c5247ed9774111872dc916e752836a8e546f4b8e3a70cf"/>
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-8" y="61"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <string name="_hash" value="2e6f9be3b9ac5a2a19766d3762f39db433e7b7b6e103bd16c2923595d2404970"/>
+          <imgdir name="map">
+            <vector name="navel" x="11" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-1" y="65"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="6cd5b9ae85a5cd2b2ae3e51cb230a5ff8bcf58bf30e9d1a4224bd0e72e2f66b3"/>
+          <imgdir name="map">
+            <vector name="navel" x="7" y="-68"/>
+          </imgdir>
+          <vector name="origin" x="-4" y="70"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="7" y="-68"/>
+          </imgdir>
+          <vector name="origin" x="3" y="74"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="66"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-64"/>
+          </imgdir>
+          <vector name="origin" x="4" y="70"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="-3" y="61"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="6" y="-59"/>
+          </imgdir>
+          <vector name="origin" x="4" y="65"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="0" width="18" height="15">
+          <imgdir name="map">
+            <vector name="navel" x="8" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="-5" y="58"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="8" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="2" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="5">
+        <canvas name="0" width="18" height="15">
+          <string name="_hash" value="9b40b23a1493d6a72a9e7e181b7c6913607a4bc3e88bb039de821af432ec6fd5"/>
+          <imgdir name="map">
+            <vector name="navel" x="13" y="-55"/>
+          </imgdir>
+          <vector name="origin" x="-9" y="57"/>
+          <string name="z" value="saddleFront"/>
+        </canvas>
+        <canvas name="1" width="25" height="10">
+          <imgdir name="map">
+            <vector name="navel" x="9" y="-56"/>
+          </imgdir>
+          <vector name="origin" x="2" y="62"/>
+          <string name="z" value="saddleRear"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <canvas name="icon" width="31" height="30">
+      <string name="_hash" value="21852e93276bd2568df7b34b9ca00b2c24be4b02a4bab16b0b5ba0773680bedb"/>
+      <vector name="origin" x="-1" y="30"/>
+    </canvas>
+    <canvas name="iconRaw" width="31" height="29">
+      <string name="_hash" value="38f669251cf387b9992c71d974b2df16078711005a8412bbba54a21de4f177a8"/>
+      <vector name="origin" x="-1" y="30"/>
+    </canvas>
+    <string name="islot" value="Sd"/>
+    <int name="notSale" value="1"/>
+    <int name="only" value="1"/>
+    <int name="tradeBlock" value="1"/>
+    <string name="vslot" value="Sd"/>
+    <int name="cash" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="tuc" value="0"/>
+    <int name="price" value="0"/>
+    <int name="slotMax" value="1"/>
+  </imgdir>
+</imgdir>

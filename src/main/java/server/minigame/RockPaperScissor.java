@@ -13,6 +13,7 @@ import tools.Randomizer;
  * @since Aug 15, 2016
  */
 public class RockPaperScissor {
+    public static final int ENTRY_COST = 1000;
     private int round = 0;
     private boolean ableAnswer = true;
     private boolean win = false;
@@ -20,7 +21,7 @@ public class RockPaperScissor {
     public RockPaperScissor(final Client c, final byte mode) {
         c.sendPacket(PacketCreator.rpsMode((byte) (9 + mode)));
         if (mode == 0) {
-            c.getPlayer().gainMeso(-1000, true, true, true);
+            c.getPlayer().gainMeso(-ENTRY_COST, true, true, true);
         }
     }
 

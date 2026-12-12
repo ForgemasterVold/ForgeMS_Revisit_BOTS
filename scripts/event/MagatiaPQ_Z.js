@@ -24,8 +24,8 @@
  */
 
 var isPq = true;
-var minPlayers = 4, maxPlayers = 4;
-var minLevel = 71, maxLevel = 85;
+var minPlayers = 1, maxPlayers = 4;
+var minLevel = 1, maxLevel = 255;
 var entryMap = 926100000;
 var exitMap = 926100700;
 var recruitMap = 261000011;
@@ -213,6 +213,8 @@ function generateStg6Combo(eim) {
 }
 
 function afterSetup(eim) {
+    eim.configureForgePqBalance();
+    eim.setProperty("forgeSoloRun", eim.getPlayerCount() == 1 ? "true" : "false");
     eim.setIntProperty("escortFail", 0);    // refresh friendly status
 
     var books = [-1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1, 1, 2, 3];
@@ -272,6 +274,7 @@ function respawnStages(eim) {
 }
 
 function playerEntry(eim, player) {
+    if (eim.getPlayerCount() > 1) eim.setProperty("forgeSoloRun", "false");
     var map = eim.getMapInstance(entryMap);
     player.changeMap(map, map.getPortal(0));
 }

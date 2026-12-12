@@ -68,7 +68,9 @@ public class Equip extends Item {
     }
 
     private byte upgradeSlots;
-    private byte level, itemLevel;
+    public static final int MAX_SCROLL_LEVEL = 9999;
+    private int level;
+    private byte itemLevel;
     private short flag;
     private short str, dex, _int, luk, hp, mp, watk, matk, wdef, mdef, acc, avoid, hands, speed, jump, vicious;
     private float itemExp;
@@ -272,11 +274,12 @@ public class Equip extends Item {
         this.upgradeSlots = upgradeSlots;
     }
 
-    public byte getLevel() {
-        return level;
-    }
+    public int getLevel() { return level; }
 
-    public void setLevel(byte level) {
+    public void setLevel(int level) {
+        // Older builds persisted signed-byte counts for values 128..255.
+        if (level < 0 && level >= -128) level &= 255;
+        if (level < 0 || level > MAX_SCROLL_LEVEL) throw new IllegalArgumentException("Scroll count must be 0..9999");
         this.level = level;
     }
 

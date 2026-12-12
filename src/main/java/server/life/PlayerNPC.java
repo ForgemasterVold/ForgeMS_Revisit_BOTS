@@ -89,8 +89,8 @@ public class PlayerNPC extends AbstractMapObject {
         this.name = name;
         this.dir = dir;
         this.FH = FH;
-        this.RX0 = RX0;
-        this.RX1 = RX1;
+        this.RX0 = Math.min(RX0,RX1);
+        this.RX1 = Math.max(RX0,RX1);
         this.CY = CY;
         this.job = 7777;    // supposed to be developer
 
@@ -108,8 +108,8 @@ public class PlayerNPC extends AbstractMapObject {
             gender = rs.getInt("gender");
             dir = rs.getInt("dir");
             FH = rs.getInt("fh");
-            RX0 = rs.getInt("rx0");
-            RX1 = rs.getInt("rx1");
+            RX0 = Math.min(rs.getInt("rx0"),rs.getInt("rx1"));
+            RX1 = Math.max(rs.getInt("rx0"),rs.getInt("rx1"));
             scriptId = rs.getInt("scriptid");
 
             worldRank = rs.getInt("worldrank");
@@ -297,8 +297,8 @@ public class PlayerNPC extends AbstractMapObject {
 
     public void updatePlayerNPCPosition(MapleMap map, Point newPos) {
         setPosition(newPos);
-        RX0 = newPos.x + 50;
-        RX1 = newPos.x - 50;
+        RX0 = newPos.x - 50;
+        RX1 = newPos.x + 50;
         CY = newPos.y;
         FH = map.getFootholds().findBelow(newPos).getId();
 

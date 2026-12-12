@@ -150,7 +150,18 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
     }
 
     // TODO: add position
-    public record AttackTarget(short delay, List<Integer> damageLines) {}
+    public record AttackTarget(short delay, List<Integer> damageLines, List<WideDamageProtocol.Line> wideLines) {
+        public AttackTarget(short delay,List<Integer> lines) { this(delay,lines,List.of()); }
+        public long totalDamage() { return appliedTotal(false,Long.MAX_VALUE); }
+        public long appliedTotal(boolean immune,long limit) {
+            long total=0;
+            for (int i=0;i<damageLines.size();i++) {
+                long magnitude=wideLines.isEmpty()?PlayerDamage.decodeHitDamage(damageLines.get(i)):wideLines.get(i).damage();
+                total=WideDamageProtocol.add(total,immune ? 1 : Math.min(magnitude,limit));
+            }
+            return total;
+        }
+    }
 
     protected void applyAttack(AttackInfo attack, final Character player, int attackCount) {
         final MapleMap map = player.getMap();
@@ -213,7 +224,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 return;
             }
 
-            int totDamage = 0;
+            long totDamage = 0;
 
             if (attack.skill == ChiefBandit.MESO_EXPLOSION) {
                 removeExplodedMesos(map, attack);
@@ -254,38 +265,14 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         monster.refreshMobPosition();
                     }
 
-                    int totDamageToOneMonster = 0;
+                    long totDamageToOneMonster = 0;
                     List<Integer> onedList = target.getValue().damageLines();
 
-                    if (attack.magic) { // thanks BHB, Alex (CanIGetaPR) for noticing no immunity status check here
-                        if (monster.isBuffed(MonsterStatus.MAGIC_IMMUNITY)) {
-                            Collections.fill(onedList, 1);
-                        }
-                    } else {
-                        if (monster.isBuffed(MonsterStatus.WEAPON_IMMUNITY)) {
-                            Collections.fill(onedList, 1);
-                        }
-                    }
-
-                    if (MobId.isDojoBoss(monster.getId())) {
-                        if (attack.skill == 1009 || attack.skill == 10001009 || attack.skill == 20001009) {
-                            int dmgLimit = (int) Math.ceil(0.3 * monster.getMaxHp());
-                            List<Integer> _onedList = new LinkedList<>();
-                            for (Integer i : onedList) {
-                                _onedList.add(i < dmgLimit ? i : dmgLimit);
-                            }
-
-                            onedList = _onedList;
-                        }
-                    }
-
-                    for (Integer eachd : onedList) {
-                        if (eachd < 0) {
-                            eachd += Integer.MAX_VALUE;
-                        }
-                        totDamageToOneMonster += eachd;
-                    }
-                    totDamage += totDamageToOneMonster;
+                    boolean immune=monster.isBuffed(attack.magic ? MonsterStatus.MAGIC_IMMUNITY : MonsterStatus.WEAPON_IMMUNITY);
+                    long lineLimit=MobId.isDojoBoss(monster.getId()) && (attack.skill==1009 || attack.skill==10001009 || attack.skill==20001009)
+                            ? (long)Math.ceil(0.3*monster.getMaxHpLong()) : Long.MAX_VALUE;
+                    totDamageToOneMonster=target.getValue().appliedTotal(immune,lineLimit);
+                    totDamage = WideDamageProtocol.add(totDamage,totDamageToOneMonster);
                     monster.aggroMonsterDamage(player, totDamageToOneMonster);
                     if (player.getBuffedValue(BuffStat.PICKPOCKET) != null && (attack.skill == 0 || attack.skill == Rogue.DOUBLE_STAB || attack.skill == Bandit.SAVAGE_BLOW || attack.skill == ChiefBandit.ASSAULTER || attack.skill == ChiefBandit.BAND_OF_THIEVES || attack.skill == Shadower.ASSASSINATE || attack.skill == Shadower.TAUNT || attack.skill == Shadower.BOOMERANG_STEP)) {
                         Skill pickpocket = SkillFactory.getSkill(ChiefBandit.PICKPOCKET);
@@ -294,12 +281,12 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             short delay = 0;
                             final int maxmeso = player.getBuffedValue(BuffStat.PICKPOCKET);
                             for (Integer eachd : onedList) {
-                                eachd += Integer.MAX_VALUE;
+                                eachd = PlayerDamage.decodeHitDamage(eachd);
 
                                 if (pickpocket.getEffect(picklv).makeChanceResult()) {
                                     final int eachdf;
                                     if (eachd < 0) {
-                                        eachdf = eachd + Integer.MAX_VALUE;
+                                        eachdf = PlayerDamage.decodeHitDamage(eachd);
                                     } else {
                                         eachdf = eachd;
                                     }
@@ -422,7 +409,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                         Skill skill;
                         if (player.getBuffedValue(BuffStat.COMBO_DRAIN) != null) {
                             skill = SkillFactory.getSkill(21100005);
-                            player.addHP(((totDamage * skill.getEffect(player.getSkillLevel(skill)).getX()) / 100));
+                            player.addHP((int)Math.min(player.getCurrentMaxHp(),totDamage * (skill.getEffect(player.getSkillLevel(skill)).getX()/100.0)));
                         }
                     } else if (job == 412 || job == 422 || job == 1411) {
                         Skill type = SkillFactory.getSkill(player.getJob().getId() == 412 ? 4120005 : (player.getJob().getId() == 1411 ? 14110004 : 4220005));
@@ -450,7 +437,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                             int skillLevel = player.getSkillLevel(mortalBlow);
                             if (skillLevel > 0) {
                                 StatEffect mortal = mortalBlow.getEffect(skillLevel);
-                                if (monster.getHp() <= (monster.getStats().getHp() * mortal.getX()) / 100) {
+                                if (monster.getHpLong() <= (monster.getMaxHpLong() / 100.0 * mortal.getX())) {
                                     if (Randomizer.rand(1, 100) <= mortal.getY()) {
                                         map.damageMonster(player, monster, Integer.MAX_VALUE, target.getValue().delay());  // thanks Conrad for noticing reduced EXP gain from skill kill
                                     }
@@ -480,7 +467,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
                                         if (api.haveItem(shellId, 1)) {
                                             api.gainItem(shellId, (short) -1, false);
-                                            totDamageToOneMonster *= player.getLevel();
+                                            totDamageToOneMonster = totDamageToOneMonster > Long.MAX_VALUE / Math.max(1,player.getLevel()) ? Long.MAX_VALUE : totDamageToOneMonster * player.getLevel();
                                         } else {
                                             player.dropMessage(5, "You have ran out of shells to activate the hidden power of Three Snails.");
                                         }
@@ -501,17 +488,17 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                     if (attack.skill == Paladin.HEAVENS_HAMMER) {
                         if (!monster.isBoss()) {
-                            damageMonsterWithSkill(player, map, monster, monster.getHp() - 1, attack.skill, 1777);
+                            damageMonsterWithSkill(player, map, monster, monster.getHpLong() - 1, attack.skill, 1777);
                         } else {
-                            int HHDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Paladin.HEAVENS_HAMMER).getEffect(player.getSkillLevel(SkillFactory.getSkill(Paladin.HEAVENS_HAMMER))).getDamage() / 100));
-                            damageMonsterWithSkill(player, map, monster, (int) (Math.floor(Math.random() * (HHDmg / 5) + HHDmg * .8)), attack.skill, 1777);
+                            long HHDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Paladin.HEAVENS_HAMMER).getEffect(player.getSkillLevel(SkillFactory.getSkill(Paladin.HEAVENS_HAMMER))).getDamage() / 100));
+                            damageMonsterWithSkill(player, map, monster, (long) (Math.floor(Math.random() * (HHDmg / 5) + HHDmg * .8)), attack.skill, 1777);
                         }
                     } else if (attack.skill == Aran.COMBO_TEMPEST) {
                         if (!monster.isBoss()) {
-                            damageMonsterWithSkill(player, map, monster, monster.getHp(), attack.skill, 0);
+                            damageMonsterWithSkill(player, map, monster, monster.getHpLong(), attack.skill, 0);
                         } else {
-                            int TmpDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Aran.COMBO_TEMPEST).getEffect(player.getSkillLevel(SkillFactory.getSkill(Aran.COMBO_TEMPEST))).getDamage() / 100));
-                            damageMonsterWithSkill(player, map, monster, (int) (Math.floor(Math.random() * (TmpDmg / 5) + TmpDmg * .8)), attack.skill, 0);
+                            long TmpDmg = (player.calculateMaxBaseDamage(player.getTotalWatk()) * (SkillFactory.getSkill(Aran.COMBO_TEMPEST).getEffect(player.getSkillLevel(SkillFactory.getSkill(Aran.COMBO_TEMPEST))).getDamage() / 100));
+                            damageMonsterWithSkill(player, map, monster, (long) (Math.floor(Math.random() * (TmpDmg / 5) + TmpDmg * .8)), attack.skill, 0);
                         }
                     } else {
                         if (attack.skill == Aran.BODY_PRESSURE) {
@@ -546,7 +533,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
     }
 
     private static void damageMonsterWithSkill(final Character attacker, final MapleMap map, final Monster monster,
-                                               final int damage, int skillid, int fixedTime) {
+                                               final long damage, int skillid, int fixedTime) {
         int animationTime;
 
         if (fixedTime == 0) {
@@ -568,13 +555,14 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
     protected AttackInfo parseDamage(InPacket p, Character chr, boolean ranged, boolean magic) {
         //2C 00 00 01 91 A1 12 00 A5 57 62 FC E2 75 99 10 00 47 80 01 04 01 C6 CC 02 DD FF 5F 00
+        WideDamageProtocol wide = WideDamageProtocol.read(p);
         AttackInfo ret = new AttackInfo();
         p.readByte();
         ret.numAttackedAndDamage = p.readByte();
         ret.numAttacked = (ret.numAttackedAndDamage >>> 4) & 0xF;
         ret.numDamage = ret.numAttackedAndDamage & 0xF;
         ret.targets = new HashMap<>();
-        ret.skill = p.readInt();
+        ret.skill = server.skills.CygnusFinalSkills.canonical(p.readInt());
         ret.ranged = ranged;
         ret.magic = magic;
 
@@ -596,7 +584,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         ret.direction = p.readByte();
         ret.stance = p.readByte();
         if (ret.skill == ChiefBandit.MESO_EXPLOSION) {
-            return parseMesoExplosion(p, ret);
+            return parseMesoExplosion(p, ret, wide);
         }
 
         if (ranged) {
@@ -760,6 +748,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             Point nextPos = p.readPos();
             short delay = p.readShort();
             List<Integer> damageLines = new ArrayList<>();
+            List<WideDamageProtocol.Line> wideLines = new ArrayList<>();
             final Monster monster = chr.getMap().getMonsterByOid(oid);
             if (chr.getBuffEffect(BuffStat.WK_CHARGE) != null) {
                 // Charge, so now we need to check elemental effectiveness
@@ -814,7 +803,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                 } else if (ret.skill == Hermit.SHADOW_WEB) {
                     if (monster != null) {
-                        calcDmgMax = monster.getHp() / (50 - chr.getSkillLevel(skill));
+                        calcDmgMax = monster.getHpLong() / (50 - chr.getSkillLevel(skill));
                     }
                 } else if (ret.skill == Hermit.SHADOW_MESO) {
                     if (monster != null) {
@@ -822,7 +811,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                 } else if (ret.skill == Aran.BODY_PRESSURE) {
                     if (monster != null) {
-                        int bodyPressureDmg = (int) Math.ceil(monster.getMaxHp() * SkillFactory.getSkill(Aran.BODY_PRESSURE).getEffect(ret.skilllevel).getDamage() / 100.0);
+                        long bodyPressureDmg = (long) Math.ceil(monster.getMaxHpLong() * SkillFactory.getSkill(Aran.BODY_PRESSURE).getEffect(ret.skilllevel).getDamage() / 100.0);
                         if (bodyPressureDmg > calcDmgMax) {
                             calcDmgMax = bodyPressureDmg;
                         }
@@ -831,7 +820,11 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
             }
 
             for (int j = 0; j < ret.numDamage; j++) {
-                int damage = p.readInt();
+                int lineOffset=p.getPosition();
+                int encodedDamage=p.readInt();
+                WideDamageProtocol.Line received=wide.take(lineOffset,encodedDamage);
+                boolean actualCritical=received!=null ? received.critical() : PlayerDamage.isCriticalHit(encodedDamage);
+                long damage=received!=null ? received.damage() : PlayerDamage.decodeHitDamage(encodedDamage);
                 long hitDmgMax = calcDmgMax;
                 if (ret.skill == Buccaneer.BARRAGE || ret.skill == ThunderBreaker.BARRAGE) {
                     if (j > 3) {
@@ -846,7 +839,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                 }
 
-                if (ret.skill == Marksman.SNIPE) {
+                if (ret.skill == Marksman.SNIPE && received == null) {
                     damage = 195000 + Randomizer.nextInt(5000);
                     hitDmgMax = 200000;
                 } else if (ret.skill == Beginner.BAMBOO_RAIN || ret.skill == Noblesse.BAMBOO_RAIN || ret.skill == Evan.BAMBOO_THRUST || ret.skill == Legend.BAMBOO_THRUST) {
@@ -854,7 +847,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 }
 
                 long maxWithCrit = hitDmgMax;
-                if (canCrit) // They can crit, so up the max.
+                if (canCrit || actualCritical) // Include actual critical results from every class.
                 {
                     maxWithCrit *= 2;
                 }
@@ -869,10 +862,10 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     AutobanFactory.DAMAGE_HACK.addPoint(chr.getAutobanManager(), "DMG: " + damage + " MaxDMG: " + maxWithCrit + " SID: " + ret.skill + " MobID: " + (monster != null ? monster.getId() : "null") + " Map: " + chr.getMap().getMapName() + " (" + chr.getMapId() + ")");
                 }
 
-                if (ret.skill == Marksman.SNIPE || (canCrit && damage > hitDmgMax)) {
-                    // If the skill is a crit, inverse the damage to make it show up on clients.
-                    damage = -Integer.MAX_VALUE + damage - 1;
-                }
+                // Updated clients report the actual native per-hit critical result for every class.
+                // Legacy clients keep the existing inference, plus any explicit sign marker.
+                boolean critical=actualCritical || (received==null && (ret.skill==Marksman.SNIPE || (canCrit && damage>hitDmgMax)));
+                WideDamageProtocol.Line line=new WideDamageProtocol.Line(damage,critical);
 
                 if(effect != null) {
                     int maxattack = Math.max(effect.getBulletCount(), effect.getAttackCount());
@@ -884,13 +877,15 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                 }
 
-                damageLines.add(damage);
+                damageLines.add(line.legacy());
+                wideLines.add(line);
             }
             if (ret.skill != Corsair.RAPID_FIRE || ret.skill != Aran.HIDDEN_FULL_DOUBLE || ret.skill != Aran.HIDDEN_FULL_TRIPLE || ret.skill != Aran.HIDDEN_OVER_DOUBLE || ret.skill != Aran.HIDDEN_OVER_TRIPLE) {
                 p.skip(4);
             }
-            ret.targets.put(oid, new AttackTarget(delay, damageLines));
+            ret.targets.put(oid, new AttackTarget(delay, damageLines, wideLines));
         }
+        wide.requireConsumed();
         if (ret.skill == NightWalker.POISON_BOMB) { // Poison Bomb
             p.skip(4);
             ret.position.setLocation(p.readShort(), p.readShort());
@@ -898,23 +893,28 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         return ret;
     }
 
-    private AttackInfo parseMesoExplosion(InPacket p, AttackInfo attackInfo) {
+    private AttackInfo parseMesoExplosion(InPacket p, AttackInfo attackInfo, WideDamageProtocol wide) {
         p.skip(6);
 
         Map<Integer, List<Integer>> targetDamage = new HashMap<>();
+        Map<Integer,List<WideDamageProtocol.Line>> targetWide=new HashMap<>();
         for (int i = 0; i < attackInfo.numAttacked; i++) {
             int mobOid = p.readInt();
             p.skip(4);
             Point curPos = p.readPos();
             Point nextPos = p.readPos();
-            int damageLines = p.readByte();
+            int damageLines = p.readUnsignedByte();
             List<Integer> allDamageNumbers = new ArrayList<>();
+            List<WideDamageProtocol.Line> wideNumbers=new ArrayList<>();
             for (int j = 0; j < damageLines; j++) {
-                int damage = p.readInt();
-                allDamageNumbers.add(damage);
+                int offset=p.getPosition(),legacy=p.readInt();
+                var received=wide.take(offset,legacy);
+                var line=received==null?new WideDamageProtocol.Line(PlayerDamage.decodeHitDamage(legacy),false):received;
+                allDamageNumbers.add(line.legacy());wideNumbers.add(line);
             }
             p.skip(4);
             targetDamage.put(mobOid, allDamageNumbers);
+            targetWide.put(mobOid,wideNumbers);
         }
 
         p.skip(4);
@@ -932,7 +932,8 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
         attackInfo.attackDelay = attackDelay;
 
         Map<Integer, AttackTarget> targets = new HashMap<>();
-        targetDamage.forEach((id, damage) -> targets.put(id, new AttackTarget(attackDelay, damage)));
+        targetDamage.forEach((id, damage) -> targets.put(id, new AttackTarget(attackDelay, damage,targetWide.get(id))));
+        wide.requireConsumed();
         attackInfo.targets = targets;
         return attackInfo;
     }

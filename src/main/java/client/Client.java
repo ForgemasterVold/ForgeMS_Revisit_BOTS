@@ -116,6 +116,9 @@ public class Client extends ChannelInboundHandlerAdapter {
     private volatile boolean inTransition;
 
     private io.netty.channel.Channel ioChannel;
+    private volatile boolean dailyCheckinReady;
+    public boolean isDailyCheckinReady() { return dailyCheckinReady; }
+    public synchronized boolean markDailyCheckinReady() { boolean first = !dailyCheckinReady; dailyCheckinReady = true; return first; }
     private Character player;
     private int channel = 1;
     private int accId = -4;
@@ -985,7 +988,17 @@ public class Client extends ChannelInboundHandlerAdapter {
         return true;
     }
 
-    private void disconnectInternal(boolean shutdown, boolean cashshop) {//once per Client instance
+    private void disconnectInternal(boolean shutdown, boolean cashshop) {
+        try {
+            disconnectInternalState(shutdown, cashshop);
+        } finally {
+            // SessionCoordinator.closeSession(false) only releases its registry.
+            // Always close our actual transport, even if saving/cleanup throws.
+            closeSession();
+        }
+    }
+
+    private void disconnectInternalState(boolean shutdown, boolean cashshop) {//once per Client instance
         if (player != null && player.isLoggedin() && player.getClient() != null) {
             final int messengerid = player.getMessenger() == null ? 0 : player.getMessenger().getId();
             //final int fid = player.getFamilyId();
@@ -1159,6 +1172,11 @@ public class Client extends ChannelInboundHandlerAdapter {
 
     public void pongReceived() {
         lastPong = System.currentTimeMillis();
+    }
+
+    public long getLastPongAgeMillis() {
+        long pongTime = lastPong;
+        return pongTime == 0 ? -1 : Math.max(0, System.currentTimeMillis() - pongTime);
     }
 
     public void checkIfIdle(final IdleStateEvent event) {
@@ -1442,23 +1460,25 @@ public class Client extends ChannelInboundHandlerAdapter {
     }
 
     public synchronized void announceBossHpBar(Monster mm, final int mobHash, Packet packet) {
+        Character currentPlayer = player;
+        if(currentPlayer==null)return;
         long timeNow = System.currentTimeMillis();
-        int targetHash = player.getTargetHpBarHash();
+        int targetHash = currentPlayer.getTargetHpBarHash();
 
         if (mobHash != targetHash) {
-            if (timeNow - player.getTargetHpBarTime() >= SECONDS.toMillis(5)) {
+            if (timeNow - currentPlayer.getTargetHpBarTime() >= SECONDS.toMillis(5)) {
                 // is there a way to INTERRUPT this annoying thread running on the client that drops the boss bar after some time at every attack?
                 announceDisableServerMessage();
                 sendPacket(packet);
 
-                player.setTargetHpBarHash(mobHash);
-                player.setTargetHpBarTime(timeNow);
+                currentPlayer.setTargetHpBarHash(mobHash);
+                currentPlayer.setTargetHpBarTime(timeNow);
             }
         } else {
             announceDisableServerMessage();
             sendPacket(packet);
 
-            player.setTargetHpBarTime(timeNow);
+            currentPlayer.setTargetHpBarTime(timeNow);
         }
     }
 

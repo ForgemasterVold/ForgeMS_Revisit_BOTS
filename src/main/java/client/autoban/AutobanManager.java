@@ -10,6 +10,7 @@ import config.YamlConfig;
 import net.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import server.console.ConsoleActivityService;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -63,6 +64,9 @@ public class AutobanManager {
         if (YamlConfig.config.server.USE_AUTOBAN_LOG) {
             // Lets log every single point too.
             log.info("Autoban - chr {} caused {} {}", Character.makeMapleReadable(chr.getName()), fac.name(), reason);
+            ConsoleActivityService.getInstance().security(
+                    "Point: " + Character.makeMapleReadable(chr.getName())
+                            + " triggered " + fac.name() + " — " + reason);
         }
     }
 
@@ -123,6 +127,10 @@ public class AutobanManager {
                 }
 
                 log.info("Autoban - Chr {} was caught spamming TYPE {} and has been disconnected", chr, type);
+                ConsoleActivityService.getInstance().security(
+                        "Spam: " + Character.makeMapleReadable(chr.getName())
+                                + " triggered timestamp type " + type
+                                + (YamlConfig.config.server.USE_AUTOBAN ? " and was disconnected." : "."));
             }
         } else {
             this.timestamp[type] = time;

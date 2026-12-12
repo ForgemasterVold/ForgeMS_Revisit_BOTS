@@ -46,18 +46,6 @@ import java.util.Set;
 public final class GuildOperationHandler extends AbstractPacketHandler {
     private static final Logger log = LoggerFactory.getLogger(GuildOperationHandler.class);
 
-    private boolean isGuildNameAcceptable(String name) {
-        if (name.length() < 3 || name.length() > 12) {
-            return false;
-        }
-        for (int i = 0; i < name.length(); i++) {
-            if (!java.lang.Character.isLowerCase(name.charAt(i)) && !java.lang.Character.isUpperCase(name.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     @Override
     public void handlePacket(InPacket p, Client c) {
         Character mc = c.getPlayer();
@@ -68,44 +56,7 @@ public final class GuildOperationHandler extends AbstractPacketHandler {
                 //c.sendPacket(PacketCreator.showGuildInfo(mc));
                 break;
             case 0x02:
-                if (mc.getGuildId() > 0) {
-                    mc.dropMessage(1, "You cannot create a new Guild while in one.");
-                    return;
-                }
-                if (mc.getMeso() < YamlConfig.config.server.CREATE_GUILD_COST) {
-                    mc.dropMessage(1, "You do not have " + GameConstants.numberWithCommas(YamlConfig.config.server.CREATE_GUILD_COST) + " mesos to create a Guild.");
-                    return;
-                }
-                String guildName = p.readString();
-                if (!isGuildNameAcceptable(guildName)) {
-                    mc.dropMessage(1, "The Guild name you have chosen is not accepted.");
-                    return;
-                }
-
-                Set<Character> eligibleMembers = new HashSet<>(Guild.getEligiblePlayersForGuild(mc));
-                if (eligibleMembers.size() < YamlConfig.config.server.CREATE_GUILD_MIN_PARTNERS) {
-                    if (mc.getMap().getAllPlayers().size() < YamlConfig.config.server.CREATE_GUILD_MIN_PARTNERS) {
-                        // thanks NovaStory for noticing message in need of smoother info
-                        mc.dropMessage(1, "Your Guild doesn't have enough cofounders present here and therefore cannot be created at this time.");
-                    } else {
-                        // players may be unaware of not belonging on a party in order to become eligible, thanks Hair (Legalize) for pointing this out
-                        mc.dropMessage(1, "Please make sure everyone you are trying to invite is neither on a guild nor on a party.");
-                    }
-
-                    return;
-                }
-
-                if (!Party.createParty(mc, true)) {
-                    mc.dropMessage(1, "You cannot create a new Guild while in a party.");
-                    return;
-                }
-
-                Set<Integer> eligibleCids = new HashSet<>();
-                for (Character chr : eligibleMembers) {
-                    eligibleCids.add(chr.getId());
-                }
-
-                c.getWorldServer().getMatchCheckerCoordinator().createMatchConfirmation(MatchCheckerType.GUILD_CREATION, c.getWorld(), mc.getId(), eligibleCids, guildName);
+                mc.dropMessage(1,net.server.guild.ForgeGuildService.create(mc,p.readString()));
                 break;
             case 0x05:
                 if (mc.getGuildId() <= 0 || mc.getGuildRank() > 2) {
@@ -221,12 +172,8 @@ public final class GuildOperationHandler extends AbstractPacketHandler {
                 Server.getInstance().changeRank(mc.getGuildId(), cid, newRank);
                 break;
             case 0x0f:
-                if (mc.getGuildId() <= 0 || mc.getGuildRank() != 1 || mc.getMapId() != MapId.GUILD_HQ) {
+                if (mc.getGuildId() <= 0 || mc.getGuildRank() != 1) {
                     log.warn("[Hack] Chr {} tried to change guild emblem without being the guild leader", mc.getName());
-                    return;
-                }
-                if (mc.getMeso() < YamlConfig.config.server.CHANGE_EMBLEM_COST) {
-                    c.sendPacket(PacketCreator.serverNotice(1, "You do not have " + GameConstants.numberWithCommas(YamlConfig.config.server.CHANGE_EMBLEM_COST) + " mesos to change the Guild emblem."));
                     return;
                 }
                 short bg = p.readShort();
@@ -240,7 +187,7 @@ public final class GuildOperationHandler extends AbstractPacketHandler {
                     Server.getInstance().allianceMessage(alliance.getId(), GuildPackets.getGuildAlliances(alliance, c.getWorld()), -1, -1);
                 }
 
-                mc.gainMeso(-YamlConfig.config.server.CHANGE_EMBLEM_COST, true, false, true);
+                // Emblem artwork and border/background edits are free.
                 mc.getGuild().broadcastNameChanged();
                 mc.getGuild().broadcastEmblemChanged();
                 break;

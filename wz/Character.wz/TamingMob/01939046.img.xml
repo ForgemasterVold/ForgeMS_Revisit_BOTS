@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01939046.img">
+  <imgdir name="info">
+    <canvas name="icon" width="33" height="32">
+      <string name="_hash" value="8bbefb1404a76d7d5de7f713861413cd6cbc798ea6ff304cd451c9a149ae1307"/>
+      <vector name="origin" x="0" y="31"/>
+    </canvas>
+    <canvas name="iconRaw" width="33" height="32">
+      <string name="_hash" value="d227e6f52355e38ccae8b80851056e7d0975deb6f3494aedb2897e1f0a231b2c"/>
+      <vector name="origin" x="0" y="31"/>
+    </canvas>
+  </imgdir>
+  <imgdir name="sit">
+    <imgdir name="0">
+      <canvas name="0" width="122" height="107">
+        <string name="_hash" value="6ecc38418b0989914e57f7f414cb477fe481062845d628148526ef34f4f2906e"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-93"/>
+        </imgdir>
+        <vector name="origin" x="48" y="100"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="160"/>
+    </imgdir>
+    <imgdir name="1">
+      <canvas name="0" width="122" height="127">
+        <string name="_hash" value="1ce12c88cbb81ad837362d9b1261a4b1853060b1ebede81ff4654484c8373ee5"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-126"/>
+        </imgdir>
+        <vector name="origin" x="48" y="120"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="160"/>
+    </imgdir>
+    <imgdir name="2">
+      <canvas name="0" width="122" height="120">
+        <string name="_hash" value="e4f131fffe54379ac9ff60c8f26fa805afe8f303064a186ca03cbf1123ebbb24"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-122"/>
+        </imgdir>
+        <vector name="origin" x="48" y="113"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="160"/>
+    </imgdir>
+    <imgdir name="3">
+      <canvas name="0" width="122" height="101">
+        <string name="_hash" value="25c5d02bb535837632a5421ec8a8e8230b4cd4dfe61548976b9d4cd0d74121e0"/>
+        <imgdir name="map">
+          <vector name="navel" x="1" y="-104"/>
+        </imgdir>
+        <vector name="origin" x="48" y="94"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="160"/>
+    </imgdir>
+    <imgdir name="4">
+      <canvas name="0" width="122" height="73">
+        <string name="_hash" value="4672da2e1fb87a003eef836e15fde44b0d992964a465c7a9f57492fefe800a11"/>
+        <int name="delay" value="160"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-68"/>
+        </imgdir>
+        <vector name="origin" x="48" y="66"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="5">
+      <canvas name="0" width="122" height="86">
+        <string name="_hash" value="1a7c7d7e1093efcf96caea798bbb66b3a06dbf7aa4ed91417d99f40e0970c6f5"/>
+        <int name="delay" value="160"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-70"/>
+        </imgdir>
+        <vector name="origin" x="48" y="79"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="6">
+      <canvas name="0" width="122" height="76">
+        <string name="_hash" value="cc4ad6b7486f54801f8453323b50253350d26fb362590aef9d30346149cb20f2"/>
+        <int name="delay" value="160"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-68"/>
+        </imgdir>
+        <vector name="origin" x="48" y="69"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="7">
+      <canvas name="0" width="122" height="92">
+        <string name="_hash" value="f10bea1bfa86deb7da645a398ffafa964c10b071918fbf9d297acbfe4af1d81b"/>
+        <imgdir name="map">
+          <vector name="navel" x="0" y="-80"/>
+        </imgdir>
+        <vector name="origin" x="48" y="85"/>
+        <string name="z" value="tamingMobRear"/>
+      </canvas>
+      <int name="delay" value="160"/>
+    </imgdir>
+  </imgdir>
+</imgdir>

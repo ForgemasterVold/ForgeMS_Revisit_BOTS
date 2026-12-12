@@ -68,7 +68,8 @@ public class EventInstanceManager {
     private static final Logger log = LoggerFactory.getLogger(EventInstanceManager.class);
     private final Map<Integer, Character> chars = new HashMap<>();
     private int leaderId = -1;
-    private final List<Monster> mobs = new LinkedList<>();
+    private final List<Monster> mobs = java.util.Collections.synchronizedList(new LinkedList<>());
+    private volatile server.pq.ForgePqBalance.Profile forgePqProfile;
     private final Map<Character, Integer> killCount = new HashMap<>();
     private EventManager em;
     private EventScriptScheduler ess;
@@ -441,9 +442,21 @@ public class EventInstanceManager {
         }
     }
 
+    public synchronized void configureForgePqBalance() {
+        if (forgePqProfile != null) return;
+        forgePqProfile = server.pq.ForgePqBalance.snapshot(getPlayers());
+        server.pq.ForgePqBalance.describe(em.getName(), forgePqProfile);
+        synchronized (mobs) {
+            for (Monster mob : mobs) server.pq.ForgePqBalance.apply(forgePqProfile, mob);
+        }
+    }
+
     public void registerMonster(Monster mob) {
+        server.pq.ForgePqBalance.apply(forgePqProfile, mob);
         if (!mob.getStats().isFriendly()) { //We cannot register moon bunny
-            mobs.add(mob);
+            synchronized (mobs) {
+                if (!mobs.contains(mob)) mobs.add(mob);
+            }
         }
     }
 

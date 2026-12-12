@@ -97,19 +97,16 @@ public final class RangedAttackHandler extends AbstractDealDamageHandler {
                 chr.handleEnergyChargeGain();
             }
         } else if (attack.skill == Aran.COMBO_SMASH || attack.skill == Aran.COMBO_FENRIR || attack.skill == Aran.COMBO_TEMPEST) {
+            int required = Aran.comboRequired(attack.skill);
+            if (chr.getCombo() < required || attack.getAttackEffect(chr, null) == null) {
+                c.sendPacket(PacketCreator.enableActions());
+                return;
+            }
+            chr.setCombo((short) 0);
             chr.getMap().broadcastMessage(chr, PacketCreator.rangedAttack(chr, attack.skill, attack.skilllevel,
                     attack.stance, attack.numAttackedAndDamage, 0, attack.targets, attack.speed,
                     attack.direction, attack.display), false);
-            if (attack.skill == Aran.COMBO_SMASH && chr.getCombo() >= 30) {
-                chr.setCombo((short) 0);
-                applyAttack(attack, chr, 1);
-            } else if (attack.skill == Aran.COMBO_FENRIR && chr.getCombo() >= 100) {
-                chr.setCombo((short) 0);
-                applyAttack(attack, chr, 2);
-            } else if (attack.skill == Aran.COMBO_TEMPEST && chr.getCombo() >= 200) {
-                chr.setCombo((short) 0);
-                applyAttack(attack, chr, 4);
-            }
+            applyAttack(attack, chr, attack.skill == Aran.COMBO_SMASH ? 1 : attack.skill == Aran.COMBO_FENRIR ? 2 : 4);
         } else {
             Item weapon = chr.getInventory(InventoryType.EQUIPPED).getItem((short) -11);
             WeaponType type = ItemInformationProvider.getInstance().getWeaponType(weapon.getItemId());

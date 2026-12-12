@@ -25,7 +25,7 @@ function start() {
         if (cm.isEventLeader()) {
             if (cm.haveItem(4001024)) {
                 cm.removeAll(4001024);
-                var prev = eim.setProperty("bossclear", "true");
+                var prev = eim.setProperty("bossclear", "true", true);
                 if (prev == null) {
                     var start = parseInt(eim.getProperty("entryTimestamp"));
                     var diff = Date.now() - start;

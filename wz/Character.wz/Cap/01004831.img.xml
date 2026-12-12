@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01004831.img">
+  <imgdir name="alert">
+    <imgdir name="0">
+      <canvas name="default" width="64" height="72">
+        <string name="_hash" value="bb1fdbbc3541e95ff8a6457be1d923a5c2e45476d97165a7e58ef6a77c18302f"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="30" y="47"/>
+        <string name="z" value="cap"/>
+      </canvas>
+      <canvas name="defaultAc" width="63" height="57">
+        <string name="_hash" value="634b97a7d708bcd58e19b0c99cb60a82223872ce7e1236463008cd93946d1f80"/>
+        <imgdir name="map">
+          <vector name="brow" x="0" y="0"/>
+        </imgdir>
+        <vector name="origin" x="26" y="12"/>
+        <string name="z" value="backCap"/>
+      </canvas>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../0/default"/>
+      <uol name="defaultAc" value="../0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../0/default"/>
+      <uol name="defaultAc" value="../0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="backDefault">
+    <canvas name="default1" width="65" height="92">
+      <string name="_hash" value="9bac42bc6920d359255f9995f00cb4182c179ad8b8299b315fdeed108480a30b"/>
+      <imgdir name="map">
+        <vector name="brow" x="0" y="0"/>
+      </imgdir>
+      <vector name="origin" x="28" y="48"/>
+      <string name="z" value="backCap"/>
+    </canvas>
+  </imgdir>
+  <imgdir name="default">
+    <uol name="default" value="../alert/0/default"/>
+    <uol name="defaultAc" value="../alert/0/defaultAc"/>
+  </imgdir>
+  <imgdir name="fly">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="heal">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <int name="cash" value="1"/>
+    <canvas name="icon" width="31" height="34">
+      <string name="_hash" value="f3b20525ecd61d4f5fb5fada2b77fc3b5854158c562a911cd1eec20bde0eb062"/>
+      <vector name="origin" x="0" y="35"/>
+    </canvas>
+    <canvas name="iconRaw" width="31" height="34">
+      <vector name="origin" x="0" y="35"/>
+    </canvas>
+    <string name="islot" value="HrCp"/>
+    <int name="reqDEX" value="0"/>
+    <int name="reqINT" value="0"/>
+    <int name="reqJob" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="reqLUK" value="0"/>
+    <int name="reqSTR" value="0"/>
+    <string name="vslot" value="CpH1H2H3H4H5H6HfHbHxHs"/>
+  </imgdir>
+  <imgdir name="jump">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="ladder">
+    <imgdir name="0">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="prone">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="proneStab">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="rope">
+    <imgdir name="0">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shoot1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shoot2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="4">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="shootF">
+    <imgdir name="0">
+      <uol name="defalutAc" value="../../alert/0/defaultAc"/>
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="defalutAc" value="../../alert/0/defaultAc"/>
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="defalutAc" value="../../alert/0/defaultAc"/>
+      <uol name="default" value="../../alert/0/default"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="sit">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabO1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabO2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabOF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabT1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabT2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stabTF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="stand1">
+    <uol name="0" value="../alert/0"/>
+    <uol name="1" value="../alert/1"/>
+    <uol name="2" value="../alert/2"/>
+  </imgdir>
+  <imgdir name="stand2">
+    <uol name="0" value="../alert/0"/>
+    <uol name="1" value="../alert/1"/>
+    <uol name="2" value="../alert/2"/>
+  </imgdir>
+  <imgdir name="swingO1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingO2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingO3">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingOF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingP1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingP2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingPF">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT2">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingT3">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="swingTF">
+    <imgdir name="0">
+      <uol name="backDefault" value="../../backDefault/default1"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk1">
+    <imgdir name="0">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="1">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="2">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+    <imgdir name="3">
+      <uol name="default" value="../../alert/0/default"/>
+      <uol name="defaultAc" value="../../alert/0/defaultAc"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="walk2">
+    <uol name="0" value="../walk1/0"/>
+    <uol name="1" value="../walk1/1"/>
+    <uol name="2" value="../walk1/2"/>
+    <uol name="3" value="../walk1/3"/>
+  </imgdir>
+</imgdir>

@@ -3,6 +3,8 @@ package server.maps;
 import client.Character;
 import client.Client;
 import net.packet.Packet;
+import server.maps.AbstractMapObject;
+import server.maps.MapObjectType;
 import tools.PacketCreator;
 
 import java.awt.*;
@@ -23,7 +25,7 @@ public class Kite extends AbstractMapObject {
     }
 
     @Override
-    public MapObjectType getType() {
+    public server.maps.MapObjectType getType() {
         return MapObjectType.KITE;
     }
 

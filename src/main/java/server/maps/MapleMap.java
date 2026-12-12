@@ -67,9 +67,34 @@ import server.life.MonsterListener;
 import server.life.NPC;
 import server.life.PlayerNPC;
 import server.life.SpawnPoint;
+import server.maps.DoorObject;
+import server.maps.Dragon;
+import server.maps.FieldLimit;
+import server.maps.Foothold;
+import server.maps.FootholdTree;
+import server.maps.HiredMerchant;
+import server.maps.Kite;
+import server.maps.MapEffect;
+import server.maps.MapItem;
+import server.maps.MapObject;
+import server.maps.MapObjectType;
+import server.maps.MiniDungeon;
+import server.maps.MiniDungeonInfo;
+import server.maps.Mist;
+import server.maps.PlayerShop;
+import server.maps.Portal;
+import server.maps.Reactor;
+import server.maps.ReactorFactory;
+import server.maps.Rope;
+import server.maps.Summon;
+import server.maps.boss.ForgeBossController;
+import server.maps.permanent.ForgePermanentSpawnController;
 import server.partyquest.CarnivalFactory;
 import server.partyquest.CarnivalFactory.MCSkill;
 import server.partyquest.GuardianSpawnPoint;
+import soloMapling.server.EventMessageSystem.EventBus;
+import soloMapling.server.EventMessageSystem.EventType;
+import soloMapling.server.EventMessageSystem.GameEvent;
 import tools.PacketCreator;
 import tools.Pair;
 import tools.Randomizer;
@@ -101,10 +126,11 @@ import java.util.function.Predicate;
 
 import static java.util.concurrent.TimeUnit.MINUTES;
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static soloMapling.ArtificialPlayer.BotHelpers.isBot;
 
 public class MapleMap {
     private static final Logger log = LoggerFactory.getLogger(MapleMap.class);
-    private static final List<MapObjectType> rangedMapobjectTypes = Arrays.asList(MapObjectType.SHOP, MapObjectType.ITEM, MapObjectType.NPC, MapObjectType.MONSTER, MapObjectType.DOOR, MapObjectType.SUMMON, MapObjectType.REACTOR);
+    private static final List<server.maps.MapObjectType> rangedMapobjectTypes = Arrays.asList(server.maps.MapObjectType.SHOP, server.maps.MapObjectType.ITEM, server.maps.MapObjectType.NPC, server.maps.MapObjectType.MONSTER, server.maps.MapObjectType.DOOR, server.maps.MapObjectType.SUMMON, server.maps.MapObjectType.REACTOR);
     private static final Map<Integer, Pair<Integer, Integer>> dropBoundsCache = new HashMap<>(100);
 
     private final Map<Integer, MapObject> mapobjects = new LinkedHashMap<>();
@@ -254,7 +280,7 @@ public class MapleMap {
         return YamlConfig.config.server.USE_MAXRANGE ? Double.POSITIVE_INFINITY : 722500;
     }
 
-    public List<MapObject> getMapObjectsInRect(Rectangle box, List<MapObjectType> types) {
+    public List<MapObject> getMapObjectsInRect(Rectangle box, List<server.maps.MapObjectType> types) {
         objectRLock.lock();
         final List<MapObject> ret = new LinkedList<>();
         try {
@@ -283,7 +309,7 @@ public class MapleMap {
         return Server.getInstance().getWorld(world);
     }
 
-    public MapleMap getReturnMap() {
+    public server.maps.MapleMap getReturnMap() {
         if (returnMapId == MapId.NONE) {
             return this;
         }
@@ -320,7 +346,7 @@ public class MapleMap {
 
     public void setReactorState() {
         for (MapObject o : getMapObjects()) {
-            if (o.getType() == MapObjectType.REACTOR) {
+            if (o.getType() == server.maps.MapObjectType.REACTOR) {
                 if (((Reactor) o).getState() < 1) {
                     Reactor mr = (Reactor) o;
                     mr.lockReactor();
@@ -424,8 +450,10 @@ public class MapleMap {
             for (Character chr : characters) {
                 if (condition == null || condition.canSpawn(chr)) {
                     if (chr.getPosition().distanceSq(mapobject.getPosition()) <= getRangedDistance()) {
-                        inRangeCharacters.add(chr);
-                        chr.addVisibleMapObject(mapobject);
+                        if (!isBot(chr)) {
+                            inRangeCharacters.add(chr);
+                            chr.addVisibleMapObject(mapobject);
+                        }
                     }
                 }
             }
@@ -663,6 +691,8 @@ public class MapleMap {
         ItemInformationProvider ii = ItemInformationProvider.getInstance();
 
         for (final MonsterDropEntry de : dropEntry) {
+            if (!server.life.ForgeFmDropPolicy.allows(mapid, de.itemId)) continue;
+            if (!server.life.ForgeStarterDropPolicy.allows(mapid, de.itemId)) continue;
             float cardRate = chr.getCardRate(de.itemId);
             int dropChance = (int) Math.min((float) de.chance * chRate * cardRate, Integer.MAX_VALUE);
 
@@ -673,7 +703,9 @@ public class MapleMap {
                     pos.x = mobpos + ((index % 2 == 0) ? (25 * ((index + 1) / 2)) : -(25 * (index / 2)));
                 }
                 if (de.itemId == 0) { // meso
-                    int mesos = Randomizer.nextInt(de.Maximum - de.Minimum) + de.Minimum;
+                    int minimum = server.ForgeFirstRebirthBalance.mesoMinimum(mapid, mob.getId(), de.Minimum);
+                    int maximum = server.ForgeFirstRebirthBalance.mesoMaximum(mapid, mob.getId(), de.Maximum);
+                    int mesos = Randomizer.nextInt(maximum - minimum) + minimum;
 
                     if (mesos > 0) {
                         if (chr.getBuffedValue(BuffStat.MESOUP) != null) {
@@ -710,6 +742,8 @@ public class MapleMap {
         ItemInformationProvider ii = ItemInformationProvider.getInstance();
 
         for (final MonsterGlobalDropEntry de : globalEntry) {
+            if (!server.life.ForgeFmDropPolicy.allows(mapid, de.itemId)) continue;
+            if (!server.life.ForgeStarterDropPolicy.allows(mapid, de.itemId)) continue;
             if (Randomizer.nextInt(999999) < de.chance) {
                 if (droptype == 3) {
                     pos.x = mobpos + (d % 2 == 0 ? (40 * (d + 1) / 2) : -(40 * (d / 2)));
@@ -921,6 +955,10 @@ public class MapleMap {
         droppedItems.put(mdrop, !everlast ? Server.getInstance().getCurrentTime() + YamlConfig.config.server.ITEM_EXPIRE_TIME : Long.MAX_VALUE);
     }
 
+    private void registerItemDropNoExpire(MapItem mdrop) {
+        droppedItems.put(mdrop, Long.MAX_VALUE);
+    }
+
     private void unregisterItemDrop(MapItem mdrop) {
         objectWLock.lock();
         try {
@@ -1063,6 +1101,7 @@ public class MapleMap {
 
     private void spawnDrop(final Item idrop, final Point dropPos, final MapObject dropper, final Character chr,
                            final byte droptype, final short questid, short delay) {
+        if (dropper instanceof Monster && !server.life.ForgeFmDropPolicy.allows(mapid, idrop.getItemId())) return;
         final MapItem mdrop = new MapItem(idrop, dropPos, dropper, chr, chr.getClient(), droptype, false, questid);
         mdrop.setDropTime(Server.getInstance().getCurrentTime());
         spawnAndAddRangedMapObject(mdrop, c -> {
@@ -1092,8 +1131,8 @@ public class MapleMap {
         spawnAndAddRangedMapObject(mdrop, c -> {
             mdrop.lockItem();
             try {
-                c.sendPacket(PacketCreator.dropItemFromMapObject(c.getPlayer(), mdrop, dropper.getPosition(), droppos,
-                        (byte) 1, delay));
+                c.sendPacket(PacketCreator.dropItemFromMapObject(owner, mdrop, dropper.getPosition(), droppos,
+                        (byte) 1, delay)); // formerly c.getPlayer()
             } finally {
                 mdrop.unlockItem();
             }
@@ -1103,6 +1142,7 @@ public class MapleMap {
     }
 
     public final void disappearingItemDrop(final MapObject dropper, final Character owner, final Item item, final Point pos) {
+        if (dropper instanceof Monster && !server.life.ForgeFmDropPolicy.allows(mapid, item.getItemId())) return;
         final Point droppos = calcDropPos(pos, pos);
         final MapItem mdrop = new MapItem(item, droppos, dropper, owner, owner.getClient(), (byte) 1, false);
 
@@ -1130,7 +1170,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.MONSTER) {
+                if (obj.getType() == server.maps.MapObjectType.MONSTER) {
                     if (((Monster) obj).getId() == id) {
                         return (Monster) obj;
                     }
@@ -1148,7 +1188,7 @@ public class MapleMap {
 
     public int countMonster(int minid, int maxid) {
         int count = 0;
-        for (MapObject m : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER))) {
+        for (MapObject m : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER))) {
             Monster mob = (Monster) m;
             if (mob.getId() >= minid && mob.getId() <= maxid) {
                 count++;
@@ -1158,19 +1198,45 @@ public class MapleMap {
     }
 
     public int countMonsters() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER)).size();
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER)).size();
     }
 
     public int countReactors() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.REACTOR)).size();
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.REACTOR)).size();
     }
 
     public final List<MapObject> getReactors() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.REACTOR));
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.REACTOR));
     }
 
     public final List<MapObject> getMonsters() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER));
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER));
+    }
+
+    public final List<MapObject> getHiredMerchants() {
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.HIRED_MERCHANT));
+    }
+
+    public final List<MapObject> getPlayerStores() {
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.SHOP));
+    }
+
+    public final List<PlayerShop> getAllPlayerShops() {
+        List<PlayerShop> list = new LinkedList<>();
+        for (MapObject mmo : getPlayerStores()) {
+            list.add((PlayerShop) mmo);
+        }
+
+        return list;
+    }
+
+    public final List<HiredMerchant> getAllHiredMerchants() {
+        List<HiredMerchant> list = new LinkedList<>();
+        for (MapObject mmo : getHiredMerchants()) {
+            list.add((HiredMerchant) mmo);
+        }
+
+        return list;
     }
 
     public final List<Reactor> getAllReactors() {
@@ -1192,19 +1258,19 @@ public class MapleMap {
     }
 
     public int countItems() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.ITEM)).size();
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.ITEM)).size();
     }
 
     public final List<MapObject> getItems() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.ITEM));
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.ITEM));
     }
 
     public int countPlayers() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.PLAYER)).size();
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.PLAYER)).size();
     }
 
     public List<MapObject> getPlayers() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.PLAYER));
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.PLAYER));
     }
 
     public List<Character> getAllPlayers() {
@@ -1268,11 +1334,15 @@ public class MapleMap {
         return count;
     }
 
-     public boolean damageMonster(Character chr, Monster monster, int damage) {
+    public boolean damageMonster(Character chr, Monster monster, int damage) {
         return damageMonster(chr, monster, damage, (short) 0);
-     }
+    }
 
-    public boolean damageMonster(final Character chr, final Monster monster, final int damage, short delay) {
+    public boolean damageMonster(Character chr, Monster monster, long damage) {
+        return damageMonster(chr,monster,damage,(short)0);
+    }
+
+    public boolean damageMonster(final Character chr, final Monster monster, final long damage, short delay) {
         if (monster.getId() == MobId.ZAKUM_1) {
             for (MapObject object : chr.getMap().getMapObjects()) {
                 Monster mons = chr.getMap().getMonsterByOid(object.getObjectId());
@@ -1351,6 +1421,9 @@ public class MapleMap {
         if (chr == null) {
             if (removeKilledMonsterObject(monster)) {
                 monster.dispatchMonsterKilled(false);
+                if (forgeBossController != null) {
+                    forgeBossController.onMonsterKilled(monster.getId());
+                }
                 broadcastMessage(PacketCreator.killMonster(monster.getObjectId(), animation), monster.getPosition());
                 monster.aggroSwitchController(null, false);
             }
@@ -1360,6 +1433,8 @@ public class MapleMap {
         if (!removeKilledMonsterObject(monster)) {
             return;
         }
+
+        if (monster.getHp() <= 0) server.ForgeStarterService.onKill(chr, getId(), monster.getId());
 
         try {
             if (monster.getStats().getLevel() >= chr.getLevel() + 30 && !chr.isGM()) {
@@ -1437,6 +1512,9 @@ public class MapleMap {
             e.printStackTrace();
         } finally {     // thanks resinate for pointing out a memory leak possibly from an exception thrown
             monster.dispatchMonsterKilled(true);
+            if (forgeBossController != null) {
+                forgeBossController.onMonsterKilled(monster.getId());
+            }
             broadcastMessage(PacketCreator.killMonster(monster.getObjectId(), animation), monster.getPosition());
         }
 
@@ -1481,7 +1559,7 @@ public class MapleMap {
     public void softKillAllMonsters() {
         closeMapSpawnPoints();
 
-        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER))) {
+        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER))) {
             Monster monster = (Monster) monstermo;
             if (monster.getStats().isFriendly()) {
                 continue;
@@ -1496,7 +1574,7 @@ public class MapleMap {
     public void killAllMonstersNotFriendly() {
         closeMapSpawnPoints();
 
-        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER))) {
+        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER))) {
             Monster monster = (Monster) monstermo;
             if (monster.getStats().isFriendly()) {
                 continue;
@@ -1509,7 +1587,7 @@ public class MapleMap {
     public void killAllMonsters() {
         closeMapSpawnPoints();
 
-        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.MONSTER))) {
+        for (MapObject monstermo : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.MONSTER))) {
             Monster monster = (Monster) monstermo;
 
             killMonster(monster, null, false, 1, (short) 0);
@@ -1548,7 +1626,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject o : mapobjects.values()) {
-                if (o.getType() == MapObjectType.REACTOR) {
+                if (o.getType() == server.maps.MapObjectType.REACTOR) {
                     final Reactor r = ((Reactor) o);
                     list.add(r);
                 }
@@ -1582,13 +1660,13 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject o : mapobjects.values()) {
-                if (o.getType() == MapObjectType.REACTOR) {
+                if (o.getType() == server.maps.MapObjectType.REACTOR) {
                     points.add(o.getPosition());
                 }
             }
             Collections.shuffle(points);
             for (MapObject o : mapobjects.values()) {
-                if (o.getType() == MapObjectType.REACTOR) {
+                if (o.getType() == server.maps.MapObjectType.REACTOR) {
                     o.setPosition(points.remove(points.size() - 1));
                 }
             }
@@ -1626,7 +1704,7 @@ public class MapleMap {
             for (Object ob : list) {
                 if (ob instanceof MapObject mmo) {
 
-                    if (mapobjects.containsValue(mmo) && mmo.getType() == MapObjectType.REACTOR) {
+                    if (mapobjects.containsValue(mmo) && mmo.getType() == server.maps.MapObjectType.REACTOR) {
                         listObjects.add(mmo);
                     }
                 }
@@ -1668,7 +1746,7 @@ public class MapleMap {
 
     public NPC getNPCById(int id) {
         for (MapObject obj : getMapObjects()) {
-            if (obj.getType() == MapObjectType.NPC) {
+            if (obj.getType() == server.maps.MapObjectType.NPC) {
                 NPC npc = (NPC) obj;
                 if (npc.getId() == id) {
                     return npc;
@@ -1683,7 +1761,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.NPC) {
+                if (obj.getType() == server.maps.MapObjectType.NPC) {
                     if (((NPC) obj).getId() == npcid) {
                         return true;
                     }
@@ -1696,7 +1774,7 @@ public class MapleMap {
     }
 
     public void destroyNPC(int npcid) {     // assumption: there's at most one of the same NPC in a map.
-        List<MapObject> npcs = getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.NPC));
+        List<MapObject> npcs = getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.NPC));
 
         chrRLock.lock();
         objectWLock.lock();
@@ -1733,19 +1811,19 @@ public class MapleMap {
      */
     public Monster getMonsterByOid(int oid) {
         MapObject mmo = getMapObject(oid);
-        return (mmo != null && mmo.getType() == MapObjectType.MONSTER) ? (Monster) mmo : null;
+        return (mmo != null && mmo.getType() == server.maps.MapObjectType.MONSTER) ? (Monster) mmo : null;
     }
 
     public Reactor getReactorByOid(int oid) {
         MapObject mmo = getMapObject(oid);
-        return (mmo != null && mmo.getType() == MapObjectType.REACTOR) ? (Reactor) mmo : null;
+        return (mmo != null && mmo.getType() == server.maps.MapObjectType.REACTOR) ? (Reactor) mmo : null;
     }
 
     public Reactor getReactorById(int Id) {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.REACTOR) {
+                if (obj.getType() == server.maps.MapObjectType.REACTOR) {
                     if (((Reactor) obj).getId() == Id) {
                         return (Reactor) obj;
                     }
@@ -1763,7 +1841,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.REACTOR) {
+                if (obj.getType() == server.maps.MapObjectType.REACTOR) {
                     Reactor mr = (Reactor) obj;
 
                     if (mr.getId() >= first && mr.getId() <= last) {
@@ -1782,7 +1860,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.REACTOR) {
+                if (obj.getType() == server.maps.MapObjectType.REACTOR) {
                     if (((Reactor) obj).getName().equals(name)) {
                         return (Reactor) obj;
                     }
@@ -1890,6 +1968,20 @@ public class MapleMap {
         synchronized (allMonsterSpawn) {
             return new ArrayList<>(allMonsterSpawn);
         }
+    }
+
+    // Public read-only snapshot of every monster spawn point's position, from the static .wz spawn
+    // layout (the spawn lists themselves stay private). Used by the bot grind-spot scoring to find
+    // which walkable ledges have the densest spawns.
+    public List<Point> getMonsterSpawnPositions() {
+        List<Point> positions = new ArrayList<>();
+        for (SpawnPoint sp : getAllMonsterSpawn()) {
+            Point p = sp.getPosition();
+            if (p != null) {
+                positions.add(new Point(p));
+            }
+        }
+        return positions;
     }
 
     public void spawnAllMonsterIdFromMapSpawnList(int id) {
@@ -2057,7 +2149,7 @@ public class MapleMap {
         final ScheduledFuture<?> poisonSchedule;
         if (poison) {
             Runnable poisonTask = () -> {
-                List<MapObject> affectedMonsters = getMapObjectsInBox(mist.getBox(), Collections.singletonList(MapObjectType.MONSTER));
+                List<MapObject> affectedMonsters = getMapObjectsInBox(mist.getBox(), Collections.singletonList(server.maps.MapObjectType.MONSTER));
                 for (MapObject mo : affectedMonsters) {
                     if (mist.makeChanceResult()) {
                         MonsterStatusEffect poisonEffect = new MonsterStatusEffect(Collections.singletonMap(MonsterStatus.POISON, 1), mist.getSourceSkill(), null, false);
@@ -2068,7 +2160,7 @@ public class MapleMap {
             poisonSchedule = tMan.register(poisonTask, 2000, 2500);
         } else if (recovery) {
             Runnable poisonTask = () -> {
-                List<MapObject> players = getMapObjectsInBox(mist.getBox(), Collections.singletonList(MapObjectType.PLAYER));
+                List<MapObject> players = getMapObjectsInBox(mist.getBox(), Collections.singletonList(server.maps.MapObjectType.PLAYER));
                 for (MapObject mo : players) {
                     if (mist.makeChanceResult()) {
                         Character chr = (Character) mo;
@@ -2114,7 +2206,8 @@ public class MapleMap {
 
     public final void spawnItemDrop(final MapObject dropper, final Character owner, final Item item, Point pos,
                                     final byte dropType, final boolean playerDrop) {
-        if (FieldLimit.DROP_LIMIT.check(this.getFieldLimit())) { // thanks Conrad for noticing some maps shouldn't have loots available
+        if (!playerDrop && dropper instanceof Monster && !server.life.ForgeFmDropPolicy.allows(mapid, item.getItemId())) return;
+        if (server.maps.FieldLimit.DROP_LIMIT.check(this.getFieldLimit())) { // thanks Conrad for noticing some maps shouldn't have loots available
             this.disappearingItemDrop(dropper, owner, item, pos);
             return;
         }
@@ -2142,6 +2235,67 @@ public class MapleMap {
 
         instantiateItemDrop(mdrop);
         activateItemReactors(mdrop, owner.getClient());
+    }
+
+    public final MapItem spawnItemDropNoExpire(final MapObject dropper, final Character owner, final Item item, Point pos,
+                                    final boolean ffaDrop, final boolean playerDrop) {
+        if (!playerDrop && dropper instanceof Monster && !server.life.ForgeFmDropPolicy.allows(mapid, item.getItemId())) return null;
+        if (server.maps.FieldLimit.DROP_LIMIT.check(this.getFieldLimit())) {
+            this.disappearingItemDrop(dropper, owner, item, pos);
+            return null;
+        }
+
+        final Point droppos = calcDropPos(pos, pos);
+        final MapItem mdrop = new MapItem(item, droppos, dropper, owner, owner.getClient(), (byte) (ffaDrop ? 2 : 0), playerDrop);
+        mdrop.setDropTime(Server.getInstance().getCurrentTime());
+
+        spawnAndAddRangedMapObject(mdrop, c -> {
+            mdrop.lockItem();
+            try {
+                c.sendPacket(PacketCreator.dropItemFromMapObject(c.getPlayer(), mdrop, dropper.getPosition(), droppos,
+                        (byte) 1, (short) 0));
+            } finally {
+                mdrop.unlockItem();
+            }
+        }, null);
+
+        mdrop.lockItem();
+        try {
+            broadcastItemDropMessage(mdrop, dropper.getPosition(), droppos, (byte) 0, (short) 0);
+        } finally {
+            mdrop.unlockItem();
+        }
+
+        // Use no-expire registration instead of standard
+        if (droppedItemCount.get() >= YamlConfig.config.server.ITEM_LIMIT_ON_MAP) {
+            MapObject mapobj;
+            do {
+                mapobj = null;
+                objectWLock.lock();
+                try {
+                    while (mapobj == null) {
+                        if (registeredDrops.isEmpty()) {
+                            break;
+                        }
+                        mapobj = registeredDrops.remove(0).get();
+                    }
+                } finally {
+                    objectWLock.unlock();
+                }
+            } while (!makeDisappearItemFromMap(mapobj));
+        }
+
+        objectWLock.lock();
+        try {
+            registerItemDropNoExpire(mdrop);
+            registeredDrops.add(new WeakReference<>(mdrop));
+        } finally {
+            objectWLock.unlock();
+        }
+        droppedItemCount.incrementAndGet();
+
+        activateItemReactors(mdrop, owner.getClient());
+        return mdrop;
     }
 
     private void registerMapSchedule(Runnable r, long delay) {
@@ -2312,7 +2466,13 @@ public class MapleMap {
 
         chr.setMapId(mapid);
         chr.updateActiveEffects();
-        
+
+        if (!isBot(chr)) {
+            GameEvent mapEnteredEvent = new GameEvent(chr, EventType.MAP_ENTERED,
+                    "Entered map " + mapid, null, null);
+            EventBus.getInstance().publish(mapEnteredEvent);
+        }
+
         if (this.getHPDec() > 0) {
             getWorldServer().addPlayerHpDecrease(chr);
         } else {
@@ -2326,11 +2486,11 @@ public class MapleMap {
                 aggroMonitor.startAggroCoordinator();
             }
 
-            if (onFirstUserEnter.length() != 0) {
+            if (onFirstUserEnter.length() != 0 && !isBot(chr)) { // Only do it for non-bots
                 msm.runMapScript(chr.getClient(), "onFirstUserEnter/" + onFirstUserEnter, true);
             }
         }
-        if (onUserEnter.length() != 0) {
+        if (onUserEnter.length() != 0 && !isBot(chr)) {
             if (onUserEnter.equals("cygnusTest") && !MapId.isCygnusIntro(mapid)) {
                 chr.saveLocation("INTRO");
             }
@@ -2591,11 +2751,10 @@ public class MapleMap {
         return null;
     }
 
-    /*
+    // GCMoveSystem: restored to let the dynamic nav-graph baker enumerate portals.
     public Collection<Portal> getPortals() {
         return Collections.unmodifiableCollection(portals.values());
     }
-    */
 
     public void addPlayerPuppet(Character player) {
         for (Monster mm : this.getAllMonsters()) {
@@ -2635,11 +2794,11 @@ public class MapleMap {
         }
 
         removeMapObject(chr.getObjectId());
-        if (!chr.isHidden()) {
-            broadcastMessage(PacketCreator.removePlayerFromMap(chr.getId()));
-        } else {
-            broadcastGMMessage(PacketCreator.removePlayerFromMap(chr.getId()));
-        }
+        broadcastMessage(PacketCreator.removePlayerFromMap(chr.getId()));
+        chrRLock.lock();
+        try {
+            for (Character observer : characters) observer.removeVisibleMapObject(chr);
+        } finally { chrRLock.unlock(); }
 
         chr.leaveMap();
 
@@ -2717,7 +2876,7 @@ public class MapleMap {
         chrRLock.lock();
         try {
             for (Character chr : characters) {
-                if (chr != source) {
+                if (chr != source && !isBot(chr)) { // only do it for non-bots
                     if (rangeSq < Double.POSITIVE_INFINITY) {
                         if (rangedFrom.distanceSq(chr.getPosition()) <= rangeSq) {
                             chr.sendPacket(packet);
@@ -2856,7 +3015,7 @@ public class MapleMap {
         broadcastMessage(PacketCreator.serverNotice(type, message));
     }
 
-    private static boolean isNonRangedType(MapObjectType type) {
+    private static boolean isNonRangedType(server.maps.MapObjectType type) {
         switch (type) {
             case NPC:
             case PLAYER:
@@ -2885,7 +3044,7 @@ public class MapleMap {
         for (MapObject o : objects) {
             if (isNonRangedType(o.getType())) {
                 o.sendSpawnData(c);
-            } else if (o.getType() == MapObjectType.SUMMON) {
+            } else if (o.getType() == server.maps.MapObjectType.SUMMON) {
                 Summon summon = (Summon) o;
                 if (summon.getOwner() == chr) {
                     if (chr.isSummonsEmpty() || !chr.containsSummon(summon)) {
@@ -2904,7 +3063,7 @@ public class MapleMap {
 
         if (chr != null) {
             for (MapObject o : getMapObjectsInRange(chr.getPosition(), getRangedDistance(), rangedMapobjectTypes)) {
-                if (o.getType() == MapObjectType.REACTOR) {
+                if (o.getType() == server.maps.MapObjectType.REACTOR) {
                     if (((Reactor) o).isAlive()) {
                         o.sendSpawnData(chr.getClient());
                         chr.addVisibleMapObject(o);
@@ -2913,7 +3072,7 @@ public class MapleMap {
                     o.sendSpawnData(chr.getClient());
                     chr.addVisibleMapObject(o);
 
-                    if (o.getType() == MapObjectType.MONSTER) {
+                    if (o.getType() == server.maps.MapObjectType.MONSTER) {
                         ((Monster) o).aggroUpdateController();
                     }
                 }
@@ -2921,7 +3080,7 @@ public class MapleMap {
         }
     }
 
-    public List<MapObject> getMapObjectsInRange(Point from, double rangeSq, List<MapObjectType> types) {
+    public List<MapObject> getMapObjectsInRange(Point from, double rangeSq, List<server.maps.MapObjectType> types) {
         List<MapObject> ret = new LinkedList<>();
         objectRLock.lock();
         try {
@@ -2938,7 +3097,7 @@ public class MapleMap {
         }
     }
 
-    public List<MapObject> getMapObjectsInBox(Rectangle box, List<MapObjectType> types) {
+    public List<MapObject> getMapObjectsInBox(Rectangle box, List<server.maps.MapObjectType> types) {
         List<MapObject> ret = new LinkedList<>();
         objectRLock.lock();
         try {
@@ -2990,6 +3149,37 @@ public class MapleMap {
 
     public FootholdTree getFootholds() {
         return footholds;
+    }
+
+    // ── GCMoveSystem (GreenCat dynamic movement) terrain model ──
+    // Populated by MapFactory from WZ (ladderRope / info.fs / info.swim). Read by the
+    // dynamic physics/nav engine off the LIVE map.
+    private final List<Rope> ropes = new ArrayList<>();
+    private float footholdSpeed = 1.0f;
+    private boolean swim = false;
+
+    public void addRope(Rope rope) {
+        ropes.add(rope);
+    }
+
+    public List<Rope> getRopes() {
+        return ropes;
+    }
+
+    public float getFootholdSpeed() {
+        return footholdSpeed;
+    }
+
+    public void setFootholdSpeed(float footholdSpeed) {
+        this.footholdSpeed = footholdSpeed;
+    }
+
+    public boolean isSwim() {
+        return swim;
+    }
+
+    public void setSwim(boolean swim) {
+        this.swim = swim;
     }
 
     public void setMapPointBoundings(int px, int py, int h, int w) {
@@ -3120,11 +3310,11 @@ public class MapleMap {
 
     private static void updateMapObjectVisibility(Character chr, MapObject mo) {
         if (!chr.isMapObjectVisible(mo)) { // object entered view range
-            if (mo.getType() == MapObjectType.SUMMON || mo.getPosition().distanceSq(chr.getPosition()) <= getRangedDistance()) {
+            if (mo.getType() == server.maps.MapObjectType.SUMMON || mo.getPosition().distanceSq(chr.getPosition()) <= getRangedDistance()) {
                 chr.addVisibleMapObject(mo);
                 mo.sendSpawnData(chr.getClient());
             }
-        } else if (mo.getType() != MapObjectType.SUMMON && mo.getPosition().distanceSq(chr.getPosition()) > getRangedDistance()) {
+        } else if (mo.getType() != server.maps.MapObjectType.SUMMON && mo.getPosition().distanceSq(chr.getPosition()) > getRangedDistance()) {
             chr.removeVisibleMapObject(mo);
             mo.sendDestroyData(chr.getClient());
         }
@@ -3163,6 +3353,39 @@ public class MapleMap {
                 player.addVisibleMapObject(mo);
             }
         }
+    }
+
+    public void moveBot(Character player, Point newPosition) {
+        player.setPosition(newPosition);
+
+//        // is this try needed? idk
+//        try {
+//            MapObject[] visibleObjects = player.getVisibleMapObjects();
+//
+//            Map<Integer, MapObject> mapObjects = getCopyMapObjects();
+//            for (MapObject mo : visibleObjects) {
+//                if (mo != null) {
+//                    if (mapObjects.get(mo.getObjectId()) == mo) {
+//                        updateMapObjectVisibility(player, mo);
+//                    } else {
+//                        player.removeVisibleMapObject(mo);
+//                    }
+//                }
+//            }
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+
+//        for (MapObject mo : getMapObjectsInRange(player.getPosition(), getRangedDistance(), rangedMapobjectTypes)) {
+//            if (!player.isMapObjectVisible(mo)) {
+//                try {
+////                    mo.sendSpawnData(player.getClient()); // not needed. cause a lot of MapItem errors
+//                    player.addVisibleMapObject(mo);
+//                } catch (Exception e) {
+//                    e.printStackTrace();
+//                }
+//            }
+//        }
     }
 
     public final void toggleEnvironment(final String ms) {
@@ -3313,6 +3536,42 @@ public class MapleMap {
         }
 
         return false;
+    }
+
+    private volatile ForgeBossController forgeBossController;
+    private ForgePermanentSpawnController forgePermanentSpawnController;
+
+    public java.util.Optional<server.maps.boss.ForgeBossStatus> getForgeBossStatus() {
+        ForgeBossController controller = forgeBossController;
+        return controller == null ? java.util.Optional.empty()
+                : java.util.Optional.of(controller.snapshot());
+    }
+
+    public synchronized void installForgePermanentSpawnController(ForgePermanentSpawnController controller) {
+        if (forgePermanentSpawnController != null) {
+            throw new IllegalStateException("Permanent spawn controller already installed");
+        }
+        forgePermanentSpawnController = java.util.Objects.requireNonNull(controller);
+        controller.start();
+    }
+
+    public synchronized int resetForgeTrainingMobs() {
+        if(server.maps.permanent.ForgePermanentSpawnDefinitions.find(getId()).isEmpty())throw new IllegalStateException("Not an FM training room");
+        if(forgePermanentSpawnController!=null)forgePermanentSpawnController.dispose();
+        forgePermanentSpawnController=null;int removed=0;
+        for(Monster monster:getAllMonsters()) {
+            if(monster.isForgeTrainingMob()) { killMonster(monster,null,false,1,(short)0); removed++; }
+        }
+        server.maps.permanent.ForgePermanentSpawnService.installIfConfigured(this);
+        return removed;
+    }
+
+    public void installForgeBossController(ForgeBossController controller) {
+        if (forgeBossController != null) {
+            throw new IllegalStateException("Boss controller already installed");
+        }
+        forgeBossController = java.util.Objects.requireNonNull(controller);
+        controller.start();
     }
 
     // TODO: no reason to implement runnable - this is not intended to be submitted to another thread
@@ -3517,7 +3776,8 @@ public class MapleMap {
     }
 
     private static double getCurrentSpawnRate(int numPlayers) {
-        return 0.70 + (0.05 * Math.min(6, numPlayers));
+        // SoloMapling experiment: halved density, 2x pass rate — see Fable Plan 2026-07-07
+        return 0.35 + (0.025 * Math.min(6, numPlayers));
     }
 
     private int getNumShouldSpawn(int numPlayers) {
@@ -3608,7 +3868,7 @@ public class MapleMap {
 
     public final int getNumPlayersItemsInRect(final Rectangle rect) {
         int retP = getNumPlayersInRect(rect);
-        int retI = getMapObjectsInBox(rect, Arrays.asList(MapObjectType.ITEM)).size();
+        int retI = getMapObjectsInBox(rect, Arrays.asList(server.maps.MapObjectType.ITEM)).size();
 
         return retP + retI;
     }
@@ -3748,7 +4008,7 @@ public class MapleMap {
     }
 
     public void clearDrops(Character player) {
-        for (MapObject i : getMapObjectsInRange(player.getPosition(), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.ITEM))) {
+        for (MapObject i : getMapObjectsInRange(player.getPosition(), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.ITEM))) {
             droppedItemCount.decrementAndGet();
             removeMapObject(i);
             this.broadcastMessage(PacketCreator.removeItemFromMap(i.getObjectId(), 0, player.getId()));
@@ -3756,7 +4016,7 @@ public class MapleMap {
     }
 
     public void clearDrops() {
-        for (MapObject i : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.ITEM))) {
+        for (MapObject i : getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.ITEM))) {
             droppedItemCount.decrementAndGet();
             removeMapObject(i);
             this.broadcastMessage(PacketCreator.removeItemFromMap(i.getObjectId(), 0, 0));
@@ -3920,7 +4180,7 @@ public class MapleMap {
         objectRLock.lock();
         try {
             for (MapObject obj : mapobjects.values()) {
-                if (obj.getType() == MapObjectType.NPC) {
+                if (obj.getType() == server.maps.MapObjectType.NPC) {
                     NPC npc = (NPC) obj;
                     if (npc.getId() == id) {
                         npc.setHide(!npc.isHidden());
@@ -4002,7 +4262,8 @@ public class MapleMap {
         ht.setParentMobOid(htIntro.getObjectId());
         ht.addListener(new MonsterListener() {
             @Override
-            public void monsterKilled(int aniTime) {}
+            public void monsterKilled(int aniTime) {
+            }
 
             @Override
             public void monsterDamaged(Character from, int trueDmg) {
@@ -4022,7 +4283,8 @@ public class MapleMap {
 
             m.addListener(new MonsterListener() {
                 @Override
-                public void monsterKilled(int aniTime) {}
+                public void monsterKilled(int aniTime) {
+                }
 
                 @Override
                 public void monsterDamaged(Character from, int trueDmg) {
@@ -4122,7 +4384,7 @@ public class MapleMap {
     }
 
     public List<MapObject> getAllPlayer() {
-        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(MapObjectType.PLAYER));
+        return getMapObjectsInRange(new Point(0, 0), Double.POSITIVE_INFINITY, Arrays.asList(server.maps.MapObjectType.PLAYER));
     }
 
     public boolean isCPQMap() {
@@ -4353,6 +4615,12 @@ public class MapleMap {
     }
 
     public void dispose() {
+        if (forgeBossController != null) {
+            forgeBossController.dispose();
+        }
+        if (forgePermanentSpawnController != null) {
+            forgePermanentSpawnController.dispose();
+        }
         for (Monster mm : this.getAllMonsters()) {
             mm.dispose();
         }

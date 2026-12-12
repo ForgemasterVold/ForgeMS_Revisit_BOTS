@@ -20,6 +20,8 @@
 package server.maps;
 
 import scripting.event.EventInstanceManager;
+import server.maps.MapFactory;
+import server.maps.MapleMap;
 
 import java.util.HashMap;
 import java.util.Map;

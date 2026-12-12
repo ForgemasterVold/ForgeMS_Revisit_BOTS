@@ -101,4 +101,7 @@
         <sqlFile path="db/tables/024-duey.sql"/>
     </changeSet>
 
+    <changeSet id="forge-damage-skins-v1" author="ForgeMS">
+        <sqlFile path="db/tables/025-forge-damage-skins.sql"/>
+    </changeSet>
 </databaseChangeLog>
