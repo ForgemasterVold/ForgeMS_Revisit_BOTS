@@ -1,0 +1,170 @@
+{
+    "0":  [
+              "Beginner",
+              "Wanderer"
+          ],
+    "100":  [
+                "Warrior",
+                "Viking"
+            ],
+    "110":  [
+                "Fighter",
+                "Raider"
+            ],
+    "111":  [
+                "Crusader",
+                "Huscarl"
+            ],
+    "112":  [
+                "Hero",
+                "Einherjar"
+            ],
+    "120":  [
+                "Page",
+                "Shieldbearer"
+            ],
+    "121":  [
+                "White Knight",
+                "Thane"
+            ],
+    "122":  [
+                "Paladin",
+                "Oathsworn"
+            ],
+    "130":  [
+                "Spearman",
+                "Spearhand"
+            ],
+    "131":  [
+                "Dragon Knight",
+                "Drakeguard"
+            ],
+    "132":  [
+                "Dark Knight",
+                "Berserker"
+            ],
+    "200":  [
+                "Magician",
+                "Seer"
+            ],
+    "210":  [
+                "Fire/Poison Wizard",
+                "Ember Seer"
+            ],
+    "211":  [
+                "Fire/Poison Mage",
+                "Flameweaver"
+            ],
+    "212":  [
+                "Fire/Poison Arch Mage",
+                "Chaos Seiðmaðr"
+            ],
+    "220":  [
+                "Ice/Lightning Wizard",
+                "Frost Seer"
+            ],
+    "221":  [
+                "Ice/Lightning Mage",
+                "Stormweaver"
+            ],
+    "222":  [
+                "Ice/Lightning Arch Mage",
+                "Storm Seiðmaðr"
+            ],
+    "230":  [
+                "Cleric",
+                "Runekeeper"
+            ],
+    "231":  [
+                "Priest",
+                "Gothi"
+            ],
+    "232":  [
+                "Bishop",
+                "High Gothi"
+            ],
+    "300":  [
+                "Bowman",
+                "Tracker"
+            ],
+    "310":  [
+                "Hunter",
+                "Huntsman"
+            ],
+    "311":  [
+                "Ranger",
+                "Wildwarden"
+            ],
+    "312":  [
+                "Bowmaster",
+                "Ullr\u0027s Chosen"
+            ],
+    "320":  [
+                "Crossbowman",
+                "Bolt Scout"
+            ],
+    "321":  [
+                "Sniper",
+                "Eagle Eye"
+            ],
+    "322":  [
+                "Marksman",
+                "Oathpiercer"
+            ],
+    "400":  [
+                "Thief",
+                "Shadowborn"
+            ],
+    "410":  [
+                "Assassin",
+                "Nightstalker"
+            ],
+    "411":  [
+                "Hermit",
+                "Ravenwalker"
+            ],
+    "412":  [
+                "Night Lord",
+                "Ravenlord"
+            ],
+    "420":  [
+                "Bandit",
+                "Outrider"
+            ],
+    "421":  [
+                "Chief Bandit",
+                "Reaver"
+            ],
+    "422":  [
+                "Shadower",
+                "Nightsworn"
+            ],
+    "500":  [
+                "Pirate",
+                "Seafarer"
+            ],
+    "510":  [
+                "Brawler",
+                "Wavefighter"
+            ],
+    "511":  [
+                "Marauder",
+                "Stormreaver"
+            ],
+    "512":  [
+                "Buccaneer",
+                "Stormfist"
+            ],
+    "520":  [
+                "Gunslinger",
+                "Harpooner"
+            ],
+    "521":  [
+                "Outlaw",
+                "Sea Reaver"
+            ],
+    "522":  [
+                "Corsair",
+                "Sea Jarl"
+            ]
+}
